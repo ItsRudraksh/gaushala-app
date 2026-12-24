@@ -7,6 +7,9 @@
 
 ## Key Artifacts
 
+- **Exact API, Payload & RBAC Contract:** [API_CONTRACT.md](API_CONTRACT.md) *(verbatim from live JS + `[EXISTS]` / `[CLIENT-DERIVED]` / `[NEEDS BACKEND]` tags)*
+- **AI Agent Build Spec & Stitch Errata:** [AGENT_IMPLEMENTATION_SPEC.md](AGENT_IMPLEMENTATION_SPEC.md) *(copy-paste starter prompt, core JS/CSS helpers, Pass 3 automated acceptance gate)*
+- **Expiring URL Audit:** [EXPIRED_LH3_AUDIT.md](EXPIRED_LH3_AUDIT.md) *(flags 45 expiring `lh3.googleusercontent.com` URLs in 7 Stitch HTML files)*
 - **Canonical Design System:** [DESIGN.md](../DESIGN.md) (`@google/design.md lint`: `0 errors, 0 warnings`)
 - **Product Truth:** [PRODUCT.md](../PRODUCT.md)
 - **Exported Design Tokens (`designs/tokens/`):**
@@ -14,7 +17,7 @@
   - `tokens.css` — CSS Custom Properties
   - `tailwind-v4.css` — Tailwind v4 `@theme` block
   - `tailwind-v3.json` — Tailwind v3 `theme.extend` JSON
-- **Interactive Review Gallery:** `designs/gallery/index.html` (all 36 redesigned screens paired side-by-side against Pass 1–3 baseline captures + token swatches + editorial photography + asset provenance)
+- **Interactive Review Gallery:** `designs/gallery/index.html` (all **47** redesigned screens paired side-by-side against Pass 1–3 baseline captures + token swatches + editorial photography + asset provenance)
 - **Editorial Photography (`designs/assets/`):**
   - `hero-courtyard.jpg` — Nano Banana synthetic courtyard photo (replace with real sanctuary photography before launch)
   - `cow-gir-portrait.jpg` — Nano Banana synthetic Gir cow portrait

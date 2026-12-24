@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Donations — Gaushala Desk</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&amp;family=Public+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "primary": "#0E3B3E",
+            "background-light": "#f6f8f8",
+            "background-dark": "#131f1f",
+          },
+          fontFamily: {
+            "display": ["Public Sans"]
+          },
+          borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+        },
+      },
+    }
+  </script>
+<style>
+    body {
+      font-family: 'Public Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #F4F7F5;
+      color: #122220;
+    }
+    .font-mono-id {
+      font-family: 'JetBrains Mono', monospace;
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20;
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-[#F4F7F5] text-[#122220] antialiased">
+<!-- Desktop Left Sidebar (248px) -->
+<aside class="hidden lg:flex flex-col justify-between fixed left-0 top-0 h-screen w-[248px] bg-primary text-white border-r border-[#CED8D3]/20 z-30">
+<!-- Top Brand + CTA -->
+<div class="flex flex-col min-h-0 flex-1">
+<div class="px-4 pt-4 pb-3 border-b border-white/10">
+<div class="flex items-center gap-2.5">
+<div class="w-8 h-8 rounded-lg bg-white/10 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-white text-[20px]">temple_hindu</span>
+</div>
+<div class="min-w-0">
+<div class="font-display text-base font-bold leading-tight text-white truncate">Gaushala Desk</div>
+<div class="text-xs text-white/75 truncate">Vrindavan Dham</div>
+</div>
+</div>
+<button class="mt-3 w-full inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg bg-[#9B5306] hover:bg-[#854605] text-white text-xs font-semibold" type="button">
+<span class="material-symbols-outlined text-[16px]">swap_horiz</span>
+<span>Platform Console</span>
+</button>
+</div>
+<!-- Navigation Links -->
+<nav class="flex-1 overflow-y-auto px-2.5 py-2.5 space-y-0.5 text-sm font-medium">
+<a class="flex items-center gap-2.5 px-3 py-1.5 rounded-md text-white/80 hover:bg-white/10 hover:text-white" href="#">
+<span class="material-symbols-outlined text-[18px]">dashboard</span>
+<span class="truncate">Overview</span>
+</a>
+<a class="flex items-center gap-2.5 px-3 py-1.5 rounded-md text-white/80 hover:bg-white/10 hover:text-white" href="#">
+<span class="material-symbols-outlined text-[18px]">temple_hindu</span>
+<span class="truncate">Gaushalas</span>
+</a>
+<a class="flex items-center gap-2.5 px-3 py-1.5 rounded-md text-white/80 hover:bg-white/10 hover:text-white" href="#">
+<span class="material-symbols-outlined text-[18px]">pets</span>
+<span class="truncate">Cows</span>
+</a>
+<a class="flex items-center gap-2.5 px-3 py-1.5 rounded-md text-white/80 hover:bg-white/10 hover:text-white" href="#">
+<span class="material-symbols-outlined text-[18px]">inventory_2</span>
+<span class="truncate">Products</span>
+</a>
+<a class="flex items-center gap-2.5 px-3 py-1.5 rounded-md text-white/80 hover:bg-white/10 hover:text-white" href="#">
+<span class="material-symbols-outlined text-[18px]">volunteer_activism</span>
+<span class="truncate">Adoptions</span>
+</a>
+<a class="flex items-center gap-2.5 px-3 py-1.5 rounded-md text-white/80 hover:bg-white/10 hover:text-white" href="#">
+<span class="material-symbols-outlined text-[18px]">shopping_bag</span>
+<span class="truncate">Orders</span>
+</a>
+<!-- Active Item: Donations -->
+<a aria-current="page" class="flex items-center gap-2.5 px-3 py-1.5 rounded-r-md bg-white/10 text-white font-semibold border-l-4 border-[#9B5306]" href="#">
+<span class="material-symbols-outlined text-[18px]">payments</span>
+<span class="truncate">Donations</span>
+</a>
+<a class="flex items-center gap-2.5 px-3 py-1.5 rounded-md text-white/80 hover:bg-white/10 hover:text-white" href="#">
+<span class="material-symbols-outlined text-[18px]">account_balance_wallet</span>
+<span class="truncate">Cash batches</span>
+</a>
+<a class="flex items-center gap-2.5 px-3 py-1.5 rounded-md text-white/80 hover:bg-white/10 hover:text-white" href="#">
+<span class="material-symbols-outlined text-[18px]">redeem</span>
+<span class="truncate">Kind donations</span>
+</a>
+<a class="flex items-center gap-2.5 px-3 py-1.5 rounded-md text-white/80 hover:bg-white/10 hover:text-white" href="#">
+<span class="material-symbols-outlined text-[18px]">receipt_long</span>
+<span class="truncate">Day expenses</span>
+</a>
+<a class="flex items-center gap-2.5 px-3 py-1.5 rounded-md text-white/80 hover:bg-white/10 hover:text-white" href="#">
+<span class="material-symbols-outlined text-[18px]">handshake</span>
+<span class="truncate">Sponsor expenses</span>
+</a>
+<a class="flex items-center gap-2.5 px-3 py-1.5 rounded-md text-white/80 hover:bg-white/10 hover:text-white" href="#">
+<span class="material-symbols-outlined text-[18px]">assessment</span>
+<span class="truncate">Reports</span>
+</a>
+<a class="flex items-center gap-2.5 px-3 py-1.5 rounded-md text-white/80 hover:bg-white/10 hover:text-white" href="#">
+<span class="material-symbols-outlined text-[18px]">engineering</span>
+<span class="truncate">Labour</span>
+</a>
+<a class="flex items-center gap-2.5 px-3 py-1.5 rounded-md text-white/80 hover:bg-white/10 hover:text-white" href="#">
+<span class="material-symbols-outlined text-[18px]">sms</span>
+<span class="truncate">SMS log</span>
+</a>
+<a class="flex items-center gap-2.5 px-3 py-1.5 rounded-md text-white/80 hover:bg-white/10 hover:text-white" href="#">
+<span class="material-symbols-outlined text-[18px]">sync_alt</span>
+<span class="truncate">Import / Export</span>
+</a>
+<a class="flex items-center gap-2.5 px-3 py-1.5 rounded-md text-white/80 hover:bg-white/10 hover:text-white" href="#">
+<span class="material-symbols-outlined text-[18px]">history</span>
+<span class="truncate">Audit log</span>
+</a>
+<a class="flex items-center gap-2.5 px-3 py-1.5 rounded-md text-white/80 hover:bg-white/10 hover:text-white" href="#">
+<span class="material-symbols-outlined text-[18px]">group</span>
+<span class="truncate">Users</span>
+</a>
+</nav>
+</div>
+<!-- Sidebar Footer -->
+<div class="px-3 py-3 border-t border-white/10 space-y-1 text-xs">
+<div class="flex items-center gap-2 px-2 py-1.5 text-white/90 font-medium truncate">
+<span class="material-symbols-outlined text-[16px] shrink-0">admin_panel_settings</span>
+<span class="truncate">SUPER_ADMIN · admin@gaushala.in</span>
+</div>
+<a class="flex items-center gap-2 px-2 py-1.5 rounded-md text-white/75 hover:bg-white/10 hover:text-white" href="#">
+<span class="material-symbols-outlined text-[16px]">public</span>
+<span>Public web</span>
+</a>
+<a class="flex items-center gap-2 px-2 py-1.5 rounded-md text-white/75 hover:bg-white/10 hover:text-white" href="#">
+<span class="material-symbols-outlined text-[16px]">logout</span>
+<span>Sign out</span>
+</a>
+</div>
+</aside>
+<!-- Mobile TopNavBar -->
+<header class="flex lg:hidden justify-between items-center w-full px-4 h-14 bg-primary text-white sticky top-0 z-30">
+<div class="flex items-center gap-2">
+<button aria-label="Menu" class="p-1.5 rounded-md hover:bg-white/10" type="button">
+<span class="material-symbols-outlined text-[22px]">menu</span>
+</button>
+<span class="font-display text-base font-bold text-white">Gaushala Desk</span>
+</div>
+<div class="flex items-center gap-2">
+<button class="px-2.5 py-1.5 rounded-md bg-[#9B5306] text-white text-xs font-semibold" type="button">Platform Console</button>
+<button aria-label="Refresh" class="p-1.5 rounded-md hover:bg-white/10" type="button">
+<span class="material-symbols-outlined text-[20px]">refresh</span>
+</button>
+</div>
+</header>
+<!-- Main Content -->
+<main class="lg:pl-[248px] pb-20 lg:pb-8">
+<div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-7 py-6 space-y-5">
+<!-- Page Header -->
+<div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+<div>
+<h1 class="text-2xl font-bold tracking-tight text-[#122220]">Donations</h1>
+<p class="mt-1 text-sm text-[#455956]">Cash / bank / online ledger. Cash rows without a batch wait for evening close.</p>
+</div>
+<div class="flex items-center gap-2">
+<button class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-[#CED8D3] bg-white hover:bg-[#EAEFED] text-sm font-medium text-[#122220]" type="button">
+<span class="material-symbols-outlined text-[18px]">download</span>
+<span>Export CSV</span>
+</button>
+<button class="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#9B5306] hover:bg-[#854605] text-white text-sm font-semibold" type="button">
+<span class="material-symbols-outlined text-[18px]">add</span>
+<span>Record donation</span>
+</button>
+</div>
+</div>
+<!-- Filter Bar Card -->
+<section class="bg-white border border-[#CED8D3] rounded-lg p-4">
+<div class="flex flex-wrap items-center gap-3">
+<!-- Search Input -->
+<div class="relative flex-1 min-w-[220px]">
+<span class="material-symbols-outlined text-[18px] text-[#455956] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none">search</span>
+<input class="w-full pl-9 pr-3 py-2 text-base sm:text-sm bg-white border border-[#CED8D3] rounded-lg text-[#122220] placeholder-[#455956]/70 focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary" id="searchInput" placeholder="Search donor or receipt..." type="text"/>
+</div>
+<!-- Channel Segmented Pills -->
+<div aria-label="Channel filter" class="inline-flex items-center bg-[#EAEFED] p-1 rounded-lg border border-[#CED8D3]/60" id="channelPills" role="group">
+<button class="channel-pill px-3 py-1.5 rounded-md text-xs font-semibold bg-primary text-white" data-channel="ALL" type="button">All</button>
+<button class="channel-pill px-3 py-1.5 rounded-md text-xs font-semibold text-[#455956] hover:text-[#122220]" data-channel="CASH" type="button">CASH</button>
+<button class="channel-pill px-3 py-1.5 rounded-md text-xs font-semibold text-[#455956] hover:text-[#122220]" data-channel="BANK" type="button">BANK</button>
+<button class="channel-pill px-3 py-1.5 rounded-md text-xs font-semibold text-[#455956] hover:text-[#122220]" data-channel="ONLINE" type="button">ONLINE</button>
+</div>
+<!-- Unbatched Cash Only Checkbox -->
+<label class="inline-flex items-center gap-2 px-3 py-2 rounded-lg border border-[#CED8D3] bg-[#F4F7F5] cursor-pointer select-none">
+<input class="rounded border-[#CED8D3] text-primary focus:ring-primary/30" id="unbatchedOnly" type="checkbox"/>
+<span class="text-sm font-medium text-[#122220]">Unbatched cash only</span>
+</label>
+<!-- Date Range Inputs -->
+<div class="flex items-center gap-2">
+<div class="flex items-center gap-1.5">
+<label class="text-xs font-medium text-[#455956]" for="dateFrom">From</label>
+<input class="px-2.5 py-1.5 text-sm tabular-nums bg-white border border-[#CED8D3] rounded-lg text-[#122220] focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary" id="dateFrom" type="date" value="2026-12-01"/>
+</div>
+<div class="flex items-center gap-1.5">
+<label class="text-xs font-medium text-[#455956]" for="dateTo">To</label>
+<input class="px-2.5 py-1.5 text-sm tabular-nums bg-white border border-[#CED8D3] rounded-lg text-[#122220] focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary" id="dateTo" type="date" value="2026-12-31"/>
+</div>
+</div>
+</div>
+</section>
+<!-- Full-Width White Panel Table Card -->
+<section class="bg-white border border-[#CED8D3] rounded-lg overflow-hidden">
+<!-- Desktop Table (9 crisp columns, zero horizontal clipping) -->
+<div class="hidden md:block">
+<table class="w-full table-fixed border-collapse text-left">
+<thead class="sticky top-0 bg-[#1A3333] text-white text-[11px] font-semibold uppercase tracking-wider">
+<tr>
+<th class="w-[12%] px-3.5 py-3">RECEIPT</th>
+<th class="w-[20%] px-3.5 py-3">DONOR</th>
+<th class="w-[13%] px-3.5 py-3">PHONE</th>
+<th class="w-[12%] px-3.5 py-3 text-right">AMOUNT INR</th>
+<th class="w-[9%] px-3 py-3">CHANNEL</th>
+<th class="w-[8%] px-3 py-3">MODE</th>
+<th class="w-[10%] px-3 py-3">BATCH</th>
+<th class="w-[6%] px-3 py-3 text-center">SMS</th>
+<th class="w-[10%] px-3.5 py-3">DATE</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-[#CED8D3] text-sm" id="ledgerTableBody">
+<!-- Row 1 -->
+<tr class="ledger-row hover:bg-[#F4F7F5]" data-channel="ONLINE" data-date="2026-12-22" data-search="rcp-2026-0041 aleksandra wiśniewska-kowalczyk" data-unbatched="false">
+<td class="px-3.5 py-3 font-mono-id text-xs font-medium text-[#122220]">RCP-2026-0041</td>
+<td class="px-3.5 py-3 font-medium text-[#122220] break-words leading-snug">Aleksandra Wiśniewska-Kowalczyk</td>
+<td class="px-3.5 py-3 tabular-nums text-xs text-[#455956]">+91 98765 43210</td>
+<td class="px-3.5 py-3 text-right tabular-nums font-semibold text-[#122220]">₹25,000.00</td>
+<td class="px-3 py-3"><span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-[#E6F0F6] text-[#1B4965]">ONLINE</span></td>
+<td class="px-3 py-3 text-xs text-[#122220]">Card</td>
+<td class="px-3 py-3 font-mono-id text-xs text-[#455956]">#CB-408</td>
+<td class="px-3 py-3 text-center"><span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-[#E4F3EC] text-[#0F4D39]">yes</span></td>
+<td class="px-3.5 py-3 tabular-nums text-xs text-[#455956]">2026-12-22</td>
+</tr>
+<!-- Row 2 -->
+<tr class="ledger-row hover:bg-[#F4F7F5]" data-channel="CASH" data-date="2026-12-22" data-search="rcp-2026-0040 rameshwar prasad sharma" data-unbatched="true">
+<td class="px-3.5 py-3 font-mono-id text-xs font-medium text-[#122220]">RCP-2026-0040</td>
+<td class="px-3.5 py-3 font-medium text-[#122220] break-words leading-snug">Rameshwar Prasad Sharma</td>
+<td class="px-3.5 py-3 tabular-nums text-xs text-[#455956]">+91 94122 81904</td>
+<td class="px-3.5 py-3 text-right tabular-nums font-semibold text-[#122220]">₹5,100.00</td>
+<td class="px-3 py-3"><span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-[#FDF1DC] text-[#7A4700]">CASH</span></td>
+<td class="px-3 py-3 text-xs text-[#122220]">Cash</td>
+<td class="px-3 py-3"><span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-[#FDF1DC] text-[#7A4700]">Unbatched</span></td>
+<td class="px-3 py-3 text-center"><span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-[#E4F3EC] text-[#0F4D39]">yes</span></td>
+<td class="px-3.5 py-3 tabular-nums text-xs text-[#455956]">2026-12-22</td>
+</tr>
+<!-- Row 3 -->
+<tr class="ledger-row hover:bg-[#F4F7F5]" data-channel="BANK" data-date="2026-12-21" data-search="rcp-2026-0039 meenakshi sundaram" data-unbatched="false">
+<td class="px-3.5 py-3 font-mono-id text-xs font-medium text-[#122220]">RCP-2026-0039</td>
+<td class="px-3.5 py-3 font-medium text-[#122220] break-words leading-snug">Meenakshi Sundaram</td>
+<td class="px-3.5 py-3 tabular-nums text-xs text-[#455956]">+91 98401 22319</td>
+<td class="px-3.5 py-3 text-right tabular-nums font-semibold text-[#122220]">₹11,000.00</td>
+<td class="px-3 py-3"><span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-[#EAEFED] text-[#122220]">BANK</span></td>
+<td class="px-3 py-3 text-xs text-[#122220]">NEFT</td>
+<td class="px-3 py-3 font-mono-id text-xs text-[#455956]">#CB-408</td>
+<td class="px-3 py-3 text-center"><span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-[#E4F3EC] text-[#0F4D39]">yes</span></td>
+<td class="px-3.5 py-3 tabular-nums text-xs text-[#455956]">2026-12-21</td>
+</tr>
+<!-- Row 4 -->
+<tr class="ledger-row hover:bg-[#F4F7F5]" data-channel="ONLINE" data-date="2026-12-21" data-search="rcp-2026-0038 anirudh deshmukh" data-unbatched="false">
+<td class="px-3.5 py-3 font-mono-id text-xs font-medium text-[#122220]">RCP-2026-0038</td>
+<td class="px-3.5 py-3 font-medium text-[#122220] break-words leading-snug">Anirudh Deshmukh</td>
+<td class="px-3.5 py-3 tabular-nums text-xs text-[#455956]">+91 97654 11208</td>
+<td class="px-3.5 py-3 text-right tabular-nums font-semibold text-[#122220]">₹2,500.00</td>
+<td class="px-3 py-3"><span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-[#E6F0F6] text-[#1B4965]">ONLINE</span></td>
+<td class="px-3 py-3 text-xs text-[#122220]">UPI</td>
+<td class="px-3 py-3 font-mono-id text-xs text-[#455956]">#CB-408</td>
+<td class="px-3 py-3 text-center"><span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-[#E4F3EC] text-[#0F4D39]">yes</span></td>
+<td class="px-3.5 py-3 tabular-nums text-xs text-[#455956]">2026-12-21</td>
+</tr>
+<!-- Row 5 -->
+<tr class="ledger-row hover:bg-[#F4F7F5]" data-channel="CASH" data-date="2026-12-21" data-search="rcp-2026-0037 radhika govind agrawal" data-unbatched="true">
+<td class="px-3.5 py-3 font-mono-id text-xs font-medium text-[#122220]">RCP-2026-0037</td>
+<td class="px-3.5 py-3 font-medium text-[#122220] break-words leading-snug">Radhika Govind Agrawal</td>
+<td class="px-3.5 py-3 tabular-nums text-xs text-[#455956]">+91 98290 55431</td>
+<td class="px-3.5 py-3 text-right tabular-nums font-semibold text-[#122220]">₹1,100.00</td>
+<td class="px-3 py-3"><span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-[#FDF1DC] text-[#7A4700]">CASH</span></td>
+<td class="px-3 py-3 text-xs text-[#122220]">Cash</td>
+<td class="px-3 py-3"><span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-[#FDF1DC] text-[#7A4700]">Unbatched</span></td>
+<td class="px-3 py-3 text-center"><span class="text-xs font-medium text-[#455956]">no</span></td>
+<td class="px-3.5 py-3 tabular-nums text-xs text-[#455956]">2026-12-21</td>
+</tr>
+<!-- Row 6 -->
+<tr class="ledger-row hover:bg-[#F4F7F5]" data-channel="BANK" data-date="2026-12-20" data-search="rcp-2026-0036 vikramaditya singhania" data-unbatched="false">
+<td class="px-3.5 py-3 font-mono-id text-xs font-medium text-[#122220]">RCP-2026-0036</td>
+<td class="px-3.5 py-3 font-medium text-[#122220] break-words leading-snug">Vikramaditya Singhania</td>
+<td class="px-3.5 py-3 tabular-nums text-xs text-[#455956]">+91 98111 77620</td>
+<td class="px-3.5 py-3 text-right tabular-nums font-semibold text-[#122220]">₹51,000.00</td>
+<td class="px-3 py-3"><span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-[#EAEFED] text-[#122220]">BANK</span></td>
+<td class="px-3 py-3 text-xs text-[#122220]">IMPS</td>
+<td class="px-3 py-3 font-mono-id text-xs text-[#455956]">#CB-407</td>
+<td class="px-3 py-3 text-center"><span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-[#E4F3EC] text-[#0F4D39]">yes</span></td>
+<td class="px-3.5 py-3 tabular-nums text-xs text-[#455956]">2026-12-20</td>
+</tr>
+<!-- Row 7 -->
+<tr class="ledger-row hover:bg-[#F4F7F5]" data-channel="CASH" data-date="2026-12-20" data-search="rcp-2026-0035 kavita narayanan" data-unbatched="false">
+<td class="px-3.5 py-3 font-mono-id text-xs font-medium text-[#122220]">RCP-2026-0035</td>
+<td class="px-3.5 py-3 font-medium text-[#122220] break-words leading-snug">Kavita Narayanan</td>
+<td class="px-3.5 py-3 tabular-nums text-xs text-[#455956]">+91 99002 34817</td>
+<td class="px-3.5 py-3 text-right tabular-nums font-semibold text-[#122220]">₹3,500.00</td>
+<td class="px-3 py-3"><span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-[#FDF1DC] text-[#7A4700]">CASH</span></td>
+<td class="px-3 py-3 text-xs text-[#122220]">Cash</td>
+<td class="px-3 py-3 font-mono-id text-xs text-[#455956]">#CB-407</td>
+<td class="px-3 py-3 text-center"><span class="text-xs font-medium text-[#455956]">no</span></td>
+<td class="px-3.5 py-3 tabular-nums text-xs text-[#455956]">2026-12-20</td>
+</tr>
+<!-- Row 8 -->
+<tr class="ledger-row hover:bg-[#F4F7F5]" data-channel="ONLINE" data-date="2026-12-19" data-search="rcp-2026-0034 devendra kumar patel" data-unbatched="false">
+<td class="px-3.5 py-3 font-mono-id text-xs font-medium text-[#122220]">RCP-2026-0034</td>
+<td class="px-3.5 py-3 font-medium text-[#122220] break-words leading-snug">Devendra Kumar Patel</td>
+<td class="px-3.5 py-3 tabular-nums text-xs text-[#455956]">+91 98250 61942</td>
+<td class="px-3.5 py-3 text-right tabular-nums font-semibold text-[#122220]">₹7,500.00</td>
+<td class="px-3 py-3"><span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-[#E6F0F6] text-[#1B4965]">ONLINE</span></td>
+<td class="px-3 py-3 text-xs text-[#122220]">UPI</td>
+<td class="px-3 py-3 font-mono-id text-xs text-[#455956]">#CB-407</td>
+<td class="px-3 py-3 text-center"><span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-[#E4F3EC] text-[#0F4D39]">yes</span></td>
+<td class="px-3.5 py-3 tabular-nums text-xs text-[#455956]">2026-12-19</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Mobile Stacked Cards (zero horizontal overflow) -->
+<div class="md:hidden divide-y divide-[#CED8D3]">
+<div class="p-4 space-y-2">
+<div class="flex items-center justify-between">
+<span class="font-mono-id text-xs font-semibold text-[#122220]">RCP-2026-0041</span>
+<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-[#E6F0F6] text-[#1B4965]">ONLINE</span>
+</div>
+<div class="font-semibold text-sm text-[#122220]">Aleksandra Wiśniewska-Kowalczyk</div>
+<div class="flex items-center justify-between text-xs text-[#455956]">
+<span class="tabular-nums">+91 98765 43210</span>
+<span class="tabular-nums font-semibold text-sm text-[#122220]">₹25,000.00</span>
+</div>
+<div class="flex items-center justify-between text-xs text-[#455956] pt-1">
+<span>Card · <span class="font-mono-id">#CB-408</span></span>
+<span class="tabular-nums">2026-12-22</span>
+</div>
+</div>
+<div class="p-4 space-y-2">
+<div class="flex items-center justify-between">
+<span class="font-mono-id text-xs font-semibold text-[#122220]">RCP-2026-0040</span>
+<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-[#FDF1DC] text-[#7A4700]">CASH</span>
+</div>
+<div class="font-semibold text-sm text-[#122220]">Rameshwar Prasad Sharma</div>
+<div class="flex items-center justify-between text-xs text-[#455956]">
+<span class="tabular-nums">+91 94122 81904</span>
+<span class="tabular-nums font-semibold text-sm text-[#122220]">₹5,100.00</span>
+</div>
+<div class="flex items-center justify-between text-xs text-[#455956] pt-1">
+<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-[#FDF1DC] text-[#7A4700]">Unbatched</span>
+<span class="tabular-nums">2026-12-22</span>
+</div>
+</div>
+</div>
+<!-- Bottom Pagination Footer -->
+<div class="px-4 py-3 border-t border-[#CED8D3] bg-white flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+<div class="text-xs sm:text-sm text-[#455956] tabular-nums" id="paginationInfo">Showing 1–8 of 8 donations</div>
+<div class="flex items-center gap-2">
+<button class="px-3 py-1.5 rounded-lg border border-[#CED8D3] bg-[#F4F7F5] text-xs font-medium text-[#455956]/60 cursor-not-allowed" disabled="" type="button">Previous</button>
+<button class="px-3 py-1.5 rounded-lg border border-[#CED8D3] bg-[#F4F7F5] text-xs font-medium text-[#455956]/60 cursor-not-allowed" disabled="" type="button">Next</button>
+</div>
+</div>
+</section>
+</div>
+</main>
+<!-- Mobile BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex lg:hidden justify-around items-center px-2 py-1.5 bg-white border-t border-[#CED8D3]">
+<a class="flex flex-col items-center justify-center text-[#455956] px-3 py-1.5" href="#">
+<span class="material-symbols-outlined text-[20px]">dashboard</span>
+<span class="text-xs font-medium">Overview</span>
+</a>
+<a class="flex flex-col items-center justify-center text-[#455956] px-3 py-1.5" href="#">
+<span class="material-symbols-outlined text-[20px]">pets</span>
+<span class="text-xs font-medium">Cows</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-[#9B5306]/15 text-[#9B5306] rounded-lg px-3 py-1.5" href="#">
+<span class="material-symbols-outlined text-[20px]">payments</span>
+<span class="text-xs font-medium">Donations</span>
+</a>
+<a class="flex flex-col items-center justify-center text-[#455956] px-3 py-1.5" href="#">
+<span class="material-symbols-outlined text-[20px]">menu</span>
+<span class="text-xs font-medium">More</span>
+</a>
+</nav>
+<script>
+    (function () {
+      const searchInput = document.getElementById('searchInput');
+      const unbatchedOnly = document.getElementById('unbatchedOnly');
+      const dateFrom = document.getElementById('dateFrom');
+      const dateTo = document.getElementById('dateTo');
+      const pills = document.querySelectorAll('.channel-pill');
+      const rows = document.querySelectorAll('.ledger-row');
+      const paginationInfo = document.getElementById('paginationInfo');
+
+      let activeChannel = 'ALL';
+
+      function applyFilters() {
+        const query = (searchInput.value || '').trim().toLowerCase();
+        const onlyUnbatched = unbatchedOnly.checked;
+        const fromVal = dateFrom.value;
+        const toVal = dateTo.value;
+
+        let visibleCount = 0;
+
+        rows.forEach((row) => {
+          const ch = row.getAttribute('data-channel');
+          const unbatched = row.getAttribute('data-unbatched') === 'true';
+          const rowDate = row.getAttribute('data-date');
+          const searchStr = row.getAttribute('data-search') || '';
+
+          const matchChannel = activeChannel === 'ALL' || ch === activeChannel;
+          const matchUnbatched = !onlyUnbatched || unbatched;
+          const matchSearch = !query || searchStr.includes(query);
+          const matchFrom = !fromVal || rowDate >= fromVal;
+          const matchTo = !toVal || rowDate <= toVal;
+
+          if (matchChannel && matchUnbatched && matchSearch && matchFrom && matchTo) {
+            row.classList.remove('hidden');
+            visibleCount++;
+          } else {
+            row.classList.add('hidden');
+          }
+        });
+
+        paginationInfo.textContent = visibleCount === 0
+          ? 'Showing 0 of 8 donations'
+          : `Showing 1–${visibleCount} of ${visibleCount} donations`;
+      }
+
+      pills.forEach((pill) => {
+        pill.addEventListener('click', () => {
+          activeChannel = pill.getAttribute('data-channel');
+          pills.forEach((p) => {
+            p.classList.remove('bg-primary', 'text-white');
+            p.classList.add('text-[#455956]');
+          });
+          pill.classList.add('bg-primary', 'text-white');
+          pill.classList.remove('text-[#455956]');
+          applyFilters();
+        });
+      });
+
+      searchInput.addEventListener('input', applyFilters);
+      unbatchedOnly.addEventListener('change', applyFilters);
+      dateFrom.addEventListener('change', applyFilters);
+      dateTo.addEventListener('change', applyFilters);
+    })();
+  </script>
+</body></html>

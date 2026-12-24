@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Gaushala — Public Portal</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&amp;family=Public+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "primary": "#0E3B3E",
+            "background-light": "#f6f8f8",
+            "background-dark": "#131f1f",
+          },
+          fontFamily: {
+            "display": ["Public Sans"]
+          },
+          borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+        },
+      },
+    }
+  </script>
+<style>
+    body {
+      font-family: 'Public Sans', sans-serif;
+      background-color: #EAEFED;
+      color: #122220;
+    }
+    .font-headline {
+      font-family: 'Bricolage Grotesque', sans-serif;
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="min-h-screen flex justify-center bg-[#EAEFED] antialiased overflow-x-hidden">
+<div class="relative w-full max-w-[390px] min-h-screen bg-[#F4F7F5] shadow-xl overflow-hidden flex flex-col">
+<header class="sticky top-0 w-full h-14 bg-primary flex justify-between items-center px-4 z-20">
+<div class="flex items-center gap-2.5">
+<span class="material-symbols-outlined text-white text-[22px]" data-icon="temple_hindu">temple_hindu</span>
+<span class="text-xl font-headline font-bold text-white tracking-tight">Gaushala</span>
+</div>
+<button aria-label="Open navigation menu" class="min-w-[44px] min-h-[44px] flex items-center justify-center text-[#CBE0DC] hover:bg-[#1E5B46] rounded-lg transition-all duration-150 active:scale-[0.98]" id="openDrawerBtn" type="button">
+<span class="material-symbols-outlined text-[24px]" data-icon="menu">menu</span>
+</button>
+</header>
+<main class="flex-1 flex flex-col px-4 pt-5 pb-8 gap-6">
+<section class="flex flex-col gap-4">
+<div class="relative w-full aspect-[4/3] rounded-lg overflow-hidden border border-[#CED8D3] bg-[#EAEFED]">
+<img class="w-full h-full object-cover" data-alt="A serene sunlit Indian Gaushala courtyard with whitewashed lime-wash walls, traditional wooden pillars, and healthy indigenous Gir cows resting peacefully in the shade. Warm morning light filters through neem trees, casting soft shadows on the clean stone-paved courtyard. The visual style is calm, architectural, and documentary, harmonizing with a deep sanctuary teal and lime-wash palette." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBY1PXA0gHocbqIt5OJrCxPegz3-Bot09MUIiTz_vwa5Gx0csgISiEw7f9v0O9wAwvHUfDuQbc8nBqR8ZMo2_VWG_GmN_NBrp45WwS7TOSCuKJSQpDCgU-PKWZluSyzGv5AGIqpcMjEXqIL6Use2LE35mpiuQ0iX37ZdPgp_XZbwjun-_Cy7Gl02iNrVvvBdMD5Sfrf2c2MsBvUQ5ZIxcyQP00rbOcUbbXYRYHPNgYxMe8MGit8qOtALl7ewglIGQ"/>
+</div>
+<div class="flex flex-col gap-3">
+<h1 class="font-headline font-bold text-[26px] leading-[1.18] tracking-tight text-[#122220]">
+            Adopt, support, and shop with India's Gaushalas
+          </h1>
+<p class="text-[15px] leading-relaxed text-[#455956]">
+            Direct cow sponsorship, verified sanctuary listings, and pure A2 farm produce from community-run shelters.
+          </p>
+</div>
+<div class="flex flex-col gap-2.5 pt-1">
+<a class="w-full min-h-[48px] bg-[#9B5306] text-white font-semibold text-[15px] rounded-lg flex items-center justify-center px-5 transition-all duration-150 active:scale-[0.98]" href="#sponsor">
+            Sponsor a Cow
+          </a>
+<a class="w-full min-h-[48px] bg-white border border-[#CED8D3] text-primary font-semibold text-[15px] rounded-lg flex items-center justify-center px-5 transition-all duration-150 active:scale-[0.98]" href="#browse">
+            Browse Gaushalas
+          </a>
+</div>
+</section>
+<section class="grid grid-cols-2 gap-3 pt-2">
+<div class="bg-white border border-[#CED8D3] rounded-lg p-3 flex flex-col gap-2">
+<div class="w-full aspect-square rounded overflow-hidden bg-[#EAEFED]">
+<img class="w-full h-full object-cover" data-alt="A close-up portrait of a gentle white and brown indigenous Sahiwal cow standing in a clean, sunlit lime-wash shelter courtyard. Soft natural daylight highlights her calm expression and traditional brass bell. Architectural photography style with muted earthy tones and deep sanctuary teal accents." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBDg0_dUNeWC9FbAMrfedIR9XabNcrScdSVGLx9kKG43POmykDtc-GYjbEXIWyQe4g3fFQ0Wimzofo79_C0zo2op5rjnkX6VFm9QyvpdCmAzfIAQr37DPcqp_DSaIcnu1rBz7tkJVo1lp5JI6xrg3s8phPF9f7C0LnDTRjbOOaJB6xSkLEDjxfNa_TovetnM9ghspvI3sV9zEGg1AXqQZIk-3Js0zg-CZVWi7bFw-RAIwWVURZFydeIWJTKVk7uDg"/>
+</div>
+<div class="flex items-center justify-between">
+<span class="font-headline font-bold text-[15px] text-[#122220]">Ganga</span>
+<span class="text-[11px] font-medium px-2 py-0.5 rounded-full bg-[#E4F3EC] text-[#0F4D39]">Healthy</span>
+</div>
+<span class="text-[13px] text-[#455956] tabular-nums">₹1,500 / month</span>
+</div>
+<div class="bg-white border border-[#CED8D3] rounded-lg p-3 flex flex-col gap-2">
+<div class="w-full aspect-square rounded overflow-hidden bg-[#EAEFED]">
+<img class="w-full h-full object-cover" data-alt="A glass jar of golden Bilona A2 cow ghee resting on a clean, textured lime-wash plaster surface beside fresh neem leaves. Soft natural courtyard light creates a warm, authentic, and minimal aesthetic with crisp shadows." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBUCp20se-uDZpMOA4bUWUUssTjY3qVfqT2z_QnWZbpcBPOKvMDNJgXAlFfvnBNou-U3elcCnL3BBZrIKnET6Q92XgBkAAkmB37-AyqDUqtGN2NzSZyYqUt5rE_Q3caQsO8tBmzXYEara1zex4c4VqeyAQsHNyJYf0IBmpsRLHk-GOS5BxzZeTGoSSHkrpxqN9hXUKERkklJpPJxJeSrZrt4p4l9YecgHKi5iYrjoWjnP0IpbNqeuhJUPJhwSCTnw"/>
+</div>
+<div class="flex items-center justify-between">
+<span class="font-headline font-bold text-[15px] text-[#122220]">A2 Bilona Ghee</span>
+<span class="text-[11px] font-medium px-2 py-0.5 rounded-full bg-[#E6F0F6] text-[#1B4965]">500 ml</span>
+</div>
+<span class="text-[13px] text-[#455956] tabular-nums">₹950</span>
+</div>
+</section>
+</main>
+<div class="fixed inset-0 max-w-[390px] mx-auto bg-[#122220]/60 backdrop-blur-[1px] z-40 transition-opacity duration-200" id="drawerScrim"></div>
+<aside aria-label="Main navigation" class="fixed top-0 bottom-0 left-0 max-w-[312px] w-[82%] bg-primary z-50 flex flex-col justify-between p-4 shadow-2xl transition-transform duration-200 translate-x-0" id="navDrawer" style="left: max(0px, calc(50% - 195px));">
+<div class="flex flex-col">
+<div class="flex items-center justify-between pb-5">
+<div class="flex items-center gap-2.5">
+<svg aria-hidden="true" class="shrink-0" fill="none" height="24" viewbox="0 0 24 24" width="24">
+<path d="M4 21V11C4 6.58172 7.58172 3 12 3C16.4183 3 20 6.58172 20 11V21" stroke="#FFFFFF" stroke-linecap="round" stroke-width="2"></path>
+<path d="M8 21V12C8 9.79086 9.79086 8 12 8C14.2091 8 16 9.79086 16 12V21" stroke="#CBE0DC" stroke-linecap="round" stroke-width="1.75"></path>
+<line stroke="#FFFFFF" stroke-linecap="round" stroke-width="2" x1="2" x2="22" y1="21" y2="21"></line>
+</svg>
+<span class="font-headline font-bold text-xl text-white tracking-tight">Gaushala</span>
+</div>
+<button aria-label="Close navigation menu" class="min-w-[44px] min-h-[44px] flex items-center justify-center text-[#CBE0DC] hover:text-white hover:bg-[#1E5B46] rounded-lg transition-colors" id="closeDrawerBtn" type="button">
+<svg aria-hidden="true" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="20">
+<line x1="18" x2="6" y1="6" y2="18"></line>
+<line x1="6" x2="18" y1="6" y2="18"></line>
+</svg>
+</button>
+</div>
+<nav class="flex flex-col gap-1">
+<a class="min-h-[48px] flex items-center gap-3.5 px-3 rounded-lg text-white font-medium text-[15px] hover:bg-[#1E5B46] transition-colors" href="#gaushalas">
+<svg aria-hidden="true" fill="none" height="20" stroke="#CBE0DC" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewbox="0 0 24 24" width="20">
+<path d="M3 21h18"></path>
+<path d="M5 21V7l7-4 7 4v14"></path>
+<path d="M9 21v-6a3 3 0 0 1 6 0v6"></path>
+</svg>
+<span>Gaushalas</span>
+</a>
+<a class="min-h-[48px] flex items-center gap-3.5 px-3 rounded-lg text-white font-medium text-[15px] hover:bg-[#1E5B46] transition-colors" href="#cows-for-adoption">
+<svg aria-hidden="true" fill="none" height="20" stroke="#CBE0DC" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewbox="0 0 24 24" width="20">
+<path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"></path>
+</svg>
+<span>Cows for adoption</span>
+</a>
+<a class="min-h-[48px] flex items-center gap-3.5 px-3 rounded-lg text-white font-medium text-[15px] hover:bg-[#1E5B46] transition-colors" href="#shop">
+<svg aria-hidden="true" fill="none" height="20" stroke="#CBE0DC" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewbox="0 0 24 24" width="20">
+<path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"></path>
+<path d="M3 6h18"></path>
+<path d="M16 10a4 4 0 0 1-8 0"></path>
+</svg>
+<span>Shop A2 &amp; Farm Products</span>
+</a>
+<div class="my-2 border-t border-white/15"></div>
+<a class="min-h-[48px] flex items-center gap-3.5 px-3 rounded-lg text-[#CBE0DC] font-medium text-[15px] hover:text-white hover:bg-[#1E5B46] transition-colors" href="#register">
+<svg aria-hidden="true" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewbox="0 0 24 24" width="20">
+<path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"></path>
+<polyline points="14 2 14 8 20 8"></polyline>
+<line x1="12" x2="12" y1="18" y2="12"></line>
+<line x1="9" x2="15" y1="15" y2="15"></line>
+</svg>
+<span>Register a Gaushala</span>
+</a>
+<a class="min-h-[48px] flex items-center gap-3.5 px-3 rounded-lg text-[#CBE0DC] font-medium text-[15px] hover:text-white hover:bg-[#1E5B46] transition-colors" href="#apk">
+<svg aria-hidden="true" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewbox="0 0 24 24" width="20">
+<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+<polyline points="7 10 12 15 17 10"></polyline>
+<line x1="12" x2="12" y1="15" y2="3"></line>
+</svg>
+<span>Download Android APK</span>
+</a>
+</nav>
+</div>
+<div class="pt-4">
+<a class="w-full h-12 border border-[#CBE0DC] text-white font-medium text-[15px] rounded-lg flex items-center justify-center hover:bg-white/10 transition-colors active:scale-[0.98]" href="#operator-login">
+          Operator Login
+        </a>
+</div>
+</aside>
+</div>
+<script>
+    const drawer = document.getElementById('navDrawer');
+    const scrim = document.getElementById('drawerScrim');
+    const openBtn = document.getElementById('openDrawerBtn');
+    const closeBtn = document.getElementById('closeDrawerBtn');
+
+    function closeDrawer() {
+      drawer.classList.add('-translate-x-full', 'pointer-events-none', 'opacity-0');
+      scrim.classList.add('opacity-0', 'pointer-events-none');
+    }
+
+    function openDrawer() {
+      drawer.classList.remove('-translate-x-full', 'pointer-events-none', 'opacity-0');
+      scrim.classList.remove('opacity-0', 'pointer-events-none');
+    }
+
+    closeBtn.addEventListener('click', closeDrawer);
+    scrim.addEventListener('click', closeDrawer);
+    openBtn.addEventListener('click', openDrawer);
+  </script>
+</body></html>

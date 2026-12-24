@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Gaushalas — Gaushala Desk</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&amp;family=Public+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "primary": "#0E3B3E",
+            "background-light": "#f6f8f8",
+            "background-dark": "#131f1f",
+          },
+          fontFamily: {
+            "display": ["Public Sans"]
+          },
+          borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+        },
+      },
+    }
+  </script>
+<style>
+    body {
+      font-family: 'Public Sans', sans-serif;
+      background-color: #F4F7F5;
+      color: #122220;
+    }
+    .font-mono-code {
+      font-family: 'JetBrains Mono', monospace;
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20;
+    }
+    .sidebar-scroll::-webkit-scrollbar {
+      width: 4px;
+    }
+    .sidebar-scroll::-webkit-scrollbar-thumb {
+      background: rgba(255, 255, 255, 0.18);
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="bg-background-light text-[#122220] antialiased selection:bg-primary/15 selection:text-primary">
+<div class="min-h-screen flex flex-col lg:flex-row">
+<aside class="hidden lg:flex flex-col justify-between fixed left-0 top-0 h-screen w-[248px] bg-primary text-white px-3 py-4 z-40">
+<div class="flex flex-col min-h-0 flex-1">
+<div class="px-2 pb-3">
+<div class="flex items-center gap-2.5">
+<div class="w-8 h-8 rounded-lg bg-white/10 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-white text-[20px]" data-icon="temple_hindu">temple_hindu</span>
+</div>
+<div class="min-w-0">
+<div class="font-display text-lg font-bold text-white leading-tight truncate">Gaushala Desk</div>
+<div class="text-xs text-white/75 truncate">Vrindavan Dham</div>
+</div>
+</div>
+<button class="mt-3 w-full flex items-center justify-between px-2.5 py-2 rounded-lg bg-white/10 hover:bg-white/15 text-xs font-medium text-white min-h-[36px]" type="button">
+<span class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px]" data-icon="sync_alt">sync_alt</span>
+<span>Platform Console</span>
+</span>
+<span class="material-symbols-outlined text-[16px] text-white/70" data-icon="chevron_right">chevron_right</span>
+</button>
+</div>
+<nav aria-label="Main Navigation" class="flex-1 overflow-y-auto sidebar-scroll space-y-0.5 pr-1 mt-1">
+<a class="flex items-center gap-2.5 px-2.5 py-2 rounded text-sm font-medium text-white/80 hover:bg-white/10 hover:text-white" href="#">
+<span class="material-symbols-outlined text-[18px]" data-icon="dashboard">dashboard</span>
+<span>Overview</span>
+</a>
+<a aria-current="page" class="flex items-center gap-2.5 px-2.5 py-2 rounded text-sm font-semibold text-white bg-white/10 border-l-4 border-[#9B5306]" href="#">
+<span class="material-symbols-outlined text-[18px]" data-icon="temple_hindu">temple_hindu</span>
+<span>Gaushalas</span>
+</a>
+<a class="flex items-center gap-2.5 px-2.5 py-2 rounded text-sm font-medium text-white/80 hover:bg-white/10 hover:text-white" href="#">
+<span class="material-symbols-outlined text-[18px]" data-icon="pets">pets</span>
+<span>Cows</span>
+</a>
+<a class="flex items-center gap-2.5 px-2.5 py-2 rounded text-sm font-medium text-white/80 hover:bg-white/10 hover:text-white" href="#">
+<span class="material-symbols-outlined text-[18px]" data-icon="inventory_2">inventory_2</span>
+<span>Products</span>
+</a>
+<a class="flex items-center gap-2.5 px-2.5 py-2 rounded text-sm font-medium text-white/80 hover:bg-white/10 hover:text-white" href="#">
+<span class="material-symbols-outlined text-[18px]" data-icon="volunteer_activism">volunteer_activism</span>
+<span>Adoptions</span>
+</a>
+<a class="flex items-center gap-2.5 px-2.5 py-2 rounded text-sm font-medium text-white/80 hover:bg-white/10 hover:text-white" href="#">
+<span class="material-symbols-outlined text-[18px]" data-icon="shopping_bag">shopping_bag</span>
+<span>Orders</span>
+</a>
+<a class="flex items-center gap-2.5 px-2.5 py-2 rounded text-sm font-medium text-white/80 hover:bg-white/10 hover:text-white" href="#">
+<span class="material-symbols-outlined text-[18px]" data-icon="payments">payments</span>
+<span>Donations</span>
+</a>
+<a class="flex items-center gap-2.5 px-2.5 py-2 rounded text-sm font-medium text-white/80 hover:bg-white/10 hover:text-white" href="#">
+<span class="material-symbols-outlined text-[18px]" data-icon="account_balance_wallet">account_balance_wallet</span>
+<span>Cash batches</span>
+</a>
+<a class="flex items-center gap-2.5 px-2.5 py-2 rounded text-sm font-medium text-white/80 hover:bg-white/10 hover:text-white" href="#">
+<span class="material-symbols-outlined text-[18px]" data-icon="redeem">redeem</span>
+<span>Kind donations</span>
+</a>
+<a class="flex items-center gap-2.5 px-2.5 py-2 rounded text-sm font-medium text-white/80 hover:bg-white/10 hover:text-white" href="#">
+<span class="material-symbols-outlined text-[18px]" data-icon="receipt_long">receipt_long</span>
+<span>Day expenses</span>
+</a>
+<a class="flex items-center gap-2.5 px-2.5 py-2 rounded text-sm font-medium text-white/80 hover:bg-white/10 hover:text-white" href="#">
+<span class="material-symbols-outlined text-[18px]" data-icon="handshake">handshake</span>
+<span>Sponsor expenses</span>
+</a>
+<a class="flex items-center gap-2.5 px-2.5 py-2 rounded text-sm font-medium text-white/80 hover:bg-white/10 hover:text-white" href="#">
+<span class="material-symbols-outlined text-[18px]" data-icon="assessment">assessment</span>
+<span>Reports</span>
+</a>
+<a class="flex items-center gap-2.5 px-2.5 py-2 rounded text-sm font-medium text-white/80 hover:bg-white/10 hover:text-white" href="#">
+<span class="material-symbols-outlined text-[18px]" data-icon="engineering">engineering</span>
+<span>Labour</span>
+</a>
+<a class="flex items-center gap-2.5 px-2.5 py-2 rounded text-sm font-medium text-white/80 hover:bg-white/10 hover:text-white" href="#">
+<span class="material-symbols-outlined text-[18px]" data-icon="sms">sms</span>
+<span>SMS log</span>
+</a>
+<a class="flex items-center gap-2.5 px-2.5 py-2 rounded text-sm font-medium text-white/80 hover:bg-white/10 hover:text-white" href="#">
+<span class="material-symbols-outlined text-[18px]" data-icon="sync_alt">sync_alt</span>
+<span>Import / Export</span>
+</a>
+<a class="flex items-center gap-2.5 px-2.5 py-2 rounded text-sm font-medium text-white/80 hover:bg-white/10 hover:text-white" href="#">
+<span class="material-symbols-outlined text-[18px]" data-icon="history">history</span>
+<span>Audit log</span>
+</a>
+<a class="flex items-center gap-2.5 px-2.5 py-2 rounded text-sm font-medium text-white/80 hover:bg-white/10 hover:text-white" href="#">
+<span class="material-symbols-outlined text-[18px]" data-icon="group">group</span>
+<span>Users</span>
+</a>
+</nav>
+</div>
+<div class="pt-3 mt-2 border-t border-white/15 space-y-1">
+<div class="flex items-center gap-2 px-2.5 py-1.5 text-xs font-medium text-white/90">
+<span class="material-symbols-outlined text-[16px] text-white/75" data-icon="admin_panel_settings">admin_panel_settings</span>
+<span class="truncate">SUPER_ADMIN · admin@gaushala.in</span>
+</div>
+<a class="flex items-center gap-2.5 px-2.5 py-1.5 rounded text-xs font-medium text-white/80 hover:bg-white/10 hover:text-white" href="#">
+<span class="material-symbols-outlined text-[16px]" data-icon="public">public</span>
+<span>Public web</span>
+</a>
+<a class="flex items-center gap-2.5 px-2.5 py-1.5 rounded text-xs font-medium text-white/80 hover:bg-white/10 hover:text-white" href="#">
+<span class="material-symbols-outlined text-[16px]" data-icon="logout">logout</span>
+<span>Sign out</span>
+</a>
+</div>
+</aside>
+<header class="flex lg:hidden justify-between items-center w-full px-4 h-14 bg-primary text-white sticky top-0 z-30 shadow-sm">
+<div class="flex items-center gap-2.5">
+<button aria-label="Open menu" class="w-11 h-11 -ml-2 flex items-center justify-center rounded-lg hover:bg-white/10" id="mobileMenuBtn" type="button">
+<span class="material-symbols-outlined text-[22px]" data-icon="menu">menu</span>
+</button>
+<span class="font-display text-base font-bold tracking-tight text-white">Gaushala Desk</span>
+</div>
+<div class="flex items-center gap-1.5">
+<button class="px-2.5 py-1.5 rounded bg-white/10 text-xs font-medium text-white" type="button">Platform Console</button>
+<button aria-label="Refresh" class="w-11 h-11 flex items-center justify-center rounded-lg hover:bg-white/10" onclick="handleRefresh()" type="button">
+<span class="material-symbols-outlined text-[20px]" data-icon="refresh">refresh</span>
+</button>
+</div>
+</header>
+<main class="flex-1 lg:ml-[248px] min-w-0 pb-24 lg:pb-10">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+<div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+<div>
+<h1 class="text-2xl font-bold tracking-tight text-[#122220]">Gaushalas</h1>
+<p class="text-sm text-[#455956] mt-0.5">Add, edit, delete Gaushalas</p>
+</div>
+<div class="flex items-center gap-3">
+<button class="inline-flex items-center justify-center gap-2 px-4 py-2.5 min-h-[44px] rounded-lg bg-white border border-[#CED8D3] text-sm font-medium text-[#122220] hover:bg-[#EAEFED]" onclick="handleRefresh()" type="button">
+<span class="material-symbols-outlined text-[18px] text-[#455956]" data-icon="refresh">refresh</span>
+<span>Refresh</span>
+</button>
+</div>
+</div>
+<section class="bg-white rounded-lg border border-[#CED8D3] overflow-hidden">
+<div class="px-5 py-4 border-b border-[#CED8D3] flex items-center justify-between">
+<h2 class="text-base font-semibold text-[#122220] tabular-nums">All Gaushalas (<span id="gaushalaCount">9</span>)</h2>
+<span class="text-xs text-[#455956] tabular-nums">Showing 1–5 of 9 · 2026</span>
+</div>
+<div class="hidden md:block">
+<table class="w-full text-left border-collapse table-fixed">
+<thead class="bg-[#1A3333] text-white sticky top-0 z-10">
+<tr>
+<th class="w-[22%] px-5 py-3 text-xs font-semibold uppercase tracking-wider" scope="col">NAME</th>
+<th class="w-[14%] px-4 py-3 text-xs font-semibold uppercase tracking-wider" scope="col">CITY</th>
+<th class="w-[15%] px-4 py-3 text-xs font-semibold uppercase tracking-wider" scope="col">STATE</th>
+<th class="w-[31%] px-4 py-3 text-xs font-semibold uppercase tracking-wider" scope="col">DESCRIPTION</th>
+<th class="w-[18%] px-5 py-3 text-xs font-semibold uppercase tracking-wider text-right" scope="col">ACTIONS</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-[#CED8D3] text-sm" id="gaushalaTableBody">
+<tr class="hover:bg-[#F4F7F5]" data-id="1">
+<td class="px-5 py-3.5 font-semibold text-[#122220] align-top">Amritdhara Goshala</td>
+<td class="px-4 py-3.5 text-[#455956] align-top">Jaipur</td>
+<td class="px-4 py-3.5 text-[#455956] align-top">Rajasthan</td>
+<td class="px-4 py-3.5 text-[#455956] align-top">
+<p class="line-clamp-2">Desert-adapted breeds, fodder banks, and open paddock adoption visits</p>
+</td>
+<td class="px-5 py-3.5 text-right align-top">
+<div class="inline-flex items-center justify-end gap-2">
+<button class="px-2.5 py-1.5 rounded text-xs font-medium text-primary hover:bg-primary/10" onclick="selectForEdit(1)" type="button">Edit</button>
+<button class="px-2.5 py-1.5 rounded text-xs font-medium text-[#8B1E1E] hover:bg-[#FCEAEA]" onclick="promptDelete(1)" type="button">Delete</button>
+</div>
+</td>
+</tr>
+<tr class="hover:bg-[#F4F7F5]" data-id="2">
+<td class="px-5 py-3.5 font-semibold text-[#122220] align-top">Kamdhenu Seva Trust</td>
+<td class="px-4 py-3.5 text-[#455956] align-top">Ahmedabad</td>
+<td class="px-4 py-3.5 text-[#455956] align-top">Gujarat</td>
+<td class="px-4 py-3.5 text-[#455956] align-top">
+<p class="line-clamp-2">Indigenous Gir &amp; Kankrej sanctuary with daily A2 dairy seva</p>
+</td>
+<td class="px-5 py-3.5 text-right align-top">
+<div class="inline-flex items-center justify-end gap-2">
+<button class="px-2.5 py-1.5 rounded text-xs font-medium text-primary hover:bg-primary/10" onclick="selectForEdit(2)" type="button">Edit</button>
+<button class="px-2.5 py-1.5 rounded text-xs font-medium text-[#8B1E1E] hover:bg-[#FCEAEA]" onclick="promptDelete(2)" type="button">Delete</button>
+</div>
+</td>
+</tr>
+<tr class="hover:bg-[#F4F7F5]" data-id="3">
+<td class="px-5 py-3.5 font-semibold text-[#122220] align-top">Nandigram Gaushala</td>
+<td class="px-4 py-3.5 text-[#455956] align-top">Nashik</td>
+<td class="px-4 py-3.5 text-[#455956] align-top">Maharashtra</td>
+<td class="px-4 py-3.5 text-[#455956] align-top">
+<p class="line-clamp-2">Riverbank shelter focused on rescued cattle rehabilitation and organic farming</p>
+</td>
+<td class="px-5 py-3.5 text-right align-top">
+<div class="inline-flex items-center justify-end gap-2">
+<button class="px-2.5 py-1.5 rounded text-xs font-medium text-primary hover:bg-primary/10" onclick="selectForEdit(3)" type="button">Edit</button>
+<button class="px-2.5 py-1.5 rounded text-xs font-medium text-[#8B1E1E] hover:bg-[#FCEAEA]" onclick="promptDelete(3)" type="button">Delete</button>
+</div>
+</td>
+</tr>
+<tr class="bg-[#FDF1DC]/35 hover:bg-[#FDF1DC]/50" data-id="4">
+<td class="px-5 py-3.5 font-semibold text-[#122220] align-top">Shri Krishna Gaushala</td>
+<td class="px-4 py-3.5 text-[#455956] align-top">Vrindavan</td>
+<td class="px-4 py-3.5 text-[#455956] align-top">Uttar Pradesh</td>
+<td class="px-4 py-3.5 text-[#455956] align-top">
+<p class="line-clamp-2">Heritage Braj sanctuary caring for aged and rescued cows with daily vet rounds</p>
+</td>
+<td class="px-5 py-3.5 text-right align-top">
+<div class="inline-flex items-center justify-end gap-1.5 flex-wrap">
+<button class="px-2.5 py-1.5 rounded text-xs font-semibold bg-primary/10 text-primary" onclick="selectForEdit(4)" type="button">Edit</button>
+<button class="px-2.5 py-1.5 rounded text-xs font-semibold bg-[#8B1E1E] text-white hover:bg-[#731818]" onclick="confirmDelete(4)" type="button">Confirm delete</button>
+<button class="px-2 py-1.5 rounded text-xs font-medium text-[#455956] hover:bg-[#EAEFED]" onclick="cancelDelete(4)" type="button">Cancel</button>
+</div>
+</td>
+</tr>
+<tr class="hover:bg-[#F4F7F5]" data-id="5">
+<td class="px-5 py-3.5 font-semibold text-[#122220] align-top">Gauvan Seva Dham</td>
+<td class="px-4 py-3.5 text-[#455956] align-top">—</td>
+<td class="px-4 py-3.5 text-[#455956] align-top">—</td>
+<td class="px-4 py-3.5 text-[#455956] align-top">
+<p class="line-clamp-2">Community-supported shelter for abandoned cattle and seasonal fodder distribution</p>
+</td>
+<td class="px-5 py-3.5 text-right align-top">
+<div class="inline-flex items-center justify-end gap-2">
+<button class="px-2.5 py-1.5 rounded text-xs font-medium text-primary hover:bg-primary/10" onclick="selectForEdit(5)" type="button">Edit</button>
+<button class="px-2.5 py-1.5 rounded text-xs font-medium text-[#8B1E1E] hover:bg-[#FCEAEA]" onclick="promptDelete(5)" type="button">Delete</button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="md:hidden divide-y divide-[#CED8D3]">
+<div class="p-4 space-y-2">
+<div class="flex items-start justify-between gap-2">
+<div>
+<div class="font-semibold text-[#122220]">Amritdhara Goshala</div>
+<div class="text-xs text-[#455956]">Jaipur, Rajasthan</div>
+</div>
+<div class="flex items-center gap-1">
+<button class="px-3 py-2 text-xs font-medium text-primary" onclick="selectForEdit(1)" type="button">Edit</button>
+<button class="px-3 py-2 text-xs font-medium text-[#8B1E1E]" onclick="promptDelete(1)" type="button">Delete</button>
+</div>
+</div>
+<p class="text-sm text-[#455956] line-clamp-2">Desert-adapted breeds, fodder banks, and open paddock adoption visits</p>
+</div>
+<div class="p-4 space-y-2">
+<div class="flex items-start justify-between gap-2">
+<div>
+<div class="font-semibold text-[#122220]">Kamdhenu Seva Trust</div>
+<div class="text-xs text-[#455956]">Ahmedabad, Gujarat</div>
+</div>
+<div class="flex items-center gap-1">
+<button class="px-3 py-2 text-xs font-medium text-primary" onclick="selectForEdit(2)" type="button">Edit</button>
+<button class="px-3 py-2 text-xs font-medium text-[#8B1E1E]" onclick="promptDelete(2)" type="button">Delete</button>
+</div>
+</div>
+<p class="text-sm text-[#455956] line-clamp-2">Indigenous Gir &amp; Kankrej sanctuary with daily A2 dairy seva</p>
+</div>
+<div class="p-4 space-y-2">
+<div class="flex items-start justify-between gap-2">
+<div>
+<div class="font-semibold text-[#122220]">Nandigram Gaushala</div>
+<div class="text-xs text-[#455956]">Nashik, Maharashtra</div>
+</div>
+<div class="flex items-center gap-1">
+<button class="px-3 py-2 text-xs font-medium text-primary" onclick="selectForEdit(3)" type="button">Edit</button>
+<button class="px-3 py-2 text-xs font-medium text-[#8B1E1E]" onclick="promptDelete(3)" type="button">Delete</button>
+</div>
+</div>
+<p class="text-sm text-[#455956] line-clamp-2">Riverbank shelter focused on rescued cattle rehabilitation and organic farming</p>
+</div>
+<div class="p-4 space-y-2 bg-[#FDF1DC]/35">
+<div class="flex items-start justify-between gap-2">
+<div>
+<div class="font-semibold text-[#122220]">Shri Krishna Gaushala</div>
+<div class="text-xs text-[#455956]">Vrindavan, Uttar Pradesh</div>
+</div>
+</div>
+<p class="text-sm text-[#455956] line-clamp-2">Heritage Braj sanctuary caring for aged and rescued cows with daily vet rounds</p>
+<div class="flex items-center gap-2 pt-1">
+<button class="px-3 py-2 rounded text-xs font-semibold bg-primary/10 text-primary" onclick="selectForEdit(4)" type="button">Edit</button>
+<button class="px-3 py-2 rounded text-xs font-semibold bg-[#8B1E1E] text-white" onclick="confirmDelete(4)" type="button">Confirm delete</button>
+<button class="px-3 py-2 rounded text-xs font-medium text-[#455956]" onclick="cancelDelete(4)" type="button">Cancel</button>
+</div>
+</div>
+<div class="p-4 space-y-2">
+<div class="flex items-start justify-between gap-2">
+<div>
+<div class="font-semibold text-[#122220]">Gauvan Seva Dham</div>
+<div class="text-xs text-[#455956]">—</div>
+</div>
+<div class="flex items-center gap-1">
+<button class="px-3 py-2 text-xs font-medium text-primary" onclick="selectForEdit(5)" type="button">Edit</button>
+<button class="px-3 py-2 text-xs font-medium text-[#8B1E1E]" onclick="promptDelete(5)" type="button">Delete</button>
+</div>
+</div>
+<p class="text-sm text-[#455956] line-clamp-2">Community-supported shelter for abandoned cattle and seasonal fodder distribution</p>
+</div>
+</div>
+</section>
+<section class="bg-white rounded-lg border border-[#CED8D3] p-5 sm:p-6">
+<div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-5 border-b border-[#CED8D3]">
+<div class="flex items-center gap-3">
+<h2 class="text-base font-semibold text-[#122220]">Edit Gaushala</h2>
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-[#E4F3EC] text-[#0F4D39]" id="selectedBadge">
+                Shri Krishna Gaushala selected
+              </span>
+</div>
+</div>
+<form class="space-y-5" id="editGaushalaForm" onsubmit="handleUpdate(event)">
+<div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+<div>
+<label class="block text-xs font-semibold uppercase tracking-wider text-[#455956] mb-1.5" for="gaushalaName">Name</label>
+<input class="w-full rounded-lg border-[#CED8D3] text-base text-[#122220] focus:border-primary focus:ring-primary min-h-[44px]" id="gaushalaName" required="" type="text" value="Shri Krishna Gaushala"/>
+</div>
+<div>
+<label class="block text-xs font-semibold uppercase tracking-wider text-[#455956] mb-1.5" for="gaushalaCity">City</label>
+<input class="w-full rounded-lg border-[#CED8D3] text-base text-[#122220] focus:border-primary focus:ring-primary min-h-[44px]" id="gaushalaCity" type="text" value="Vrindavan"/>
+</div>
+<div>
+<label class="block text-xs font-semibold uppercase tracking-wider text-[#455956] mb-1.5" for="gaushalaState">State</label>
+<input class="w-full rounded-lg border-[#CED8D3] text-base text-[#122220] focus:border-primary focus:ring-primary min-h-[44px]" id="gaushalaState" type="text" value="Uttar Pradesh"/>
+</div>
+</div>
+<div>
+<label class="block text-xs font-semibold uppercase tracking-wider text-[#455956] mb-1.5" for="gaushalaDesc">Description</label>
+<textarea class="w-full rounded-lg border-[#CED8D3] text-base text-[#122220] focus:border-primary focus:ring-primary resize-none" id="gaushalaDesc" oninput="this.style.height = ''; this.style.height = this.scrollHeight + 'px'" rows="3">Heritage Braj sanctuary caring for aged and rescued cows with daily vet rounds</textarea>
+</div>
+<div class="flex flex-col-reverse sm:flex-row sm:items-center sm:justify-end gap-3 pt-2">
+<button class="inline-flex items-center justify-center px-4 py-2.5 min-h-[44px] rounded-lg text-sm font-medium text-[#455956] hover:bg-[#EAEFED]" onclick="cancelEdit()" type="button">
+                Cancel edit
+              </button>
+<button class="inline-flex items-center justify-center px-5 py-2.5 min-h-[44px] rounded-lg bg-[#B45309] hover:bg-[#9B5306] text-sm font-semibold text-white" type="submit">
+                Update Gaushala
+              </button>
+</div>
+</form>
+</section>
+</div>
+</main>
+<nav aria-label="Mobile Quick Navigation" class="fixed bottom-0 left-0 w-full z-50 flex lg:hidden justify-around items-center px-2 py-1.5 bg-white shadow-[0_-2px_10px_rgba(18,34,32,0.08)]">
+<a class="flex flex-col items-center justify-center text-[#455956] px-3 py-1.5 min-h-[44px]" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="dashboard">dashboard</span>
+<span class="text-xs font-medium mt-0.5">Overview</span>
+</a>
+<a class="flex flex-col items-center justify-center text-[#455956] px-3 py-1.5 min-h-[44px]" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="pets">pets</span>
+<span class="text-xs font-medium mt-0.5">Cows</span>
+</a>
+<a class="flex flex-col items-center justify-center text-[#455956] px-3 py-1.5 min-h-[44px]" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="payments">payments</span>
+<span class="text-xs font-medium mt-0.5">Donations</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-[#9B5306]/15 text-[#9B5306] rounded-lg px-3 py-1.5 min-h-[44px]" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="menu">menu</span>
+<span class="text-xs font-medium mt-0.5">More</span>
+</a>
+</nav>
+</div>
+<div class="fixed bottom-20 lg:bottom-6 right-4 lg:right-6 z-50 flex flex-col gap-2 pointer-events-none" id="toastContainer"></div>
+<script>
+    const gaushalas = {
+      1: { name: "Amritdhara Goshala", city: "Jaipur", state: "Rajasthan", desc: "Desert-adapted breeds, fodder banks, and open paddock adoption visits" },
+      2: { name: "Kamdhenu Seva Trust", city: "Ahmedabad", state: "Gujarat", desc: "Indigenous Gir & Kankrej sanctuary with daily A2 dairy seva" },
+      3: { name: "Nandigram Gaushala", city: "Nashik", state: "Maharashtra", desc: "Riverbank shelter focused on rescued cattle rehabilitation and organic farming" },
+      4: { name: "Shri Krishna Gaushala", city: "Vrindavan", state: "Uttar Pradesh", desc: "Heritage Braj sanctuary caring for aged and rescued cows with daily vet rounds" },
+      5: { name: "Gauvan Seva Dham", city: "—", state: "—", desc: "Community-supported shelter for abandoned cattle and seasonal fodder distribution" }
+    };
+
+    let activeEditId = 4;
+
+    function showToast(message) {
+      const container = document.getElementById('toastContainer');
+      const toast = document.createElement('div');
+      toast.className = 'pointer-events-auto flex items-center gap-2.5 px-4 py-3 rounded-lg bg-[#1A3333] text-white text-sm font-medium shadow-lg';
+      toast.innerHTML = `<span class="material-symbols-outlined text-[18px] text-[#E4F3EC]">check_circle</span><span>${message}</span>`;
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.remove();
+      }, 3000);
+    }
+
+    function selectForEdit(id) {
+      const item = gaushalas[id];
+      if (!item) return;
+      activeEditId = id;
+      document.getElementById('gaushalaName').value = item.name;
+      document.getElementById('gaushalaCity').value = item.city === '—' ? '' : item.city;
+      document.getElementById('gaushalaState').value = item.state === '—' ? '' : item.state;
+      document.getElementById('gaushalaDesc').value = item.desc;
+      document.getElementById('selectedBadge').textContent = `${item.name} selected`;
+      document.getElementById('editGaushalaForm').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    function handleUpdate(e) {
+      e.preventDefault();
+      const name = document.getElementById('gaushalaName').value.trim();
+      const city = document.getElementById('gaushalaCity').value.trim() || '—';
+      const state = document.getElementById('gaushalaState').value.trim() || '—';
+      const desc = document.getElementById('gaushalaDesc').value.trim();
+
+      if (gaushalas[activeEditId]) {
+        gaushalas[activeEditId] = { name, city, state, desc };
+        const row = document.querySelector(`#gaushalaTableBody tr[data-id="${activeEditId}"]`);
+        if (row) {
+          row.children[0].textContent = name;
+          row.children[1].textContent = city;
+          row.children[2].textContent = state;
+          row.children[3].querySelector('p').textContent = desc;
+        }
+        document.getElementById('selectedBadge').textContent = `${name} selected`;
+        showToast(`Updated ${name}`);
+      }
+    }
+
+    function cancelEdit() {
+      selectForEdit(activeEditId);
+      showToast('Edit reset');
+    }
+
+    function promptDelete(id) {
+      const row = document.querySelector(`#gaushalaTableBody tr[data-id="${id}"]`);
+      if (!row) return;
+      row.classList.add('bg-[#FDF1DC]/35');
+      row.children[4].innerHTML = `
+        <div class="inline-flex items-center justify-end gap-1.5 flex-wrap">
+          <button type="button" onclick="selectForEdit(${id})" class="px-2.5 py-1.5 rounded text-xs font-medium text-primary hover:bg-primary/10">Edit</button>
+          <button type="button" onclick="confirmDelete(${id})" class="px-2.5 py-1.5 rounded text-xs font-semibold bg-[#8B1E1E] text-white hover:bg-[#731818]">Confirm delete</button>
+          <button type="button" onclick="cancelDelete(${id})" class="px-2 py-1.5 rounded text-xs font-medium text-[#455956] hover:bg-[#EAEFED]">Cancel</button>
+        </div>
+      `;
+    }
+
+    function cancelDelete(id) {
+      const row = document.querySelector(`#gaushalaTableBody tr[data-id="${id}"]`);
+      if (!row) return;
+      row.classList.remove('bg-[#FDF1DC]/35');
+      row.children[4].innerHTML = `
+        <div class="inline-flex items-center justify-end gap-2">
+          <button type="button" onclick="selectForEdit(${id})" class="px-2.5 py-1.5 rounded text-xs font-medium text-primary hover:bg-primary/10">Edit</button>
+          <button type="button" onclick="promptDelete(${id})" class="px-2.5 py-1.5 rounded text-xs font-medium text-[#8B1E1E] hover:bg-[#FCEAEA]">Delete</button>
+        </div>
+      `;
+    }
+
+    function confirmDelete(id) {
+      const row = document.querySelector(`#gaushalaTableBody tr[data-id="${id}"]`);
+      if (row) {
+        const name = gaushalas[id]?.name || 'Gaushala';
+        row.remove();
+        const countEl = document.getElementById('gaushalaCount');
+        countEl.textContent = Math.max(0, parseInt(countEl.textContent, 10) - 1);
+        showToast(`Deleted ${name}`);
+      }
+    }
+
+    function handleRefresh() {
+      showToast('Gaushalas synced · 2026');
+    }
+  </script>
+</body></html>

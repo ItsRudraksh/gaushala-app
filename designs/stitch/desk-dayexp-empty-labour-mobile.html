@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Day expenses — Gaushala Desk</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&amp;family=Public+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "primary": "#0E3B3E",
+            "background-light": "#f6f8f8",
+            "background-dark": "#131f1f",
+          },
+          fontFamily: {
+            "display": ["Public Sans"]
+          },
+          borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+        },
+      },
+    }
+  </script>
+<style>
+    body {
+      font-family: 'Public Sans', sans-serif;
+      background-color: #F4F7F5;
+      color: #122220;
+    }
+    .font-mono-code {
+      font-family: 'JetBrains Mono', monospace;
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="min-h-screen bg-background-light text-[#122220] antialiased overflow-x-hidden pb-24">
+<!-- TopAppBar (56px compact mobile bar) -->
+<header class="sticky top-0 z-40 flex items-center justify-between w-full h-14 px-4 bg-primary text-white shadow-sm">
+<div class="flex items-center gap-3">
+<button aria-label="Open menu" class="flex items-center justify-center w-11 h-11 -ml-2 rounded-lg text-white hover:bg-white/10 focus:outline-none" type="button">
+<span class="material-symbols-outlined text-[24px]" data-icon="menu">menu</span>
+</button>
+<h1 class="font-display text-base font-bold tracking-tight text-white">Day expenses</h1>
+</div>
+<button aria-label="Refresh" class="flex items-center justify-center w-11 h-11 -mr-2 rounded-lg text-white hover:bg-white/10 focus:outline-none" type="button">
+<span class="material-symbols-outlined text-[22px]" data-icon="refresh">refresh</span>
+</button>
+</header>
+<!-- Main Content Canvas -->
+<main class="max-w-md mx-auto px-4 pt-4 space-y-4">
+<!-- Category Chips Grid (>=44px touch targets) -->
+<section aria-label="Expense categories">
+<div class="grid grid-cols-3 gap-2">
+<button class="min-h-[44px] px-3 py-2 rounded-lg bg-white border border-[#CED8D3] text-sm font-medium text-[#455956] hover:bg-[#EAEFED] flex items-center justify-center text-center" type="button">
+          All
+        </button>
+<button class="min-h-[44px] px-3 py-2 rounded-lg bg-white border border-[#CED8D3] text-sm font-medium text-[#455956] hover:bg-[#EAEFED] flex items-center justify-center text-center" type="button">
+          Fodder
+        </button>
+<button class="min-h-[44px] px-3 py-2 rounded-lg bg-white border border-[#CED8D3] text-sm font-medium text-[#455956] hover:bg-[#EAEFED] flex items-center justify-center text-center" type="button">
+          Vet
+        </button>
+<button class="min-h-[44px] px-3 py-2 rounded-lg bg-white border border-[#CED8D3] text-sm font-medium text-[#455956] hover:bg-[#EAEFED] flex items-center justify-center text-center" type="button">
+          Transport
+        </button>
+<button aria-pressed="true" class="min-h-[44px] px-2.5 py-2 rounded-lg bg-[#FDF1DC] border-2 border-[#9B5306] ring-2 ring-[#9B5306]/20 text-sm font-semibold text-[#9B5306] flex items-center justify-center text-center" type="button">
+          Labour cash
+        </button>
+<button class="min-h-[44px] px-3 py-2 rounded-lg bg-white border border-[#CED8D3] text-sm font-medium text-[#455956] hover:bg-[#EAEFED] flex items-center justify-center text-center" type="button">
+          Repairs
+        </button>
+</div>
+</section>
+<!-- Summary Bar -->
+<section class="flex items-center justify-between px-4 py-3 rounded-lg bg-[#EAEFED] border border-[#CED8D3]">
+<span class="text-sm font-semibold text-[#122220] tabular-nums">Labour cash · ₹0</span>
+<span class="text-xs font-medium text-[#455956] tabular-nums">0 entries</span>
+</section>
+<!-- Add Expense Card -->
+<section class="bg-white rounded-xl border border-[#CED8D3] p-4 shadow-sm space-y-4">
+<div class="flex items-center justify-between">
+<h2 class="text-base font-bold text-[#122220]">Add expense</h2>
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-[#FDF1DC] text-[#7A4700]">
+          Labour cash
+        </span>
+</div>
+<form class="space-y-3.5" onsubmit="return false;">
+<!-- Disabled Labourer Select -->
+<div>
+<label class="block text-xs font-semibold text-[#455956] mb-1.5" for="labourer-select">
+            Labourer
+          </label>
+<div class="relative">
+<select class="w-full min-h-[44px] text-base rounded-lg border border-[#CED8D3] bg-[#EAEFED] text-[#455956] px-3 py-2.5 cursor-not-allowed opacity-80 focus:outline-none" disabled="" id="labourer-select">
+<option selected="" value="">No active labourers</option>
+</select>
+</div>
+</div>
+<!-- Calm Amber Callout -->
+<div class="rounded-lg bg-[#FDF1DC] border border-[#7A4700]/20 p-3.5 space-y-2" role="status">
+<div class="flex items-start gap-2.5">
+<span class="material-symbols-outlined text-[20px] text-[#7A4700] shrink-0 mt-0.5" data-icon="info">info</span>
+<p class="text-sm font-medium text-[#7A4700] leading-snug">
+              No active labourers — register one under Labour first.
+            </p>
+</div>
+<div class="pl-7">
+<a class="inline-flex items-center gap-1 min-h-[36px] text-sm font-semibold text-[#7A4700] underline underline-offset-4 hover:text-[#122220]" href="#labour">
+              Go to Labour →
+            </a>
+</div>
+</div>
+<!-- Date Input -->
+<div>
+<label class="block text-xs font-semibold text-[#455956] mb-1.5" for="expense-date">
+            Date
+          </label>
+<input class="w-full min-h-[44px] text-base tabular-nums rounded-lg border border-[#CED8D3] bg-white text-[#122220] px-3 py-2 focus:border-primary focus:ring-1 focus:ring-primary" id="expense-date" type="date" value="2025-05-14"/>
+</div>
+<!-- Amount Input -->
+<div>
+<label class="block text-xs font-semibold text-[#455956] mb-1.5" for="expense-amount">
+            Amount (₹)
+          </label>
+<div class="relative">
+<span class="absolute left-3 top-1/2 -translate-y-1/2 text-base font-medium text-[#455956]">₹</span>
+<input class="w-full min-h-[44px] text-base tabular-nums rounded-lg border border-[#CED8D3] bg-white text-[#122220] pl-8 pr-3 py-2 focus:border-primary focus:ring-1 focus:ring-primary" id="expense-amount" inputmode="decimal" placeholder="0.00" type="number"/>
+</div>
+</div>
+<!-- Item Input -->
+<div>
+<label class="block text-xs font-semibold text-[#455956] mb-1.5" for="expense-item">
+            Item / Note
+          </label>
+<input class="w-full min-h-[44px] text-base rounded-lg border border-[#CED8D3] bg-white text-[#122220] px-3 py-2 focus:border-primary focus:ring-1 focus:ring-primary" id="expense-item" placeholder="e.g. Daily wage payout" type="text"/>
+</div>
+<!-- Disabled Submit Button -->
+<div class="pt-1">
+<button aria-disabled="true" class="w-full min-h-[48px] rounded-lg bg-[#CED8D3] text-[#455956] text-base font-semibold opacity-50 cursor-not-allowed flex items-center justify-center" disabled="" type="submit">
+            Add expense
+          </button>
+</div>
+</form>
+</section>
+<!-- Quiet Empty State Card -->
+<section class="bg-white rounded-xl border border-[#CED8D3] p-6 text-center space-y-2">
+<div class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-[#EAEFED] text-[#455956]">
+<span class="material-symbols-outlined text-[20px]" data-icon="receipt_long">receipt_long</span>
+</div>
+<p class="text-sm font-medium text-[#455956]">
+        No expenses recorded under Labour cash yet.
+      </p>
+</section>
+</main>
+<!-- Bottom Quick-Bar (4-item mobile navigation) -->
+<nav aria-label="Primary mobile navigation" class="fixed bottom-0 left-0 w-full z-50 bg-white shadow-[0_-2px_10px_rgba(18,34,32,0.06)] px-2 py-1.5 flex items-center justify-around">
+<a aria-current="page" class="flex flex-col items-center justify-center min-w-[64px] min-h-[44px] rounded-lg bg-[#9B5306]/15 text-[#9B5306] px-3 py-1" href="#expenses">
+<span class="material-symbols-outlined text-[22px]" data-icon="receipt_long" data-weight="fill" style="font-variation-settings: 'FILL' 1;">receipt_long</span>
+<span class="text-xs font-semibold mt-0.5">Expenses</span>
+</a>
+<a class="flex flex-col items-center justify-center min-w-[64px] min-h-[44px] rounded-lg text-[#455956] hover:bg-[#EAEFED] px-3 py-1" href="#attendance">
+<span class="material-symbols-outlined text-[22px]" data-icon="engineering">engineering</span>
+<span class="text-xs font-medium mt-0.5">Attendance</span>
+</a>
+<a class="flex flex-col items-center justify-center min-w-[64px] min-h-[44px] rounded-lg text-[#455956] hover:bg-[#EAEFED] px-3 py-1" href="#cash-close">
+<span class="material-symbols-outlined text-[22px]" data-icon="account_balance_wallet">account_balance_wallet</span>
+<span class="text-xs font-medium mt-0.5">Cash Close</span>
+</a>
+<a class="flex flex-col items-center justify-center min-w-[64px] min-h-[44px] rounded-lg text-[#455956] hover:bg-[#EAEFED] px-3 py-1" href="#cows">
+<span class="material-symbols-outlined text-[22px]" data-icon="pets">pets</span>
+<span class="text-xs font-medium mt-0.5">Cows</span>
+</a>
+</nav>
+</body></html>

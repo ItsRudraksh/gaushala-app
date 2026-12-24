@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Cows — Gaushala Desk · Vrindavan Dham</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&amp;family=Public+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "primary": "#0E3B3E",
+            "background-light": "#f6f8f8",
+            "background-dark": "#131f1f",
+          },
+          fontFamily: {
+            "display": ["Public Sans"]
+          },
+          borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+        },
+      },
+    }
+  </script>
+<style>
+    body {
+      font-family: 'Public Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #F4F7F5;
+      color: #122220;
+    }
+    .font-mono-code {
+      font-family: 'JetBrains Mono', monospace;
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20;
+      font-size: 20px;
+      line-height: 1;
+      vertical-align: middle;
+    }
+    /* Custom scrollbar for sidebar */
+    .sidebar-scroll::-webkit-scrollbar {
+      width: 4px;
+    }
+    .sidebar-scroll::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .sidebar-scroll::-webkit-scrollbar-thumb {
+      background: rgba(255, 255, 255, 0.18);
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-[#F4F7F5] text-[#122220] antialiased overflow-x-hidden">
+<!-- Mobile TopNavBar (hidden on lg+) -->
+<header class="flex lg:hidden justify-between items-center w-full px-4 h-14 bg-primary text-white fixed top-0 left-0 z-40">
+<div class="flex items-center gap-2.5">
+<div class="w-8 h-8 rounded-lg bg-white/10 flex items-center justify-center">
+<span class="material-symbols-outlined text-white" style="font-size: 18px;">temple_hindu</span>
+</div>
+<div class="leading-tight">
+<div class="font-display text-base font-bold tracking-tight text-white">Gaushala Desk</div>
+<div class="text-[11px] text-white/75">Vrindavan Dham</div>
+</div>
+</div>
+<div class="flex items-center gap-1">
+<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-medium bg-white/15 text-white">VIEWER</span>
+<button aria-label="Open navigation menu" class="w-11 h-11 flex items-center justify-center rounded-lg text-white hover:bg-white/10" onclick="toggleMobileDrawer()" type="button">
+<span class="material-symbols-outlined">menu</span>
+</button>
+</div>
+</header>
+<!-- Mobile Off-canvas Drawer -->
+<div class="fixed inset-0 z-50 hidden lg:hidden" id="mobile-drawer">
+<div class="fixed inset-0 bg-[#122220]/50" onclick="toggleMobileDrawer()"></div>
+<aside class="fixed left-0 top-0 bottom-0 w-72 bg-primary text-white flex flex-col justify-between p-4 overflow-y-auto">
+<div>
+<div class="flex items-center justify-between pb-4 mb-3 border-b border-white/15">
+<div>
+<div class="font-display text-lg font-bold text-white">Gaushala Desk</div>
+<div class="text-xs text-white/75">Vrindavan Dham</div>
+</div>
+<button aria-label="Close navigation menu" class="w-11 h-11 flex items-center justify-center rounded-lg text-white/80 hover:bg-white/10" onclick="toggleMobileDrawer()" type="button">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+<nav aria-label="Mobile Navigation" class="space-y-0.5">
+<a class="flex items-center gap-3 px-3 py-2.5 text-sm font-medium text-white/80 hover:bg-white/10 hover:text-white rounded-lg" href="#overview"><span class="material-symbols-outlined">dashboard</span><span>Overview</span></a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-sm font-medium text-white/80 hover:bg-white/10 hover:text-white rounded-lg" href="#gaushalas"><span class="material-symbols-outlined">temple_hindu</span><span>Gaushalas</span></a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-sm font-semibold text-white bg-white/10 border-l-4 border-[#9B5306] rounded-r-lg" href="#cows"><span class="material-symbols-outlined">pets</span><span>Cows</span></a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-sm font-medium text-white/80 hover:bg-white/10 hover:text-white rounded-lg" href="#products"><span class="material-symbols-outlined">inventory_2</span><span>Products</span></a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-sm font-medium text-white/80 hover:bg-white/10 hover:text-white rounded-lg" href="#adoptions"><span class="material-symbols-outlined">volunteer_activism</span><span>Adoptions</span></a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-sm font-medium text-white/80 hover:bg-white/10 hover:text-white rounded-lg" href="#orders"><span class="material-symbols-outlined">shopping_bag</span><span>Orders</span></a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-sm font-medium text-white/80 hover:bg-white/10 hover:text-white rounded-lg" href="#donations"><span class="material-symbols-outlined">payments</span><span>Donations</span></a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-sm font-medium text-white/80 hover:bg-white/10 hover:text-white rounded-lg" href="#cash-batches"><span class="material-symbols-outlined">account_balance_wallet</span><span>Cash batches</span></a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-sm font-medium text-white/80 hover:bg-white/10 hover:text-white rounded-lg" href="#kind-donations"><span class="material-symbols-outlined">redeem</span><span>Kind donations</span></a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-sm font-medium text-white/80 hover:bg-white/10 hover:text-white rounded-lg" href="#day-expenses"><span class="material-symbols-outlined">receipt_long</span><span>Day expenses</span></a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-sm font-medium text-white/80 hover:bg-white/10 hover:text-white rounded-lg" href="#sponsor-expenses"><span class="material-symbols-outlined">handshake</span><span>Sponsor expenses</span></a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-sm font-medium text-white/80 hover:bg-white/10 hover:text-white rounded-lg" href="#reports"><span class="material-symbols-outlined">assessment</span><span>Reports</span></a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-sm font-medium text-white/80 hover:bg-white/10 hover:text-white rounded-lg" href="#labour"><span class="material-symbols-outlined">engineering</span><span>Labour</span></a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-sm font-medium text-white/80 hover:bg-white/10 hover:text-white rounded-lg" href="#sms-log"><span class="material-symbols-outlined">sms</span><span>SMS log</span></a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-sm font-medium text-white/80 hover:bg-white/10 hover:text-white rounded-lg" href="#import-export"><span class="material-symbols-outlined">sync_alt</span><span>Import / Export</span></a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-sm font-medium text-white/80 hover:bg-white/10 hover:text-white rounded-lg" href="#audit-log"><span class="material-symbols-outlined">history</span><span>Audit log</span></a>
+</nav>
+</div>
+<div class="pt-4 mt-4 border-t border-white/15 space-y-1.5">
+<div class="px-3 py-1.5 rounded-full bg-white/10 text-xs font-medium text-white flex items-center gap-2">
+<span class="material-symbols-outlined" style="font-size: 16px;">visibility</span>
+<span>Read-only Viewer · VIEWER</span>
+</div>
+<a class="flex items-center gap-3 px-3 py-2 text-sm font-medium text-white/80 hover:bg-white/10 hover:text-white rounded-lg" href="#public-web"><span class="material-symbols-outlined">public</span><span>Public web</span></a>
+<a class="flex items-center gap-3 px-3 py-2 text-sm font-medium text-white/80 hover:bg-white/10 hover:text-white rounded-lg" href="#sign-out"><span class="material-symbols-outlined">logout</span><span>Sign out</span></a>
+</div>
+</aside>
+</div>
+<!-- Desktop Fixed Left SideNavBar (248px width, #0E3B3E, flat no shadows) -->
+<aside class="hidden lg:flex flex-col justify-between fixed left-0 top-0 h-screen w-[248px] bg-primary text-white border-r border-[#CED8D3]/20 z-30">
+<!-- Top Header -->
+<div class="px-4 pt-5 pb-3 border-b border-white/10">
+<div class="flex items-center gap-2.5">
+<div class="w-9 h-9 rounded-lg bg-white/10 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-white" style="font-size: 20px;">temple_hindu</span>
+</div>
+<div class="min-w-0">
+<div class="font-display text-lg font-bold tracking-tight text-white leading-tight truncate">Gaushala Desk</div>
+<div class="text-xs text-white/75 truncate">Vrindavan Dham</div>
+</div>
+</div>
+</div>
+<!-- 16 Navigation Items (Cows active, Users completely hidden) -->
+<nav aria-label="Primary Navigation" class="flex-1 overflow-y-auto sidebar-scroll px-2.5 py-3 space-y-0.5">
+<a class="flex items-center gap-3 px-3 py-2 text-sm font-medium text-white/80 hover:bg-white/10 hover:text-white rounded-lg" href="#overview">
+<span class="material-symbols-outlined">dashboard</span>
+<span>Overview</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-sm font-medium text-white/80 hover:bg-white/10 hover:text-white rounded-lg" href="#gaushalas">
+<span class="material-symbols-outlined">temple_hindu</span>
+<span>Gaushalas</span>
+</a>
+<a aria-current="page" class="flex items-center gap-3 px-3 py-2 text-sm font-semibold text-white bg-white/10 border-l-4 border-[#9B5306] rounded-r-lg" href="#cows">
+<span class="material-symbols-outlined">pets</span>
+<span>Cows</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-sm font-medium text-white/80 hover:bg-white/10 hover:text-white rounded-lg" href="#products">
+<span class="material-symbols-outlined">inventory_2</span>
+<span>Products</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-sm font-medium text-white/80 hover:bg-white/10 hover:text-white rounded-lg" href="#adoptions">
+<span class="material-symbols-outlined">volunteer_activism</span>
+<span>Adoptions</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-sm font-medium text-white/80 hover:bg-white/10 hover:text-white rounded-lg" href="#orders">
+<span class="material-symbols-outlined">shopping_bag</span>
+<span>Orders</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-sm font-medium text-white/80 hover:bg-white/10 hover:text-white rounded-lg" href="#donations">
+<span class="material-symbols-outlined">payments</span>
+<span>Donations</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-sm font-medium text-white/80 hover:bg-white/10 hover:text-white rounded-lg" href="#cash-batches">
+<span class="material-symbols-outlined">account_balance_wallet</span>
+<span>Cash batches</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-sm font-medium text-white/80 hover:bg-white/10 hover:text-white rounded-lg" href="#kind-donations">
+<span class="material-symbols-outlined">redeem</span>
+<span>Kind donations</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-sm font-medium text-white/80 hover:bg-white/10 hover:text-white rounded-lg" href="#day-expenses">
+<span class="material-symbols-outlined">receipt_long</span>
+<span>Day expenses</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-sm font-medium text-white/80 hover:bg-white/10 hover:text-white rounded-lg" href="#sponsor-expenses">
+<span class="material-symbols-outlined">handshake</span>
+<span>Sponsor expenses</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-sm font-medium text-white/80 hover:bg-white/10 hover:text-white rounded-lg" href="#reports">
+<span class="material-symbols-outlined">assessment</span>
+<span>Reports</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-sm font-medium text-white/80 hover:bg-white/10 hover:text-white rounded-lg" href="#labour">
+<span class="material-symbols-outlined">engineering</span>
+<span>Labour</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-sm font-medium text-white/80 hover:bg-white/10 hover:text-white rounded-lg" href="#sms-log">
+<span class="material-symbols-outlined">sms</span>
+<span>SMS log</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-sm font-medium text-white/80 hover:bg-white/10 hover:text-white rounded-lg" href="#import-export">
+<span class="material-symbols-outlined">sync_alt</span>
+<span>Import / Export</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-sm font-medium text-white/80 hover:bg-white/10 hover:text-white rounded-lg" href="#audit-log">
+<span class="material-symbols-outlined">history</span>
+<span>Audit log</span>
+</a>
+</nav>
+<!-- Sidebar Footer -->
+<div class="px-3 py-3 border-t border-white/10 space-y-1">
+<div class="px-3 py-1.5 mb-1.5 rounded-full bg-white/10 text-xs font-medium text-white flex items-center gap-2">
+<span class="material-symbols-outlined text-white/90" style="font-size: 16px;">visibility</span>
+<span class="truncate">Read-only Viewer · VIEWER</span>
+</div>
+<a class="flex items-center gap-3 px-3 py-2 text-sm font-medium text-white/80 hover:bg-white/10 hover:text-white rounded-lg" href="#public-web">
+<span class="material-symbols-outlined">public</span>
+<span>Public web</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-sm font-medium text-white/80 hover:bg-white/10 hover:text-white rounded-lg" href="#sign-out">
+<span class="material-symbols-outlined">logout</span>
+<span>Sign out</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="lg:ml-[248px] pt-14 lg:pt-0 pb-20 lg:pb-10 min-h-screen">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-5">
+<!-- Top Calm Info Banner (#E6F0F6 background, #1B4965 ink, eye icon) -->
+<div class="flex items-center gap-3 px-4 py-3 rounded-lg bg-[#E6F0F6] text-[#1B4965] border border-[#1B4965]/15" role="status">
+<span class="material-symbols-outlined shrink-0" style="font-size: 20px;">visibility</span>
+<p class="text-sm font-medium">Read-only VIEWER role — create, edit, delete, and Excel import controls are disabled.</p>
+</div>
+<!-- Page Header (NO '+ Register cow' button) -->
+<div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+<div>
+<h1 class="font-display text-2xl font-bold text-[#122220] tracking-tight">Cows</h1>
+<p class="text-sm text-[#455956] mt-0.5">Sanctuary bovine registry, adoption status, and daily care updates</p>
+</div>
+</div>
+<!-- Filter Bar -->
+<section aria-label="Filter cows" class="bg-white border border-[#CED8D3] rounded-lg p-3.5 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+<!-- Search Input -->
+<div class="relative flex-1 max-w-md">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-[#455956] pointer-events-none" style="font-size: 18px;">search</span>
+<input class="w-full pl-9 pr-3 py-2 text-base sm:text-sm bg-[#F4F7F5] border border-[#CED8D3] rounded-lg text-[#122220] placeholder-[#455956] focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary min-h-[44px]" id="cow-search" placeholder="Search cows by name, ID, or breed..." type="search"/>
+</div>
+<div class="flex flex-wrap items-center gap-2.5">
+<!-- Filter Pills -->
+<div aria-label="Filter by adoption status" class="inline-flex items-center gap-1.5 bg-[#EAEFED] p-1 rounded-lg" role="group">
+<button class="filter-pill px-3 py-1.5 rounded-md text-xs font-semibold bg-primary text-white tabular-nums min-h-[36px]" data-filter="all" type="button">
+              All 15
+            </button>
+<button class="filter-pill px-3 py-1.5 rounded-md text-xs font-medium text-[#455956] hover:text-[#122220] tabular-nums min-h-[36px]" data-filter="Available" type="button">
+              Available 9
+            </button>
+<button class="filter-pill px-3 py-1.5 rounded-md text-xs font-medium text-[#455956] hover:text-[#122220] tabular-nums min-h-[36px]" data-filter="Adopted" type="button">
+              Adopted 6
+            </button>
+</div>
+<!-- Gaushala Dropdown -->
+<select aria-label="Filter by Gaushala" class="px-3 py-2 text-base sm:text-sm bg-white border border-[#CED8D3] rounded-lg text-[#122220] focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary min-h-[44px]" id="gaushala-filter">
+<option value="all">All Gaushalas</option>
+<option value="Vrindavan Main Sanctuary">Vrindavan Main Sanctuary</option>
+<option value="Govardhan Seva Kendra">Govardhan Seva Kendra</option>
+<option value="Barsana Nandgaon Shed">Barsana Nandgaon Shed</option>
+</select>
+</div>
+</section>
+<!-- Desktop Full-Width White Cows Table (Dark #1A3333 sticky header, NO Actions column) -->
+<section aria-label="Cows Registry Table" class="hidden md:block bg-white border border-[#CED8D3] rounded-lg overflow-hidden">
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead class="bg-[#1A3333] text-white sticky top-0 z-10">
+<tr>
+<th class="px-4 py-3 text-xs font-semibold uppercase tracking-wider" scope="col">COW</th>
+<th class="px-4 py-3 text-xs font-semibold uppercase tracking-wider" scope="col">BREED</th>
+<th class="px-4 py-3 text-xs font-semibold uppercase tracking-wider" scope="col">AGE</th>
+<th class="px-4 py-3 text-xs font-semibold uppercase tracking-wider" scope="col">STATUS</th>
+<th class="px-4 py-3 text-xs font-semibold uppercase tracking-wider" scope="col">GAUSHALA</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-[#CED8D3] text-sm" id="cows-table-body">
+<!-- Populated by JS -->
+</tbody>
+</table>
+</div>
+<div class="px-4 py-3 bg-[#F4F7F5] border-t border-[#CED8D3] flex items-center justify-between text-xs text-[#455956] tabular-nums" id="table-footer">
+<span id="showing-count">Showing 1–15 of 15 cows</span>
+<span>Registry Year 2026</span>
+</div>
+</section>
+<!-- Mobile Stacked Labeled Cards (Zero horizontal overflow) -->
+<section aria-label="Cows Registry Cards" class="md:hidden space-y-3" id="cows-mobile-cards">
+<!-- Populated by JS -->
+</section>
+<!-- Calm Neutral Subtle Card Below Table -->
+<section aria-label="Role Permissions Notice" class="bg-[#EAEFED] border border-[#CED8D3] rounded-lg px-4 py-3.5 flex items-start gap-3">
+<span class="material-symbols-outlined text-[#455956] mt-0.5 shrink-0" style="font-size: 20px;">lock</span>
+<div>
+<h2 class="text-sm font-semibold text-[#122220]">Write actions disabled for VIEWER</h2>
+<p class="text-xs text-[#455956] mt-0.5">Contact a tenant ADMIN if you need editor access.</p>
+</div>
+</section>
+</div>
+</main>
+<!-- Mobile BottomNavBar (hidden on lg+) -->
+<nav aria-label="Mobile Quick Navigation" class="fixed bottom-0 left-0 w-full z-50 flex lg:hidden justify-around items-center px-2 py-1.5 bg-white border-t border-[#CED8D3]">
+<a class="flex flex-col items-center justify-center text-[#455956] hover:bg-[#EAEFED] rounded-lg px-3 py-1.5 min-w-[64px]" href="#overview">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="text-xs font-medium mt-0.5">Overview</span>
+</a>
+<a aria-current="page" class="flex flex-col items-center justify-center bg-[#9B5306]/15 text-[#9B5306] rounded-lg px-3 py-1.5 min-w-[64px]" href="#cows">
+<span class="material-symbols-outlined">pets</span>
+<span class="text-xs font-medium mt-0.5">Cows</span>
+</a>
+<a class="flex flex-col items-center justify-center text-[#455956] hover:bg-[#EAEFED] rounded-lg px-3 py-1.5 min-w-[64px]" href="#donations">
+<span class="material-symbols-outlined">payments</span>
+<span class="text-xs font-medium mt-0.5">Donations</span>
+</a>
+<button class="flex flex-col items-center justify-center text-[#455956] hover:bg-[#EAEFED] rounded-lg px-3 py-1.5 min-w-[64px]" onclick="toggleMobileDrawer()" type="button">
+<span class="material-symbols-outlined">menu</span>
+<span class="text-xs font-medium mt-0.5">More</span>
+</button>
+</nav>
+<script>
+    const cowsData = [
+      { id: "COW-0142", name: "Kamadhenu", breed: "Gir", age: "6 yrs", status: "Available", gaushala: "Vrindavan Main Sanctuary" },
+      { id: "COW-0141", name: "Nandini", breed: "Sahiwal", age: "4 yrs", status: "Adopted", gaushala: "Vrindavan Main Sanctuary" },
+      { id: "COW-0140", name: "Surabhi", breed: "Tharparkar", age: "8 yrs", status: "Available", gaushala: "Govardhan Seva Kendra" },
+      { id: "COW-0139", name: "Gauri", breed: "Kankrej", age: "5 yrs", status: "Available", gaushala: "Barsana Nandgaon Shed" },
+      { id: "COW-0138", name: "Kaveri", breed: "Gir", age: "7 yrs", status: "Adopted", gaushala: "Vrindavan Main Sanctuary" },
+      { id: "COW-0137", name: "Radhika", breed: "Red Sindhi", age: "3 yrs", status: "Available", gaushala: "Govardhan Seva Kendra" },
+      { id: "COW-0136", name: "Tulsi", breed: "Hariana", age: "9 yrs", status: "Adopted", gaushala: "Barsana Nandgaon Shed" },
+      { id: "COW-0135", name: "Yamuna", breed: "Sahiwal", age: "2 yrs", status: "Available", gaushala: "Vrindavan Main Sanctuary" },
+      { id: "COW-0134", name: "Lakshmi", breed: "Gir", age: "10 yrs", status: "Adopted", gaushala: "Govardhan Seva Kendra" },
+      { id: "COW-0133", name: "Shyama", breed: "Rathi", age: "5 yrs", status: "Available", gaushala: "Vrindavan Main Sanctuary" },
+      { id: "COW-0132", name: "Saraswati", breed: "Tharparkar", age: "4 yrs", status: "Available", gaushala: "Barsana Nandgaon Shed" },
+      { id: "COW-0131", name: "Bhagavati", breed: "Kankrej", age: "6 yrs", status: "Adopted", gaushala: "Govardhan Seva Kendra" },
+      { id: "COW-0130", name: "Madhavi", breed: "Gir", age: "3 yrs", status: "Available", gaushala: "Vrindavan Main Sanctuary" },
+      { id: "COW-0129", name: "Ganga", breed: "Hariana", age: "11 yrs", status: "Adopted", gaushala: "Barsana Nandgaon Shed" },
+      { id: "COW-0128", name: "Annapurna", breed: "Sahiwal", age: "5 yrs", status: "Available", gaushala: "Govardhan Seva Kendra" }
+    ];
+
+    let activeStatusFilter = "all";
+    let searchQuery = "";
+    let selectedGaushala = "all";
+
+    function getStatusBadge(status) {
+      if (status === "Available") {
+        return `<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-[#E4F3EC] text-[#0F4D39]">Available</span>`;
+      }
+      return `<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-[#E6F0F6] text-[#1B4965]">Adopted</span>`;
+    }
+
+    function renderCows() {
+      const filtered = cowsData.filter(cow => {
+        const matchesStatus = activeStatusFilter === "all" || cow.status === activeStatusFilter;
+        const matchesGaushala = selectedGaushala === "all" || cow.gaushala === selectedGaushala;
+        const q = searchQuery.trim().toLowerCase();
+        const matchesSearch = !q || cow.name.toLowerCase().includes(q) || cow.id.toLowerCase().includes(q) || cow.breed.toLowerCase().includes(q);
+        return matchesStatus && matchesGaushala && matchesSearch;
+      });
+
+      const tbody = document.getElementById("cows-table-body");
+      const mobileContainer = document.getElementById("cows-mobile-cards");
+      const showingCount = document.getElementById("showing-count");
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="5" class="px-4 py-8 text-center text-sm text-[#455956]">
+              No cows match the current filter criteria.
+            </td>
+          </tr>`;
+        mobileContainer.innerHTML = `
+          <div class="bg-white border border-[#CED8D3] rounded-lg p-6 text-center text-sm text-[#455956]">
+            No cows match the current filter criteria.
+          </div>`;
+        showingCount.textContent = "Showing 0 of 15 cows";
+        return;
+      }
+
+      tbody.innerHTML = filtered.map(cow => `
+        <tr class="hover:bg-[#F4F7F5]/70">
+          <td class="px-4 py-3">
+            <div class="font-semibold text-[#122220]">${cow.name}</div>
+            <div class="font-mono-code text-xs text-[#455956] tabular-nums mt-0.5">${cow.id}</div>
+          </td>
+          <td class="px-4 py-3 text-[#122220]">${cow.breed}</td>
+          <td class="px-4 py-3 text-[#122220] tabular-nums">${cow.age}</td>
+          <td class="px-4 py-3">${getStatusBadge(cow.status)}</td>
+          <td class="px-4 py-3 text-[#455956]">${cow.gaushala}</td>
+        </tr>
+      `).join("");
+
+      mobileContainer.innerHTML = filtered.map(cow => `
+        <div class="bg-white border border-[#CED8D3] rounded-lg p-4 space-y-2.5">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <div class="font-semibold text-base text-[#122220]">${cow.name}</div>
+              <div class="font-mono-code text-xs text-[#455956] tabular-nums">${cow.id}</div>
+            </div>
+            ${getStatusBadge(cow.status)}
+          </div>
+          <div class="grid grid-cols-2 gap-2 pt-2 border-t border-[#CED8D3]/60 text-xs">
+            <div>
+              <span class="text-[#455956] block">Breed</span>
+              <span class="font-medium text-[#122220]">${cow.breed}</span>
+            </div>
+            <div>
+              <span class="text-[#455956] block">Age</span>
+              <span class="font-medium text-[#122220] tabular-nums">${cow.age}</span>
+            </div>
+            <div class="col-span-2">
+              <span class="text-[#455956] block">Gaushala</span>
+              <span class="font-medium text-[#122220]">${cow.gaushala}</span>
+            </div>
+          </div>
+        </div>
+      `).join("");
+
+      showingCount.textContent = `Showing 1–${filtered.length} of ${cowsData.length} cows`;
+    }
+
+    document.getElementById("cow-search").addEventListener("input", (e) => {
+      searchQuery = e.target.value;
+      renderCows();
+    });
+
+    document.getElementById("gaushala-filter").addEventListener("change", (e) => {
+      selectedGaushala = e.target.value;
+      renderCows();
+    });
+
+    document.querySelectorAll(".filter-pill").forEach(btn => {
+      btn.addEventListener("click", () => {
+        activeStatusFilter = btn.dataset.filter;
+        document.querySelectorAll(".filter-pill").forEach(b => {
+          b.classList.remove("bg-primary", "text-white", "font-semibold");
+          b.classList.add("text-[#455956]", "font-medium");
+        });
+        btn.classList.add("bg-primary", "text-white", "font-semibold");
+        btn.classList.remove("text-[#455956]", "font-medium");
+        renderCows();
+      });
+    });
+
+    function toggleMobileDrawer() {
+      const drawer = document.getElementById("mobile-drawer");
+      drawer.classList.toggle("hidden");
+    }
+
+    renderCows();
+  </script>
+</body></html>

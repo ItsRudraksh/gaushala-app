@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Adoptions — Gaushala Desk</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&amp;family=Public+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "primary": "#0E3B3E",
+            "background-light": "#f6f8f8",
+            "background-dark": "#131f1f",
+          },
+          fontFamily: {
+            "display": ["Public Sans"]
+          },
+          borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+        },
+      },
+    }
+  </script>
+<style>
+    :root {
+      --canvas-bg: #F4F7F5;
+      --card-bg: #FFFFFF;
+      --subtle-plaster: #EAEFED;
+      --table-header-bg: #1A3333;
+      --ink: #122220;
+      --muted: #455956;
+      --accent-ochre: #9B5306;
+      --border-subtle: #CED8D3;
+    }
+    body {
+      font-family: 'Public Sans', sans-serif;
+      background-color: var(--canvas-bg);
+      color: var(--ink);
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+    .font-mono-code {
+      font-family: 'JetBrains Mono', monospace;
+    }
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20;
+      font-size: 20px;
+      line-height: 1;
+    }
+    .nav-active-ochre {
+      border-left: 4px solid var(--accent-ochre);
+      background-color: rgba(255, 255, 255, 0.08);
+    }
+    .btn-ochre {
+      background-color: var(--accent-ochre);
+      color: #FFFFFF;
+    }
+    .btn-ochre:hover {
+      background-color: #824505;
+    }
+    .table-header-dark {
+      background-color: var(--table-header-bg);
+      color: #FFFFFF;
+    }
+    .border-subtle {
+      border-color: var(--border-subtle);
+    }
+    .text-ink {
+      color: var(--ink);
+    }
+    .text-muted {
+      color: var(--muted);
+    }
+    /* Custom scrollbar for sidebar */
+    .sidebar-scroll::-webkit-scrollbar {
+      width: 4px;
+    }
+    .sidebar-scroll::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .sidebar-scroll::-webkit-scrollbar-thumb {
+      background: rgba(255, 255, 255, 0.2);
+      border-radius: 4px;
+    }
+  </style>
+</head>
+<body class="font-display antialiased min-h-screen flex flex-col lg:flex-row">
+<!-- Desktop Fixed Sidebar Rail (248px / w-64) -->
+<aside class="hidden lg:flex flex-col justify-between fixed left-0 top-0 h-screen w-64 bg-primary text-white border-r border-subtle z-40">
+<!-- Brand Header -->
+<div class="px-4 pt-5 pb-3 border-b border-white/10">
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-lg bg-white/10 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-white" data-icon="temple_hindu">temple_hindu</span>
+</div>
+<div class="min-w-0">
+<div class="text-base font-bold tracking-tight text-white truncate">Gaushala Desk</div>
+<div class="text-xs text-white/70 truncate">Vrindavan Dham</div>
+</div>
+</div>
+<div class="mt-3">
+<a class="flex items-center justify-between w-full px-3 py-2 rounded-lg text-xs font-semibold btn-ochre transition-none" href="#platform-console">
+<span>Platform Console</span>
+<span class="material-symbols-outlined text-sm" data-icon="sync_alt">sync_alt</span>
+</a>
+</div>
+</div>
+<!-- Navigation Links -->
+<nav aria-label="Primary Navigation" class="flex-1 overflow-y-auto sidebar-scroll px-2 py-3 space-y-0.5">
+<a class="flex items-center gap-3 px-3 py-2 rounded-md text-sm font-medium text-white/80 hover:bg-white/10 hover:text-white transition-none" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span>Overview</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-md text-sm font-medium text-white/80 hover:bg-white/10 hover:text-white transition-none" href="#">
+<span class="material-symbols-outlined" data-icon="temple_hindu">temple_hindu</span>
+<span>Gaushalas</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-md text-sm font-medium text-white/80 hover:bg-white/10 hover:text-white transition-none" href="#">
+<span class="material-symbols-outlined" data-icon="pets">pets</span>
+<span>Cows</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-md text-sm font-medium text-white/80 hover:bg-white/10 hover:text-white transition-none" href="#">
+<span class="material-symbols-outlined" data-icon="inventory_2">inventory_2</span>
+<span>Products</span>
+</a>
+<!-- Active Navigation Item: Adoptions -->
+<a aria-current="page" class="flex items-center gap-3 px-3 py-2 rounded-md text-sm font-semibold text-white nav-active-ochre transition-none" href="#">
+<span class="material-symbols-outlined" data-icon="volunteer_activism">volunteer_activism</span>
+<span>Adoptions</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-md text-sm font-medium text-white/80 hover:bg-white/10 hover:text-white transition-none" href="#">
+<span class="material-symbols-outlined" data-icon="shopping_bag">shopping_bag</span>
+<span>Orders</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-md text-sm font-medium text-white/80 hover:bg-white/10 hover:text-white transition-none" href="#">
+<span class="material-symbols-outlined" data-icon="payments">payments</span>
+<span>Donations</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-md text-sm font-medium text-white/80 hover:bg-white/10 hover:text-white transition-none" href="#">
+<span class="material-symbols-outlined" data-icon="account_balance_wallet">account_balance_wallet</span>
+<span>Cash batches</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-md text-sm font-medium text-white/80 hover:bg-white/10 hover:text-white transition-none" href="#">
+<span class="material-symbols-outlined" data-icon="redeem">redeem</span>
+<span>Kind donations</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-md text-sm font-medium text-white/80 hover:bg-white/10 hover:text-white transition-none" href="#">
+<span class="material-symbols-outlined" data-icon="receipt_long">receipt_long</span>
+<span>Day expenses</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-md text-sm font-medium text-white/80 hover:bg-white/10 hover:text-white transition-none" href="#">
+<span class="material-symbols-outlined" data-icon="handshake">handshake</span>
+<span>Sponsor expenses</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-md text-sm font-medium text-white/80 hover:bg-white/10 hover:text-white transition-none" href="#">
+<span class="material-symbols-outlined" data-icon="assessment">assessment</span>
+<span>Reports</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-md text-sm font-medium text-white/80 hover:bg-white/10 hover:text-white transition-none" href="#">
+<span class="material-symbols-outlined" data-icon="engineering">engineering</span>
+<span>Labour</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-md text-sm font-medium text-white/80 hover:bg-white/10 hover:text-white transition-none" href="#">
+<span class="material-symbols-outlined" data-icon="sms">sms</span>
+<span>SMS log</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-md text-sm font-medium text-white/80 hover:bg-white/10 hover:text-white transition-none" href="#">
+<span class="material-symbols-outlined" data-icon="sync_alt">sync_alt</span>
+<span>Import / Export</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-md text-sm font-medium text-white/80 hover:bg-white/10 hover:text-white transition-none" href="#">
+<span class="material-symbols-outlined" data-icon="history">history</span>
+<span>Audit log</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-md text-sm font-medium text-white/80 hover:bg-white/10 hover:text-white transition-none" href="#">
+<span class="material-symbols-outlined" data-icon="group">group</span>
+<span>Users</span>
+</a>
+</nav>
+<!-- Footer Links -->
+<div class="px-2 py-3 border-t border-white/10 space-y-0.5">
+<div class="flex items-center gap-3 px-3 py-1.5 text-xs font-medium text-white/80 truncate">
+<span class="material-symbols-outlined text-base shrink-0" data-icon="admin_panel_settings">admin_panel_settings</span>
+<span class="truncate">SUPER_ADMIN · admin@gaushala.in</span>
+</div>
+<a class="flex items-center gap-3 px-3 py-1.5 rounded-md text-xs font-medium text-white/80 hover:bg-white/10 hover:text-white transition-none" href="#">
+<span class="material-symbols-outlined text-base shrink-0" data-icon="public">public</span>
+<span>Public web</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-1.5 rounded-md text-xs font-medium text-white/80 hover:bg-white/10 hover:text-white transition-none" href="#">
+<span class="material-symbols-outlined text-base shrink-0" data-icon="logout">logout</span>
+<span>Sign out</span>
+</a>
+</div>
+</aside>
+<!-- Mobile Compact TopNavBar -->
+<header class="flex lg:hidden justify-between items-center w-full px-4 h-14 bg-primary text-white sticky top-0 z-40">
+<div class="flex items-center gap-2.5">
+<button aria-label="Open menu" class="p-1.5 rounded-md hover:bg-white/10 transition-none" type="button">
+<span class="material-symbols-outlined" data-icon="menu">menu</span>
+</button>
+<span class="font-bold text-base tracking-tight">Gaushala Desk</span>
+</div>
+<div class="flex items-center gap-2">
+<a class="px-2.5 py-1.5 rounded-md text-xs font-semibold btn-ochre transition-none" href="#platform-console">Platform Console</a>
+<button aria-label="Refresh" class="p-1.5 rounded-md hover:bg-white/10 transition-none" type="button">
+<span class="material-symbols-outlined" data-icon="refresh">refresh</span>
+</button>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-1 lg:ml-64 pb-20 lg:pb-10">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+<!-- Page Header & Top-Right Sub-Tabs -->
+<div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-6">
+<div>
+<h1 class="text-2xl font-bold tracking-tight text-ink">Adoptions</h1>
+<p class="text-sm text-muted mt-0.5">Active cow sponsorships</p>
+</div>
+<!-- Sub-tabs -->
+<div aria-label="Adoptions view" class="inline-flex items-center rounded-lg bg-white p-1 border border-subtle self-start sm:self-auto" role="tablist">
+<a aria-selected="false" class="px-3.5 py-2 rounded-md text-sm font-medium text-muted hover:text-ink transition-none" href="#shop-orders" role="tab">
+            Shop Orders &amp; Slips
+          </a>
+<a aria-selected="true" class="px-3.5 py-2 rounded-md text-sm font-semibold bg-primary text-white transition-none" href="#active-adoptions" role="tab">
+            Active Adoptions (6)
+          </a>
+</div>
+</div>
+<!-- Quiet Summary Strip (3 Crisp White Cards) -->
+<section aria-label="Sponsorship summary" class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
+<div class="bg-white rounded-lg border border-subtle px-5 py-4">
+<div class="text-2xl font-bold text-ink tabular-nums">6</div>
+<div class="text-xs font-medium text-muted mt-1">Active Sponsorships</div>
+</div>
+<div class="bg-white rounded-lg border border-subtle px-5 py-4">
+<div class="text-2xl font-bold text-ink tabular-nums">₹9,000</div>
+<div class="text-xs font-medium text-muted mt-1">Monthly Commitment</div>
+</div>
+<div class="bg-white rounded-lg border border-subtle px-5 py-4">
+<div class="text-2xl font-bold text-ink tabular-nums">6</div>
+<div class="text-xs font-medium text-muted mt-1">Cows Sponsored</div>
+</div>
+</section>
+<!-- Full-Width White Table Panel -->
+<section aria-label="Active adoptions table" class="bg-white rounded-lg border border-subtle overflow-hidden">
+<!-- Desktop Table -->
+<div class="hidden md:block">
+<table class="w-full text-left border-collapse">
+<thead class="table-header-dark sticky top-0 z-10">
+<tr>
+<th class="px-5 py-3.5 text-xs font-semibold tracking-wider uppercase" scope="col">SPONSOR</th>
+<th class="px-5 py-3.5 text-xs font-semibold tracking-wider uppercase" scope="col">PHONE</th>
+<th class="px-5 py-3.5 text-xs font-semibold tracking-wider uppercase" scope="col">COW</th>
+<th class="px-5 py-3.5 text-xs font-semibold tracking-wider uppercase text-right" scope="col">MONTHLY INR</th>
+<th class="px-5 py-3.5 text-xs font-semibold tracking-wider uppercase" scope="col">PERIOD</th>
+<th class="px-5 py-3.5 text-xs font-semibold tracking-wider uppercase" scope="col">SINCE</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-gray-200 text-sm">
+<tr class="hover:bg-gray-50 transition-none">
+<td class="px-5 py-3.5 font-medium text-ink">Rajeshwari Devi</td>
+<td class="px-5 py-3.5 text-muted tabular-nums">+91 98765 43210</td>
+<td class="px-5 py-3.5">
+<div class="font-medium text-ink">Ganga</div>
+<div class="text-xs text-muted">Gir</div>
+</td>
+<td class="px-5 py-3.5 text-right font-semibold text-ink tabular-nums">₹1,500</td>
+<td class="px-5 py-3.5 text-muted tabular-nums">30d</td>
+<td class="px-5 py-3.5 text-muted tabular-nums">2026-10-12</td>
+</tr>
+<tr class="hover:bg-gray-50 transition-none">
+<td class="px-5 py-3.5 font-medium text-ink">Vikramaditya Rao</td>
+<td class="px-5 py-3.5 text-muted tabular-nums">—</td>
+<td class="px-5 py-3.5">
+<div class="font-medium text-ink">Nandini</div>
+<div class="text-xs text-muted">Sahiwal</div>
+</td>
+<td class="px-5 py-3.5 text-right font-semibold text-ink tabular-nums">₹1,500</td>
+<td class="px-5 py-3.5 text-muted tabular-nums">90d</td>
+<td class="px-5 py-3.5 text-muted tabular-nums">2026-09-28</td>
+</tr>
+<tr class="hover:bg-gray-50 transition-none">
+<td class="px-5 py-3.5 font-medium text-ink">Meenakshi Sundaram</td>
+<td class="px-5 py-3.5 text-muted tabular-nums">+91 98401 22319</td>
+<td class="px-5 py-3.5">
+<div class="font-medium text-ink">Kamdhenu</div>
+<div class="text-xs text-muted">Tharparkar</div>
+</td>
+<td class="px-5 py-3.5 text-right font-semibold text-ink tabular-nums">₹1,500</td>
+<td class="px-5 py-3.5 text-muted tabular-nums">365d</td>
+<td class="px-5 py-3.5 text-muted tabular-nums">2026-08-15</td>
+</tr>
+<tr class="hover:bg-gray-50 transition-none">
+<td class="px-5 py-3.5 font-medium text-ink">Anirudh Deshmukh</td>
+<td class="px-5 py-3.5 text-muted tabular-nums">+91 97654 11208</td>
+<td class="px-5 py-3.5">
+<div class="font-medium text-ink">Radha</div>
+<div class="text-xs text-muted">Kankrej</div>
+</td>
+<td class="px-5 py-3.5 text-right font-semibold text-ink tabular-nums">₹1,500</td>
+<td class="px-5 py-3.5 text-muted tabular-nums">30d</td>
+<td class="px-5 py-3.5 text-muted tabular-nums">2026-10-01</td>
+</tr>
+<tr class="hover:bg-gray-50 transition-none">
+<td class="px-5 py-3.5 font-medium text-ink">Kavita Narayanan</td>
+<td class="px-5 py-3.5 text-muted tabular-nums">+91 99402 88712</td>
+<td class="px-5 py-3.5">
+<div class="font-medium text-ink">Surabhi</div>
+<div class="text-xs text-muted">Red Sindhi</div>
+</td>
+<td class="px-5 py-3.5 text-right font-semibold text-ink tabular-nums">₹1,500</td>
+<td class="px-5 py-3.5 text-muted tabular-nums">—</td>
+<td class="px-5 py-3.5 text-muted tabular-nums">2026-07-19</td>
+</tr>
+<tr class="hover:bg-gray-50 transition-none">
+<td class="px-5 py-3.5 font-medium text-ink">Devendra Kumar Patel</td>
+<td class="px-5 py-3.5 text-muted tabular-nums">+91 98250 44910</td>
+<td class="px-5 py-3.5">
+<div class="font-medium text-ink">Tulsi</div>
+<div class="text-xs text-muted">Gir</div>
+</td>
+<td class="px-5 py-3.5 text-right font-semibold text-ink tabular-nums">₹1,500</td>
+<td class="px-5 py-3.5 text-muted tabular-nums">90d</td>
+<td class="px-5 py-3.5 text-muted tabular-nums">2026-09-05</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Mobile Stacked Cards (zero horizontal overflow) -->
+<div class="md:hidden divide-y divide-gray-200">
+<div class="p-4 space-y-2">
+<div class="flex items-start justify-between gap-2">
+<div>
+<div class="font-semibold text-ink">Rajeshwari Devi</div>
+<div class="text-xs text-muted tabular-nums">+91 98765 43210</div>
+</div>
+<div class="text-right font-bold text-ink tabular-nums">₹1,500/mo</div>
+</div>
+<div class="flex items-center justify-between text-xs pt-1">
+<span class="text-ink font-medium">Ganga · <span class="text-muted font-normal">Gir</span></span>
+<span class="text-muted tabular-nums">30d · Since 2026-10-12</span>
+</div>
+</div>
+<div class="p-4 space-y-2">
+<div class="flex items-start justify-between gap-2">
+<div>
+<div class="font-semibold text-ink">Vikramaditya Rao</div>
+<div class="text-xs text-muted tabular-nums">—</div>
+</div>
+<div class="text-right font-bold text-ink tabular-nums">₹1,500/mo</div>
+</div>
+<div class="flex items-center justify-between text-xs pt-1">
+<span class="text-ink font-medium">Nandini · <span class="text-muted font-normal">Sahiwal</span></span>
+<span class="text-muted tabular-nums">90d · Since 2026-09-28</span>
+</div>
+</div>
+<div class="p-4 space-y-2">
+<div class="flex items-start justify-between gap-2">
+<div>
+<div class="font-semibold text-ink">Meenakshi Sundaram</div>
+<div class="text-xs text-muted tabular-nums">+91 98401 22319</div>
+</div>
+<div class="text-right font-bold text-ink tabular-nums">₹1,500/mo</div>
+</div>
+<div class="flex items-center justify-between text-xs pt-1">
+<span class="text-ink font-medium">Kamdhenu · <span class="text-muted font-normal">Tharparkar</span></span>
+<span class="text-muted tabular-nums">365d · Since 2026-08-15</span>
+</div>
+</div>
+<div class="p-4 space-y-2">
+<div class="flex items-start justify-between gap-2">
+<div>
+<div class="font-semibold text-ink">Anirudh Deshmukh</div>
+<div class="text-xs text-muted tabular-nums">+91 97654 11208</div>
+</div>
+<div class="text-right font-bold text-ink tabular-nums">₹1,500/mo</div>
+</div>
+<div class="flex items-center justify-between text-xs pt-1">
+<span class="text-ink font-medium">Radha · <span class="text-muted font-normal">Kankrej</span></span>
+<span class="text-muted tabular-nums">30d · Since 2026-10-01</span>
+</div>
+</div>
+<div class="p-4 space-y-2">
+<div class="flex items-start justify-between gap-2">
+<div>
+<div class="font-semibold text-ink">Kavita Narayanan</div>
+<div class="text-xs text-muted tabular-nums">+91 99402 88712</div>
+</div>
+<div class="text-right font-bold text-ink tabular-nums">₹1,500/mo</div>
+</div>
+<div class="flex items-center justify-between text-xs pt-1">
+<span class="text-ink font-medium">Surabhi · <span class="text-muted font-normal">Red Sindhi</span></span>
+<span class="text-muted tabular-nums">— · Since 2026-07-19</span>
+</div>
+</div>
+<div class="p-4 space-y-2">
+<div class="flex items-start justify-between gap-2">
+<div>
+<div class="font-semibold text-ink">Devendra Kumar Patel</div>
+<div class="text-xs text-muted tabular-nums">+91 98250 44910</div>
+</div>
+<div class="text-right font-bold text-ink tabular-nums">₹1,500/mo</div>
+</div>
+<div class="flex items-center justify-between text-xs pt-1">
+<span class="text-ink font-medium">Tulsi · <span class="text-muted font-normal">Gir</span></span>
+<span class="text-muted tabular-nums">90d · Since 2026-09-05</span>
+</div>
+</div>
+</div>
+<!-- Pagination Footer -->
+<div class="px-5 py-3.5 bg-white border-t border-subtle flex flex-col sm:flex-row items-center justify-between gap-3">
+<div class="text-xs font-medium text-muted tabular-nums">Showing 1–6 of 6 adoptions</div>
+<div class="flex items-center gap-2">
+<button class="px-3 py-1.5 rounded-md border border-subtle text-xs font-medium text-muted bg-gray-50 cursor-not-allowed opacity-60" disabled="" type="button">
+              Previous
+            </button>
+<button class="px-3 py-1.5 rounded-md border border-subtle text-xs font-medium text-muted bg-gray-50 cursor-not-allowed opacity-60" disabled="" type="button">
+              Next
+            </button>
+</div>
+</div>
+</section>
+</div>
+</main>
+<!-- Mobile BottomNavBar -->
+<nav aria-label="Mobile Navigation" class="fixed bottom-0 left-0 w-full z-50 flex lg:hidden justify-around items-center px-2 py-1.5 bg-white border-t border-subtle">
+<a class="flex flex-col items-center justify-center text-muted px-3 py-1.5 rounded-lg hover:bg-gray-100 transition-none" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="text-xs font-medium mt-0.5">Overview</span>
+</a>
+<a class="flex flex-col items-center justify-center text-muted px-3 py-1.5 rounded-lg hover:bg-gray-100 transition-none" href="#">
+<span class="material-symbols-outlined" data-icon="pets">pets</span>
+<span class="text-xs font-medium mt-0.5">Cows</span>
+</a>
+<a class="flex flex-col items-center justify-center text-muted px-3 py-1.5 rounded-lg hover:bg-gray-100 transition-none" href="#">
+<span class="material-symbols-outlined" data-icon="payments">payments</span>
+<span class="text-xs font-medium mt-0.5">Donations</span>
+</a>
+<a class="flex flex-col items-center justify-center text-muted px-3 py-1.5 rounded-lg hover:bg-gray-100 transition-none" href="#">
+<span class="material-symbols-outlined" data-icon="menu">menu</span>
+<span class="text-xs font-medium mt-0.5">More</span>
+</a>
+</nav>
+</body></html>
