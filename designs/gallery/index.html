@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="color-scheme" content="light" />
+  <meta name="theme-color" content="#0E3B3E" />
+  <title>Gaushala — End-to-End Redesign Gallery (36 Screens)</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=JetBrains+Mono:wght@500&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --primary: #0E3B3E; --primary-hover: #0A2C2E; --on-primary-muted: #CBE0DC;
+      --accent: #9B5306; --accent-hover: #7E4204; --accent-surface: #FDF3E6; --accent-on-surface: #6F3A03;
+      --surface: #F4F7F5; --card: #FFFFFF; --subtle: #EAEFED; --border: #CED8D3; --border-strong: #9FB2AA;
+      --ink: #122220; --muted: #455956; --ok-bg: #E4F3EC; --ok: #0F4D39;
+    }
+    * { box-sizing: border-box; }
+    html { scrollbar-gutter: stable; -webkit-tap-highlight-color: transparent; -webkit-text-size-adjust: 100%; }
+    body { margin: 0; font-family: "Public Sans", system-ui, sans-serif; background: var(--surface); color: var(--ink); line-height: 1.5; }
+    header.topbar { position: sticky; top: 0; z-index: 20; background: var(--primary); color: #fff; padding: 0 24px; height: 64px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .brand { display: flex; align-items: center; gap: 10px; font-family: "Bricolage Grotesque", sans-serif; font-weight: 700; font-size: 1.25rem; white-space: nowrap; }
+    .brand img { width: 32px; height: 32px; border-radius: 6px; display: block; }
+    .stats { font-size: 0.875rem; color: var(--on-primary-muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+    main { max-width: 1440px; margin: 0 auto; padding: 32px 24px 64px; }
+    h1 { font-family: "Bricolage Grotesque", sans-serif; font-size: clamp(1.8rem, 3vw, 2.5rem); color: var(--primary); margin: 0 0 8px; line-height: 1.1; letter-spacing: -0.02em; }
+    .lead { color: var(--muted); max-width: 72ch; margin: 0 0 24px; font-size: 1rem; }
+    .controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 24px; padding: 14px; background: var(--card); border: 1px solid var(--border); border-radius: 10px; }
+    .chip { appearance: none; border: 1px solid var(--border); background: var(--card); color: var(--ink); border-radius: 999px; padding: 8px 14px; min-height: 40px; font: inherit; font-size: 0.875rem; font-weight: 600; cursor: pointer; touch-action: manipulation; user-select: none; transition: background-color 140ms ease, color 140ms ease, transform 120ms cubic-bezier(0.23,1,0.32,1); }
+    .chip:active { transform: scale(0.97); }
+    .chip.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .chip:focus-visible, .btn:focus-visible, input:focus-visible, .card-trigger:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+    .search { margin-left: auto; min-width: 220px; max-width: 320px; width: 100%; height: 44px; border: 1px solid var(--border); border-radius: 6px; padding: 0 12px; font: inherit; font-size: 16px; color: var(--ink); background: var(--surface); }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; overflow: hidden; display: flex; flex-direction: column; min-width: 0; }
+    .thumb-wrap { background: var(--subtle); aspect-ratio: 16 / 10; overflow: hidden; border-bottom: 1px solid var(--border); display: flex; align-items: flex-start; justify-content: center; cursor: pointer; border-left: 0; border-right: 0; border-top: 0; padding: 0; width: 100%; }
+    .thumb-wrap img { width: 100%; height: auto; display: block; object-fit: cover; object-position: top; }
+    .thumb-wrap.mobile img { width: auto; height: 100%; max-width: 100%; object-fit: contain; }
+    .card-body { padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+    .meta-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .pill { font-size: 0.75rem; font-weight: 600; padding: 2px 8px; border-radius: 999px; background: var(--subtle); color: var(--muted); white-space: nowrap; }
+    .pill.ok { background: var(--ok-bg); color: var(--ok); }
+    .pill.device { background: var(--accent-surface); color: var(--accent-on-surface); }
+    .card h2 { margin: 0; font-size: 1rem; font-weight: 700; color: var(--ink); line-height: 1.3; }
+    .card p { margin: 0; font-size: 0.85rem; color: var(--muted); flex: 1; }
+    .card-actions { display: flex; gap: 8px; padding-top: 4px; }
+    .btn { appearance: none; display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 14px; border-radius: 6px; font: inherit; font-size: 0.875rem; font-weight: 600; cursor: pointer; text-decoration: none; touch-action: manipulation; user-select: none; border: 1px solid var(--border-strong); background: var(--card); color: var(--primary); transition: background-color 140ms ease, transform 120ms cubic-bezier(0.23,1,0.32,1); }
+    .btn:active { transform: scale(0.97); }
+    .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .section-h { font-family: "Bricolage Grotesque", sans-serif; font-size: 1.5rem; color: var(--primary); margin: 48px 0 16px; }
+    .swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 12px; }
+    .swatch { background: var(--card); border: 1px solid var(--border); border-radius: 10px; overflow: hidden; cursor: pointer; text-align: left; padding: 0; font: inherit; }
+    .swatch-box { height: 64px; display: flex; align-items: flex-end; padding: 8px 10px; font-family: "JetBrains Mono", monospace; font-size: 0.78rem; font-weight: 500; }
+    .swatch-info { padding: 8px 10px; font-size: 0.8rem; }
+    .assets { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px; }
+    .asset-card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
+    .asset-card img { width: 100%; aspect-ratio: 4/3; object-fit: cover; display: block; }
+    .asset-card div { padding: 10px 12px; font-size: 0.85rem; }
+    /* Modal */
+    dialog { width: min(1400px, 96vw); max-height: 92vh; border: 1px solid var(--border); border-radius: 12px; padding: 0; background: var(--surface); color: var(--ink); overflow: hidden; }
+    dialog::backdrop { background: rgba(14, 59, 62, 0.55); }
+    .dlg-head { background: var(--primary); color: #fff; padding: 12px 20px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .dlg-head h3 { margin: 0; font-size: 1.05rem; }
+    .dlg-body { padding: 20px; overflow: auto; max-height: calc(92vh - 64px); }
+    .compare { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: start; }
+    .pane { background: var(--card); border: 1px solid var(--border); border-radius: 10px; overflow: hidden; min-width: 0; }
+    .pane-head { padding: 8px 12px; font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; background: var(--subtle); border-bottom: 1px solid var(--border); color: var(--muted); }
+    .pane img { width: 100%; height: auto; display: block; }
+    .fix-note { margin-bottom: 16px; padding: 12px 14px; background: var(--card); border: 1px solid var(--border); border-radius: 8px; font-size: 0.9rem; }
+    .mono { font-family: "JetBrains Mono", monospace; font-size: 0.8rem; }
+    #toast { position: fixed; bottom: 20px; right: 20px; z-index: 50; background: var(--primary); color: #fff; padding: 10px 16px; border-radius: 8px; font-size: 0.875rem; font-weight: 600; box-shadow: 0 8px 24px rgba(0,0,0,.14); opacity: 0; transform: translateY(8px); pointer-events: none; transition: opacity 160ms ease, transform 160ms cubic-bezier(0.23,1,0.32,1); }
+    #toast.show { opacity: 1; transform: translateY(0); }
+    @media (max-width: 820px) {
+      .compare { grid-template-columns: 1fr; }
+      header.topbar { padding: 0 14px; height: 56px; }
+      .stats { display: none; }
+      .search { margin-left: 0; max-width: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><img src="../assets/favicon.svg" alt="" width="32" height="32" /> Gaushala Redesign Gallery</div>
+    <div class="stats">36 Stitch Screens · 970 Baseline PNGs · Light Mode · English</div>
+  </header>
+  <main>
+    <h1>Lime-Wash Courtyard &amp; Civic Sanctuary Registry</h1>
+    <p class="lead">Complete end-to-end design deliverables for the Gaushala platform (Public Portal, Auth/403, Operator Desk across 17 views, Platform Super Admin Console, and System States). Click any screen to compare <strong>Before (Pass 1–3 Baseline)</strong> vs <strong>After (Stitch Redesign)</strong> side by side.</p>
+    <div class="controls" role="region" aria-label="Filters">
+      <button class="chip active" data-group="All">All (36)</button>
+      <button class="chip" data-group="Public Portal">Public Portal (8)</button><button class="chip" data-group="Auth & System">Auth & System (6)</button><button class="chip" data-group="Operator Desk">Operator Desk (18)</button><button class="chip" data-group="Platform Console">Platform Console (3)</button><button class="chip" data-group="States & System">States & System (1)</button>
+      <button class="chip" data-device="DESKTOP">Desktop</button>
+      <button class="chip" data-device="TABLET">Tablet</button>
+      <button class="chip" data-device="MOBILE">Mobile</button>
+      <input class="search" id="search" type="search" placeholder="Search screen or fix..." aria-label="Search screens" />
+    </div>
+    <section class="grid" id="grid" aria-label="Redesigned screens"></section>
+
+    <h2 class="section-h">Design Tokens (WCAG 2.1 AA Verified)</h2>
+    <p class="lead">Click any swatch to copy its hex value. Exported formats live in <span class="mono">designs/tokens/</span> (<span class="mono">tokens.dtcg.json</span>, <span class="mono">tokens.css</span>, <span class="mono">tailwind-v4.css</span>, <span class="mono">tailwind-v3.json</span>).</p>
+    <div class="swatches">
+      <button class="swatch" data-hex="#0E3B3E"><div class="swatch-box" style="background:#0E3B3E;color:#FFFFFF">#0E3B3E</div><div class="swatch-info"><strong>Primary Teal</strong><br/><span style="color:var(--muted)">Ratio 12.25:1</span></div></button><button class="swatch" data-hex="#0A2C2E"><div class="swatch-box" style="background:#0A2C2E;color:#FFFFFF">#0A2C2E</div><div class="swatch-info"><strong>Primary Hover</strong><br/><span style="color:var(--muted)">Ratio 14.87:1</span></div></button><button class="swatch" data-hex="#1E5B46"><div class="swatch-box" style="background:#1E5B46;color:#FFFFFF">#1E5B46</div><div class="swatch-info"><strong>Forest Container</strong><br/><span style="color:var(--muted)">Ratio 7.95:1</span></div></button><button class="swatch" data-hex="#9B5306"><div class="swatch-box" style="background:#9B5306;color:#FFFFFF">#9B5306</div><div class="swatch-info"><strong>Saffron Accent (CTA)</strong><br/><span style="color:var(--muted)">Ratio 5.78:1</span></div></button><button class="swatch" data-hex="#7E4204"><div class="swatch-box" style="background:#7E4204;color:#FFFFFF">#7E4204</div><div class="swatch-info"><strong>Saffron Hover</strong><br/><span style="color:var(--muted)">Ratio 7.87:1</span></div></button><button class="swatch" data-hex="#F4F7F5"><div class="swatch-box" style="background:#F4F7F5;color:#122220">#F4F7F5</div><div class="swatch-info"><strong>Lime-Wash Canvas</strong><br/><span style="color:var(--muted)">Ratio 15.27:1</span></div></button><button class="swatch" data-hex="#FFFFFF"><div class="swatch-box" style="background:#FFFFFF;color:#122220">#FFFFFF</div><div class="swatch-info"><strong>Card Surface</strong><br/><span style="color:var(--muted)">Ratio 16.47:1</span></div></button><button class="swatch" data-hex="#EAEFED"><div class="swatch-box" style="background:#EAEFED;color:#455956">#EAEFED</div><div class="swatch-info"><strong>Subtle Plaster</strong><br/><span style="color:var(--muted)">Ratio 6.42:1</span></div></button><button class="swatch" data-hex="#1A3333"><div class="swatch-box" style="background:#1A3333;color:#FFFFFF">#1A3333</div><div class="swatch-info"><strong>Table Header Dark</strong><br/><span style="color:var(--muted)">Ratio 13.9:1</span></div></button><button class="swatch" data-hex="#455956"><div class="swatch-box" style="background:#455956;color:#FFFFFF">#455956</div><div class="swatch-info"><strong>Ink Muted</strong><br/><span style="color:var(--muted)">Ratio 7.46:1</span></div></button><button class="swatch" data-hex="#E4F3EC"><div class="swatch-box" style="background:#E4F3EC;color:#0F4D39">#E4F3EC</div><div class="swatch-info"><strong>Status Active</strong><br/><span style="color:var(--muted)">Ratio 8.56:1</span></div></button><button class="swatch" data-hex="#FDF1DC"><div class="swatch-box" style="background:#FDF1DC;color:#7A4700">#FDF1DC</div><div class="swatch-info"><strong>Status Warn</strong><br/><span style="color:var(--muted)">Ratio 6.89:1</span></div></button><button class="swatch" data-hex="#FCEAEA"><div class="swatch-box" style="background:#FCEAEA;color:#8B1E1E">#FCEAEA</div><div class="swatch-info"><strong>Status Danger</strong><br/><span style="color:var(--muted)">Ratio 7.86:1</span></div></button><button class="swatch" data-hex="#E6F0F6"><div class="swatch-box" style="background:#E6F0F6;color:#1B4965">#E6F0F6</div><div class="swatch-info"><strong>Status Info</strong><br/><span style="color:var(--muted)">Ratio 8.30:1</span></div></button>
+    </div>
+
+    <h2 class="section-h">Generated Editorial Imagery (Synthetic — Replace Before Launch)</h2>
+    <div class="assets">
+      <div class="asset-card"><img src="../assets/hero-courtyard.jpg" alt="Hero Courtyard (Nano Banana)" loading="lazy" /><div><strong>Hero Courtyard (Nano Banana)</strong><br/><span style="color:var(--muted)">Synthetic morning sanctuary courtyard</span></div></div><div class="asset-card"><img src="../assets/cow-gir-portrait.jpg" alt="Gir Cow Portrait (Nano Banana)" loading="lazy" /><div><strong>Gir Cow Portrait (Nano Banana)</strong><br/><span style="color:var(--muted)">Synthetic dignified portrait</span></div></div><div class="asset-card"><img src="../assets/product-bilona-ghee.jpg" alt="Bilona Ghee Jar (Nano Banana)" loading="lazy" /><div><strong>Bilona Ghee Jar (Nano Banana)</strong><br/><span style="color:var(--muted)">Synthetic studio product still life</span></div></div><div class="asset-card"><img src="../assets/stitch-cow-ganga-courtyard.jpg" alt="Ganga Courtyard (Stitch)" loading="lazy" /><div><strong>Ganga Courtyard (Stitch)</strong><br/><span style="color:var(--muted)">Synthetic Gir cow full-body</span></div></div><div class="asset-card"><img src="../assets/stitch-product-ghee-jar.jpg" alt="Ghee Jar Alternate (Stitch)" loading="lazy" /><div><strong>Ghee Jar Alternate (Stitch)</strong><br/><span style="color:var(--muted)">Synthetic studio alternate</span></div></div>
+    </div>
+  </main>
+
+  <dialog id="dlg">
+    <div class="dlg-head">
+      <h3 id="dlgTitle">Screen</h3>
+      <div style="display:flex;gap:8px;align-items:center">
+        <button class="btn" id="prevBtn" style="min-height:36px">← Prev</button>
+        <button class="btn" id="nextBtn" style="min-height:36px">Next →</button>
+        <a class="btn primary" id="htmlLink" target="_blank" rel="noopener" style="min-height:36px">Open HTML</a>
+        <button class="btn" id="closeBtn" style="min-height:36px">Close</button>
+      </div>
+    </div>
+    <div class="dlg-body">
+      <div class="fix-note" id="dlgNote"></div>
+      <div class="compare">
+        <div class="pane"><div class="pane-head">Before (Pass 1–3 Baseline)</div><img id="imgBefore" alt="Baseline before screenshot" /></div>
+        <div class="pane"><div class="pane-head">After (Redesigned Stitch Screen)</div><img id="imgAfter" alt="Redesigned screen" /></div>
+      </div>
+    </div>
+  </dialog>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+  <script>
+    const SCREENS = [{"slug":"pub-cow-detail-desktop","title":"Cow Adoption Profile — Ganga (Desktop)","group":"Public Portal","device":"DESKTOP","screenId":"b491ac78f5d448ecb872be1cd8bee9e0","width":2560,"height":2870,"after":"../stitch/pub-cow-detail-desktop.png","html":"../stitch/pub-cow-detail-desktop.html","before":"../../screenshots/desktop/public__home__p2.png","fixes":"New dedicated cow profile flow: dated Care Updates timeline + Monthly-first sponsorship panel with explicit recurring billing note.","refined":true},{"slug":"pub-cow-detail-mobile","title":"Cow Adoption Profile — Ganga (Mobile)","group":"Public Portal","device":"MOBILE","screenId":"3d3329864a2647b98b5a2ce84fd9b3ed","width":780,"height":3070,"after":"../stitch/pub-cow-detail-mobile.png","html":"../stitch/pub-cow-detail-mobile.html","before":"../../screenshots/mobile/public__home__p3.png","fixes":"Mobile cow profile with safe-area sticky bottom Sponsor CTA bar (48px).","refined":true},{"slug":"pub-gaushala-detail-desktop","title":"Sanctuary Profile — Amritdhara Goshala","group":"Public Portal","device":"DESKTOP","screenId":"dfad4c582d09435a87ef46c1432d42ee","width":2560,"height":3768,"after":"../stitch/pub-gaushala-detail-desktop.png","html":"../stitch/pub-gaushala-detail-desktop.html","before":"../../screenshots/desktop/public__home.png","fixes":"New sanctuary profile showing subdomain pill (JetBrains Mono), resident cows, products, visiting & contact card.","refined":false},{"slug":"pub-home-desktop","title":"Gaushala Public Portal — Homepage","group":"Public Portal","device":"DESKTOP","screenId":"1b2d5c1049824fbeb55b42055e0b98eb","width":2560,"height":7940,"after":"../stitch/pub-home-desktop.png","html":"../stitch/pub-home-desktop.html","before":"../../screenshots/desktop/public__home.png","fixes":"Single-row 64px #0E3B3E header, 2-CTA hero (Sponsor a Cow / Browse Gaushalas), bespoke courtyard photo, city/breed filters, 1:1 cow & product cards, utility footer (no APK nav clutter).","refined":false},{"slug":"pub-home-mobile","title":"Gaushala Public Portal — Mobile (390px)","group":"Public Portal","device":"MOBILE","screenId":"0577d210635e4b6f8ed6370eecc38b41","width":780,"height":4330,"after":"../stitch/pub-home-mobile.png","html":"../stitch/pub-home-mobile.html","before":"../../screenshots/mobile/public__home.png","fixes":"56px compact header with 44px hamburger (fixes 135px anchor occlusion!), 48px CTAs, 1:1 stacked cards, zero overflow.","refined":true},{"slug":"pub-home-tablet","title":"Gaushala Public Portal — Tablet (768px)","group":"Public Portal","device":"DESKTOP","screenId":"2d91587419ce46079ebab2dcfab1d7cb","width":2560,"height":9398,"after":"../stitch/pub-home-tablet.png","html":"../stitch/pub-home-tablet.html","before":"../../screenshots/tablet/public__home.png","fixes":"Single-row 60px header, clean 2-col 1:1 grids, zero wrapped nav, scroll-margin-top: 88px.","refined":false},{"slug":"pub-inactive-empty-desktop","title":"Gaushala Public Portal — Inactive Subscription & Empty Catalog","group":"Public Portal","device":"DESKTOP","screenId":"ddae755fe83242629f344060add4379d","width":2560,"height":2048,"after":"../stitch/pub-inactive-empty-desktop.png","html":"../stitch/pub-inactive-empty-desktop.html","before":"../../screenshots/desktop/state__pub__web-tenant-inactive.png","fixes":"Zero-CLS reserved amber inactive banner + dignified empty catalog with recovery CTAs.","refined":false},{"slug":"pub-product-detail-desktop","title":"Product Detail — Desi Bilona Ghee (Desktop)","group":"Public Portal","device":"DESKTOP","screenId":"072cfab652c84fc192cb8d29aeef6a94","width":1024,"height":1024,"after":"../stitch/pub-product-detail-desktop.png","html":"../stitch/pub-product-detail-desktop.html","before":"../../screenshots/desktop/public__home__p3.png","fixes":"New product detail with size variant pills, payment mode chips, quantity stepper, and clean order form.","refined":false},{"slug":"auth-login-desktop","title":"Operator Sign In","group":"Auth & System","device":"DESKTOP","screenId":"80b2d64c98264fe2ac62db50934610a8","width":2560,"height":2048,"after":"../stitch/auth-login-desktop.png","html":"../stitch/auth-login-desktop.html","before":"../../screenshots/desktop/public__login.png","fixes":"Architectural deep-teal split, show/hide password toggle, >=16px inputs, high-contrast inline error alert.","refined":false},{"slug":"auth-login-mobile","title":"Operator Sign In (Mobile)","group":"Auth & System","device":"MOBILE","screenId":"1b47b03487944d72b642ce260ae33f13","width":780,"height":1768,"after":"../stitch/auth-login-mobile.png","html":"../stitch/auth-login-mobile.html","before":"../../screenshots/mobile/state__pub__login-logout.png","fixes":"100dvh shell, 48px inputs/CTA (>=16px avoids iOS zoom), fixed bottom toast pill.","refined":false},{"slug":"auth-register-desktop","title":"Management Registration","group":"Auth & System","device":"DESKTOP","screenId":"8e5d5573f44d4b0ebbe4c421f2fb19c4","width":2560,"height":2350,"after":"../stitch/auth-register-desktop.png","html":"../stitch/auth-register-desktop.html","before":"../../screenshots/desktop/public__register.png","fixes":"<=8 visible fields, single Full Name input (Baymard), live mono slug preview, #455956 AA contrast (fixes 3.32:1 fail!).","refined":false},{"slug":"auth-register-mobile","title":"Management Registration (Mobile)","group":"Auth & System","device":"MOBILE","screenId":"7b90974d830140e2b665c27eaa4b839b","width":780,"height":2376,"after":"../stitch/auth-register-mobile.png","html":"../stitch/auth-register-mobile.html","before":"../../screenshots/mobile/public__register.png","fixes":"Single-column 48px 16px inputs, zero iOS zoom, clear AA helper copy.","refined":false},{"slug":"sys-forbidden-403-desktop","title":"403 Access Denied — Gaushala Operate","group":"Auth & System","device":"DESKTOP","screenId":"c9d26f909f4c4c99b33924fe1678a4e5","width":2560,"height":2048,"after":"../stitch/sys-forbidden-403-desktop.png","html":"../stitch/sys-forbidden-403-desktop.html","before":"../../screenshots/desktop/state__super__forbidden-403.png","fixes":"Replaces Spring Boot Whitelabel 403 with calm branded access-denied card, role pill, and recovery CTAs.","refined":false},{"slug":"sys-forbidden-403-mobile","title":"403 Access Denied — Mobile (390px)","group":"Auth & System","device":"MOBILE","screenId":"e482908faf804bbb9b9eca0e578bc53d","width":780,"height":1768,"after":"../stitch/sys-forbidden-403-mobile.png","html":"../stitch/sys-forbidden-403-mobile.html","before":"../../screenshots/mobile/state__super__forbidden-403.png","fixes":"Branded mobile 403 with 48px full-width recovery buttons.","refined":false},{"slug":"desk-audit-log-desktop","title":"Audit Log — Operator Desk","group":"Operator Desk","device":"DESKTOP","screenId":"5c2741290e72401ca5eca9771813fb68","width":2560,"height":2344,"after":"../stitch/desk-audit-log-desktop.png","html":"../stitch/desk-audit-log-desktop.html","before":"../../screenshots/desktop/p3__break__admin-audit-1000.png","fixes":"50-row pagination (replaces 55,279px 1,000-row scroll!), filters, safe wrapped emails, zero column overlap, zero 80G claims.","refined":true},{"slug":"desk-audit-log-mobile","title":"Audit Log (Mobile 390px)","group":"Operator Desk","device":"MOBILE","screenId":"3230296b3de64cbc820c69a5df4078de","width":780,"height":1922,"after":"../stitch/desk-audit-log-mobile.png","html":"../stitch/desk-audit-log-mobile.html","before":"../../screenshots/mobile/superadmin__admin-audit-log.png","fixes":"Eliminates +577px horizontal overflow via stacked labeled cards + clean mobile pagination.","refined":true},{"slug":"desk-cows-desktop","title":"Cows CRUD Workbench — Operator Desk","group":"Operator Desk","device":"DESKTOP","screenId":"f9040c5574994f8f9e1c35e551bec352","width":2560,"height":2512,"after":"../stitch/desk-cows-desktop.png","html":"../stitch/desk-cows-desktop.html","before":"../../screenshots/desktop/superadmin__admin-cows.png","fixes":"Search/status/Gaushala filters, thumbnails, full visible Actions column, escaped cells (fixes XSS!), tabbed Care Update panel.","refined":true},{"slug":"desk-cows-mobile","title":"Cows Mobile (desk-cows-mobile)","group":"Operator Desk","device":"MOBILE","screenId":"0b3d2d1ea5104d7da36b2620e6390ef7","width":780,"height":2220,"after":"../stitch/desk-cows-mobile.png","html":"../stitch/desk-cows-mobile.html","before":"../../screenshots/mobile/superadmin__admin-cows.png","fixes":"1:1 portrait cards, 44px+ Edit / Care update buttons, zero horizontal overflow.","refined":false},{"slug":"desk-day-expenses-desktop","title":"Day Expenses — Operator Desk","group":"Operator Desk","device":"DESKTOP","screenId":"5695f0459d624056bfae1285423044c5","width":2560,"height":2048,"after":"../stitch/desk-day-expenses-desktop.png","html":"../stitch/desk-day-expenses-desktop.html","before":"../../screenshots/desktop/superadmin__admin-day-expenses__labour-cash.png","fixes":"Auto-contrasted #FFFFFF ink on #111111 Night Watch chip, fixed-height form slot, sticky #1A3333 table, inline 2-step delete confirm, fixed toast.","refined":false},{"slug":"desk-day-expenses-mobile","title":"Day Expenses (Mobile 390px)","group":"Operator Desk","device":"MOBILE","screenId":"e13a4d9bdd4243e58c74f6d85f35e2f5","width":780,"height":1864,"after":"../stitch/desk-day-expenses-mobile.png","html":"../stitch/desk-day-expenses-mobile.html","before":"../../screenshots/mobile/superadmin__admin-day-expenses__labour-cash.png","fixes":"POS-fast 2–3 col >=44px chip grid, 16px decimal amount input, stacked expense cards.","refined":false},{"slug":"desk-finance-cash-desktop","title":"Finance & Cash Reconciliation — Operator Desk","group":"Operator Desk","device":"DESKTOP","screenId":"118161def81040b88f8faa6d583b9b9a","width":2560,"height":2048,"after":"../stitch/desk-finance-cash-desktop.png","html":"../stitch/desk-finance-cash-desktop.html","before":"../../screenshots/desktop/superadmin__admin-cash-batches.png","fixes":"Amber unbatched cash reconciliation banner, expected cash total readout, channel summary pills.","refined":false},{"slug":"desk-import-export-desktop","title":"Import / Export — Operator Desk","group":"Operator Desk","device":"DESKTOP","screenId":"b7d10c9bafe44f1c8d7c9bdff50ae58d","width":2560,"height":2048,"after":"../stitch/desk-import-export-desktop.png","html":"../stitch/desk-import-export-desktop.html","before":"../../screenshots/desktop/state__admin__import-result-errors.png","fixes":"Drag-drop zone + Structured Row-Level Import Error table (Row #, Sheet, Column, Value, Reason).","refined":false},{"slug":"desk-labour-desktop","title":"Labour & Attendance — Operator Desk","group":"Operator Desk","device":"DESKTOP","screenId":"273134d2a4a04e7b9fc567d66e3512ca","width":2560,"height":2250,"after":"../stitch/desk-labour-desktop.png","html":"../stitch/desk-labour-desktop.html","before":"../../screenshots/desktop/superadmin__admin-labour__attendance.png","fixes":"Full-width Workers table (zero clipping!) + side-by-side form/attendance panels + inline 2-step delete.","refined":true},{"slug":"desk-labour-mobile","title":"Labour & Attendance (Mobile 390px)","group":"Operator Desk","device":"MOBILE","screenId":"2e977f906e1645cba7385c45b5df81da","width":780,"height":1946,"after":"../stitch/desk-labour-mobile.png","html":"../stitch/desk-labour-mobile.html","before":"../../screenshots/mobile/superadmin__admin-labour.png","fixes":"Zero-overflow stacked worker cards + compact attendance editor + bottom quick-bar.","refined":false},{"slug":"desk-mobile-drawer-open","title":"Operator Desk — Mobile Navigation Drawer (390px)","group":"Operator Desk","device":"MOBILE","screenId":"157101d1cfeb4cd99f9dc32316ab56ba","width":780,"height":1768,"after":"../stitch/desk-mobile-drawer-open.png","html":"../stitch/desk-mobile-drawer-open.html","before":"../../screenshots/mobile/superadmin__admin-overview.png","fixes":"18rem off-canvas Teal drawer grouping all 17 views + Platform Console switcher + Sign out.","refined":false},{"slug":"desk-orders-adoptions-desktop","title":"Orders & Monthly Slips — Operator Desk","group":"Operator Desk","device":"DESKTOP","screenId":"acb9a4abd7374def979057cac9ff65fe","width":2560,"height":2176,"after":"../stitch/desk-orders-adoptions-desktop.png","html":"../stitch/desk-orders-adoptions-desktop.html","before":"../../screenshots/desktop/superadmin__admin-orders.png","fixes":"Full-width 9-col Orders table (zero clipping!), Order select dropdown instead of raw numeric ID guess.","refined":true},{"slug":"desk-overview-desktop","title":"Operator Desk Overview","group":"Operator Desk","device":"DESKTOP","screenId":"a7009547ade74664bc789b791d7e0305","width":2560,"height":2048,"after":"../stitch/desk-overview-desktop.png","html":"../stitch/desk-overview-desktop.html","before":"../../screenshots/desktop/superadmin__admin-overview.png","fixes":"Grouped 248px teal sidebar + Platform Console switcher, 7 tabular-nums KPIs, 30-day cashflow chart, cash-close action queue, fixed toast overlay.","refined":false},{"slug":"desk-overview-mobile","title":"Operator Desk Overview (Mobile 390px)","group":"Operator Desk","device":"MOBILE","screenId":"5fb19485bbb748fea81cc8fca12010fe","width":780,"height":2280,"after":"../stitch/desk-overview-mobile.png","html":"../stitch/desk-overview-mobile.html","before":"../../screenshots/mobile/superadmin__admin-overview.png","fixes":"Replaces wrapping green button wall (which broke 844×390 landscape!) with 56px top bar + 4-item bottom quick-bar.","refined":false},{"slug":"desk-overview-tablet","title":"Operator Desk Overview (768px Tablet)","group":"Operator Desk","device":"DESKTOP","screenId":"1a735a991d774113a43f7281d5f5810e","width":2560,"height":2106,"after":"../stitch/desk-overview-tablet.png","html":"../stitch/desk-overview-tablet.html","before":"../../screenshots/tablet/superadmin__admin-overview.png","fixes":"Compact top bar + drawer trigger, 3-col KPIs, clean bar chart & care updates.","refined":false},{"slug":"desk-products-desktop","title":"Products & Categories CRUD Workbench — Operator Desk","group":"Operator Desk","device":"DESKTOP","screenId":"39a9547ce32c4416b8b951cddae2f997","width":2560,"height":2048,"after":"../stitch/desk-products-desktop.png","html":"../stitch/desk-products-desktop.html","before":"../../screenshots/desktop/superadmin__admin-products.png","fixes":"Catalog | Categories switcher, crisp category icon badges, escaped cells, tabular-nums INR.","refined":true},{"slug":"desk-reports-desktop","title":"Reports & Financial Summary — Operator Desk","group":"Operator Desk","device":"DESKTOP","screenId":"ffad85044a4749698e5f33493901c1ad","width":2560,"height":2156,"after":"../stitch/desk-reports-desktop.png","html":"../stitch/desk-reports-desktop.html","before":"../../screenshots/desktop/p3__break__admin-reports-worst.png","fixes":"No card bleed on 9-digit INR, safe -₹42,500.75 sign order, grouped inflow/outflow & channel breakdown charts.","refined":false},{"slug":"desk-users-rbac-desktop","title":"Users & RBAC Accounts — Operator Desk","group":"Operator Desk","device":"DESKTOP","screenId":"14e0a203c6044d8da177701962814ab5","width":2560,"height":2048,"after":"../stitch/desk-users-rbac-desktop.png","html":"../stitch/desk-users-rbac-desktop.html","before":"../../screenshots/desktop/superadmin__admin-users.png","fixes":"Role badges, full visible Permissions & Status columns, password min-8 helper, fixed success toast.","refined":true},{"slug":"super-orgs-subs-desktop","title":"Platform Super Admin Console — Organizations & Subscriptions","group":"Platform Console","device":"DESKTOP","screenId":"e317a21bf96c4b2fb0cee5537ef46d3f","width":2560,"height":2562,"after":"../stitch/super-orgs-subs-desktop.png","html":"../stitch/super-orgs-subs-desktop.html","before":"../../screenshots/desktop/superadmin__super-orgs.png","fixes":"Orgs + Subscriptions tabs, safe empty-org preview (\"Create an organization first.\"), Tenant Desk switcher.","refined":false},{"slug":"super-tenants-desktop","title":"Platform Super Admin Console — Tenants","group":"Platform Console","device":"DESKTOP","screenId":"3df81b7c5ea0440a816da876d637e619","width":3028,"height":2048,"after":"../stitch/super-tenants-desktop.png","html":"../stitch/super-tenants-desktop.html","before":"../../screenshots/desktop/superadmin__super-tenants.png","fixes":"4 mutually exclusive lifecycle badges, nowrap date ranges, spaced actions, non-shifting dismissible .cred-box with Copy/Copied!.","refined":false},{"slug":"super-tenants-mobile","title":"Platform Super Admin Console — Tenants (Mobile)","group":"Platform Console","device":"MOBILE","screenId":"7f053e8aafab4385a7e99e5a30a82272","width":780,"height":3720,"after":"../stitch/super-tenants-mobile.png","html":"../stitch/super-tenants-mobile.html","before":"../../screenshots/mobile/superadmin__super-tenants.png","fixes":"Eliminates +536px mobile overflow & clipped .cred-box; stacked cards + 44px buttons.","refined":false},{"slug":"states-system-board-desktop","title":"Gaushala UI States & Edge-Cases Reference Sheet","group":"States & System","device":"DESKTOP","screenId":"95c30557d55e4063aa704668c49b5994","width":2560,"height":2048,"after":"../stitch/states-system-board-desktop.png","html":"../stitch/states-system-board-desktop.html","before":"../../screenshots/desktop/state__admin__empty-day-expenses-labour-cash.png","fixes":"Unified specimen board: Loading Skeleton, Empty w/ Recovery, API Error w/ Retry, VIEWER lock, Inline 2-step Delete, Fixed Toast Stack.","refined":false}];
+    let group = 'All', device = 'All', q = '', filtered = SCREENS.slice(), curIdx = 0;
+    const grid = document.getElementById('grid');
+    const dlg = document.getElementById('dlg');
+    const toast = document.getElementById('toast');
+    function showToast(m) { toast.textContent = m; toast.classList.add('show'); clearTimeout(toast._t); toast._t = setTimeout(() => toast.classList.remove('show'), 1800); }
+    function esc(s) { return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+    function render() {
+      filtered = SCREENS.filter(s =>
+        (group === 'All' || s.group === group) &&
+        (device === 'All' || s.device === device) &&
+        (!q || (s.title + ' ' + s.slug + ' ' + s.fixes + ' ' + s.group).toLowerCase().includes(q))
+      );
+      grid.innerHTML = filtered.map((s, i) => `
+        <article class="card">
+          <button class="thumb-wrap card-trigger ${s.device==='MOBILE'?'mobile':''}" data-i="${i}" aria-label="Compare ${esc(s.title)}">
+            <img src="${s.after}" alt="${esc(s.title)}" loading="lazy" />
+          </button>
+          <div class="card-body">
+            <div class="meta-row">
+              <span class="pill">${esc(s.group)}</span>
+              <span class="pill device">${s.device}</span>
+              ${s.refined ? '<span class="pill ok">Polished</span>' : ''}
+            </div>
+            <h2>${esc(s.title)}</h2>
+            <p>${esc(s.fixes)}</p>
+            <div class="card-actions">
+              <button class="btn primary" style="flex:1" data-i="${i}">Compare Before / After</button>
+              <a class="btn" href="${s.html}" target="_blank" rel="noopener">HTML</a>
+            </div>
+          </div>
+        </article>`).join('') || '<p style="color:var(--muted)">No matching screens.</p>';
+      grid.querySelectorAll('[data-i]').forEach(el => el.onclick = () => openDlg(Number(el.dataset.i)));
+    }
+    function openDlg(i) {
+      curIdx = i; const s = filtered[i]; if (!s) return;
+      document.getElementById('dlgTitle').textContent = s.title + ' (' + s.device + ')';
+      document.getElementById('dlgNote').innerHTML = '<strong>Key fixes:</strong> ' + esc(s.fixes) + ' <span class="mono" style="color:var(--muted)">[' + esc(s.slug) + ' · ' + s.screenId + ']</span>';
+      document.getElementById('imgBefore').src = s.before || '';
+      document.getElementById('imgAfter').src = s.after;
+      document.getElementById('htmlLink').href = s.html;
+      if (!dlg.open) dlg.showModal();
+    }
+    document.querySelectorAll('[data-group]').forEach(b => b.onclick = () => {
+      document.querySelectorAll('[data-group]').forEach(x => x.classList.remove('active'));
+      b.classList.add('active'); group = b.dataset.group; render();
+    });
+    document.querySelectorAll('[data-device]').forEach(b => b.onclick = () => {
+      const was = b.classList.contains('active');
+      document.querySelectorAll('[data-device]').forEach(x => x.classList.remove('active'));
+      if (was) device = 'All'; else { b.classList.add('active'); device = b.dataset.device; }
+      render();
+    });
+    document.getElementById('search').oninput = (e) => { q = e.target.value.trim().toLowerCase(); render(); };
+    document.getElementById('closeBtn').onclick = () => dlg.close();
+    document.getElementById('prevBtn').onclick = () => openDlg((curIdx - 1 + filtered.length) % filtered.length);
+    document.getElementById('nextBtn').onclick = () => openDlg((curIdx + 1) % filtered.length);
+    dlg.addEventListener('keydown', (e) => { if (e.key === 'ArrowLeft') openDlg((curIdx - 1 + filtered.length) % filtered.length); if (e.key === 'ArrowRight') openDlg((curIdx + 1) % filtered.length); });
+    document.querySelectorAll('[data-hex]').forEach(b => b.onclick = async () => { try { await navigator.clipboard.writeText(b.dataset.hex); showToast('Copied ' + b.dataset.hex); } catch { showToast(b.dataset.hex); } });
+    render();
+  </script>
+</body>
+</html>

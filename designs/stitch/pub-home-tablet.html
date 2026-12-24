@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Gaushala — Adopt, Care For, and Shop with India's Gaushalas</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&amp;family=JetBrains+Mono:wght@500&amp;family=Public+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "primary": "#0E3B3E",
+            "background-light": "#f6f8f8",
+            "background-dark": "#131f1f",
+          },
+          fontFamily: {
+            "display": ["Public Sans"]
+          },
+          borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+        },
+      },
+    }
+  </script>
+<style>
+    :root {
+      --canvas: #F4F7F5;
+      --card: #FFFFFF;
+      --plaster: #EAEFED;
+      --ink: #122220;
+      --muted: #455956;
+      --teal: #0E3B3E;
+      --saffron: #9B5306;
+      --saffron-hover: #7D4204;
+      --border-hairline: #CED8D3;
+      --status-ok-text: #0F4D39;
+      --status-ok-bg: #E4F3EC;
+      --status-warn-text: #7A4700;
+      --status-warn-bg: #FDF1DC;
+    }
+    html {
+      scroll-behavior: smooth;
+    }
+    body {
+      background-color: var(--canvas);
+      color: var(--ink);
+      font-family: 'Public Sans', sans-serif;
+    }
+    .font-headline {
+      font-family: 'Bricolage Grotesque', sans-serif;
+    }
+    .font-mono-id {
+      font-family: 'JetBrains Mono', monospace;
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+    .bg-canvas { background-color: var(--canvas); }
+    .bg-card { background-color: var(--card); }
+    .bg-plaster { background-color: var(--plaster); }
+    .text-ink { color: var(--ink); }
+    .text-muted { color: var(--muted); }
+    .border-hairline { border-color: var(--border-hairline); }
+    .btn-saffron {
+      background-color: var(--saffron);
+      color: #FFFFFF;
+    }
+    .btn-saffron:hover {
+      background-color: var(--saffron-hover);
+    }
+    .badge-ok {
+      background-color: var(--status-ok-bg);
+      color: var(--status-ok-text);
+    }
+    .badge-warn {
+      background-color: var(--status-warn-bg);
+      color: var(--status-warn-text);
+    }
+    .chip-active {
+      background-color: var(--teal);
+      color: #FFFFFF;
+      border-color: var(--teal);
+    }
+    .chip-inactive {
+      background-color: var(--card);
+      color: var(--ink);
+      border-color: var(--border-hairline);
+    }
+    .chip-inactive:hover {
+      background-color: var(--plaster);
+    }
+  </style>
+</head>
+<body class="bg-canvas text-ink antialiased min-h-screen flex flex-col">
+<!-- TopNavBar -->
+<header class="sticky top-0 w-full h-16 z-50 bg-primary text-white">
+<div class="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between gap-4">
+<a class="flex items-center gap-2.5 shrink-0 min-h-[44px]" href="#">
+<svg aria-hidden="true" class="w-7 h-7 text-white shrink-0" fill="none" viewbox="0 0 32 32">
+<path d="M5 27V14C5 7.92487 9.92487 3 16 3C22.0751 3 27 7.92487 27 14V27" stroke="currentColor" stroke-linecap="round" stroke-width="2.5"></path>
+<path d="M10 27V15C10 11.6863 12.6863 9 16 9C19.3137 9 22 11.6863 22 15V27" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path>
+<path d="M3 27H29" stroke="currentColor" stroke-linecap="round" stroke-width="2.5"></path>
+</svg>
+<span class="text-xl font-headline font-bold tracking-tight text-white">Gaushala</span>
+</a>
+<nav aria-label="Primary Navigation" class="flex items-center gap-6 shrink-0">
+<a class="text-sm font-medium text-white/85 hover:text-white transition-colors duration-150 py-2" href="#gaushalas">Gaushalas</a>
+<a class="text-sm font-medium text-white/85 hover:text-white transition-colors duration-150 py-2" href="#cows">Cows</a>
+<a class="text-sm font-medium text-white/85 hover:text-white transition-colors duration-150 py-2" href="#shop">Shop</a>
+<a class="inline-flex items-center justify-center px-4 min-h-[44px] text-sm font-semibold text-white border border-white/40 rounded-lg hover:bg-white/10 transition-colors duration-150 whitespace-nowrap" href="#operator-login">Operator Login</a>
+</nav>
+</div>
+</header>
+<main class="flex-1">
+<!-- Hero Stack -->
+<section class="max-w-7xl mx-auto px-6 pt-8 pb-10">
+<div class="w-full aspect-video rounded-xl overflow-hidden border border-hairline bg-plaster mb-7">
+<img alt="Gir cows in a sunlit morning gaushala courtyard" class="w-full h-full object-cover" data-alt="A serene morning courtyard of an Indian gaushala sanctuary bathed in soft golden-hour sunlight. Healthy Gir cows with curved horns and warm reddish-brown coats rest peacefully near lime-washed plaster arches and deep teal wooden pillars. The atmosphere is calm, authentic, and grounded, featuring natural stone paving, earthen water troughs, and gentle morning shadows in a clean architectural light-mode aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCBv3uzyVNlo98B2t2lz4KzgJHs_H-qYICjnfeVjCQYSAgEnuPLeRIIKp2Y1EeLcwhiUI2L_Hfp4dsWGblegKLSyDNeQ_j0RAxNhjfJd0jJgymawXkRztAhd0LmcRUE2DPiyJQXqRP1Uv4_n3XZVM4p67TxPAHgLUfjjxumDLYhPtS2B_KoDyDQtr0Ogc8Lbw7g7m_m2S2G5g8L3qiDgsnc-ekhsxIcQASB8A5aBduyTkbm844wdZeoDHXkabmnCQ"/>
+</div>
+<div class="max-w-3xl">
+<h1 class="font-headline font-extrabold text-3xl md:text-4xl lg:text-[42px] leading-[1.12] tracking-tight text-ink mb-6">
+          Adopt, care for, and shop with India's Gaushalas
+        </h1>
+<div class="flex flex-wrap items-center gap-3 mb-7">
+<a class="btn-saffron inline-flex items-center justify-center px-6 min-h-[48px] rounded-lg text-base font-semibold transition-colors duration-150" href="#cows">
+            Sponsor a Cow
+          </a>
+<a class="inline-flex items-center justify-center px-6 min-h-[48px] rounded-lg text-base font-semibold text-primary bg-card border border-hairline hover:bg-plaster transition-colors duration-150" href="#gaushalas">
+            Browse Gaushalas
+          </a>
+</div>
+</div>
+<!-- Single Horizontal Hairline Plaque -->
+<div class="w-full border-y border-hairline py-3.5 px-1">
+<p class="text-sm md:text-base font-medium text-muted tabular-nums tracking-tight">
+          9 Gaushalas · 15 Cows · 14 Products · 6 Adoptions
+        </p>
+</div>
+</section>
+<!-- 2-Column Grid of Gaushalas -->
+<section class="max-w-7xl mx-auto px-6 py-10" id="gaushalas">
+<div class="flex items-baseline justify-between mb-6">
+<h2 class="font-headline font-bold text-2xl text-ink tracking-tight">Partner Gaushalas</h2>
+<span class="text-sm font-medium text-muted tabular-nums">4 featured sanctuaries</span>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<!-- Gaushala 1 -->
+<article class="bg-card border border-hairline rounded-xl overflow-hidden flex flex-col">
+<div class="aspect-[16/10] w-full bg-plaster overflow-hidden">
+<img alt="Anandvan Gaushala in Pune, Maharashtra" class="w-full h-full object-cover" data-alt="Anandvan Gaushala sanctuary courtyard in Pune with clean lime-washed walls, shaded terracotta-tiled cattle sheds, and deep teal structural beams. Indigenous cows graze calmly on fresh green fodder under bright morning daylight. The photography is crisp and architectural, matching a calm light-mode palette of off-white plaster and natural earth tones." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD4JZJjiFyP_CPpBOfjXSB5kbS70cVjAwt6iX2B2RPj3HDz9JWXNw6GXf_vHkCAWDzJZOVtaJ_kwoAmsDn5SbfgHHKNzaqndDHcrUlya_KMtr2Ss9syvw3RzCqekKSn4lFjI-fAEY9x_rsrRmwnRWsLMP8r-vLJR_YqQ_Wj0i_PYHnbWT2k7uMHtEhX0fg3GLVvcYif3oQbE7sZbRXiRhHer7KK76YlXVTDg0fMrQsmZHsbviFb8wV9AWFnROYAKg"/>
+</div>
+<div class="p-5 flex items-center justify-between gap-4">
+<div>
+<h3 class="font-headline font-bold text-lg text-ink">Anandvan Gaushala</h3>
+<p class="text-sm text-muted mt-0.5">Pune, Maharashtra</p>
+</div>
+<span class="badge-ok inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold shrink-0">Active</span>
+</div>
+</article>
+<!-- Gaushala 2 -->
+<article class="bg-card border border-hairline rounded-xl overflow-hidden flex flex-col">
+<div class="aspect-[16/10] w-full bg-plaster overflow-hidden">
+<img alt="Vrindavan Dham Gaushala in Mathura, Uttar Pradesh" class="w-full h-full object-cover" data-alt="Vrindavan Dham Gaushala in Mathura featuring traditional sandstone arches, a spacious open courtyard, and whitewashed shelter pavilions. Gentle Sahiwal cows stand near clean stone water basins in soft morning light. The scene evokes peaceful stewardship with a restrained, high-contrast light-mode aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAMouAg4Y0YC43lmJcyfPX4n5lblQjgG_gZXI9m8wMC4aQJikT6i7g6Vulg-ChhWTc60BBJamMrrQIVq1TNaZ2rsl74yQXn5KRV_YZ8qL5S7nDqbcz9yCnav4zAlyD7Anza5HNiwq_jpAtp0sCWNmR3QH_qQouSWXToc5Reo6wkCpnJ9S2atM_qh7YOWxgiO-riv5WGrteRCb26ZCpnnV5fgJxAQkZWcWN--n8nyPGOTrp8qDNv5CXTfScC73uS5g"/>
+</div>
+<div class="p-5 flex items-center justify-between gap-4">
+<div>
+<h3 class="font-headline font-bold text-lg text-ink">Vrindavan Dham Gaushala</h3>
+<p class="text-sm text-muted mt-0.5">Mathura, Uttar Pradesh</p>
+</div>
+<span class="badge-ok inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold shrink-0">Active</span>
+</div>
+</article>
+<!-- Gaushala 3 -->
+<article class="bg-card border border-hairline rounded-xl overflow-hidden flex flex-col">
+<div class="aspect-[16/10] w-full bg-plaster overflow-hidden">
+<img alt="Girnar Seva Ashram in Junagadh, Gujarat" class="w-full h-full object-cover" data-alt="Girnar Seva Ashram in Junagadh, Gujarat, showcasing a sunlit rural sanctuary with neem trees, neat lime-plaster stables, and deep teal painted gates. Red-coated Gir cows rest in the dappled shade of the courtyard. Clean, documentary-style daylight photography with balanced neutral tones." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCAduJo-H0Iz5FszZRwgDN_jksVlfW4AuOFGyCce4r_Td8VJkbJBsVdCekW9j_hNdiCSMxgjTl-sFRPtexPXX39V_vgin1OsO_DpCFzoBogyDNc93TlkMgzm0mku37wg0wrzgdih7_xxlc0eVc91_CnX1TNaSU3aA5B5fKozSM3D8vBYilJ2WZYcnr7jszp_ybCPTbT5X3Z1FOd9KpKG0AcRP0Pj-VmVcDdhlerJrRmQ8aD6HFtoIdpGdFqy5-8ZQ"/>
+</div>
+<div class="p-5 flex items-center justify-between gap-4">
+<div>
+<h3 class="font-headline font-bold text-lg text-ink">Girnar Seva Ashram</h3>
+<p class="text-sm text-muted mt-0.5">Junagadh, Gujarat</p>
+</div>
+<span class="badge-ok inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold shrink-0">Active</span>
+</div>
+</article>
+<!-- Gaushala 4 -->
+<article class="bg-card border border-hairline rounded-xl overflow-hidden flex flex-col">
+<div class="aspect-[16/10] w-full bg-plaster overflow-hidden">
+<img alt="Kamdhenu Sanctuary in Jaipur, Rajasthan" class="w-full h-full object-cover" data-alt="Kamdhenu Sanctuary in Jaipur, Rajasthan, with airy arched verandas, swept sandy-stone courtyard floors, and white Tharparkar cows resting in morning warmth. Crisp architectural framing with soft shadows and a natural, serene light-mode color palette." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDG8-mJMvJ73MNr__RU3HxVuWoI6Z1E87jAzv0VP_sqUdSLY2eA-sUsaD2ohmZyRQp-HSh2SVD6lLEuJsN4qAQo6J2Ue26sak-7l5PLf5h8U5wvI2UiiO_70BdmfTT5R7vyVf8qEoajqq-ak-0hAUCjRlqijW5yjV8o1B5-QC7jFatTFA0nc6Cn9Vr34GDtjjRC-SLM3wdZqIqTNcpmoAGH4uzsXW-sYYggRUkEUWN9yOakuEpr68dR6IqAyHhPmA"/>
+</div>
+<div class="p-5 flex items-center justify-between gap-4">
+<div>
+<h3 class="font-headline font-bold text-lg text-ink">Kamdhenu Sanctuary</h3>
+<p class="text-sm text-muted mt-0.5">Jaipur, Rajasthan</p>
+</div>
+<span class="badge-ok inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold shrink-0">Active</span>
+</div>
+</article>
+</div>
+</section>
+<!-- Gaushala/City Filter Chips + 2-Column 1:1 Square Cow Adoption Cards -->
+<section class="max-w-7xl mx-auto px-6 py-10" id="cows">
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
+<h2 class="font-headline font-bold text-2xl text-ink tracking-tight">Cows for Adoption</h2>
+<div aria-label="Filter cows by city" class="flex flex-wrap items-center gap-2" role="group">
+<button class="filter-chip chip-active px-4 min-h-[44px] rounded-full border text-sm font-medium transition-colors duration-150" data-filter="all" type="button">All Cities</button>
+<button class="filter-chip chip-inactive px-4 min-h-[44px] rounded-full border text-sm font-medium transition-colors duration-150" data-filter="pune" type="button">Pune</button>
+<button class="filter-chip chip-inactive px-4 min-h-[44px] rounded-full border text-sm font-medium transition-colors duration-150" data-filter="mathura" type="button">Mathura</button>
+<button class="filter-chip chip-inactive px-4 min-h-[44px] rounded-full border text-sm font-medium transition-colors duration-150" data-filter="jaipur" type="button">Jaipur</button>
+<button class="filter-chip chip-inactive px-4 min-h-[44px] rounded-full border text-sm font-medium transition-colors duration-150" data-filter="junagadh" type="button">Junagadh</button>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6" id="cow-grid">
+<!-- Cow 1: Ganga -->
+<article class="cow-card bg-card border border-hairline rounded-xl overflow-hidden flex flex-col" data-city="pune">
+<div class="aspect-square w-full bg-plaster overflow-hidden">
+<img alt="Ganga, Gir cow, 5 years old" class="w-full h-full object-cover" data-alt="Portrait of Ganga, a 5-year-old Gir cow with a deep reddish-brown coat, long pendulous ears, and gently curved horns, standing in a sunlit lime-washed courtyard. Soft natural daylight highlights her calm expression against a clean off-white plaster wall and subtle teal woodwork." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBPDGIIY6oRlKHR4TL2AWHHwiGcwSsX8edw0F15jvK2nA9EQBl849OBs4c5nImAh-8-0kQjsAr8xrG_SerODz8A-pABkNLGzY0EqaN01OPpjWY5_vkfMH2hJprpF0D5mXJIV0kpTBLTSdKSoLvhJZ14Krns2X7WxnuRxEji_FO6P9n0yKMVLQoGnqAWH2I4GhzqmcLT_NqWZCfyQWd-IGly4NZcKPWWJYTY64Hqszolj3Z9vy-sFo54b6SJli61jg"/>
+</div>
+<div class="p-5 flex items-center justify-between gap-4">
+<div>
+<div class="flex items-center gap-2.5">
+<h3 class="font-headline font-bold text-lg text-ink">Ganga</h3>
+<span class="badge-ok inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold">Available</span>
+</div>
+<p class="text-sm text-muted mt-1">Gir, 5y · Anandvan, Pune</p>
+</div>
+<div class="text-right shrink-0">
+<p class="text-base font-bold text-ink tabular-nums">₹1,500/mo</p>
+</div>
+</div>
+</article>
+<!-- Cow 2: Yamuna -->
+<article class="cow-card bg-card border border-hairline rounded-xl overflow-hidden flex flex-col" data-city="mathura">
+<div class="aspect-square w-full bg-plaster overflow-hidden">
+<img alt="Yamuna, Sahiwal cow, 7 years old" class="w-full h-full object-cover" data-alt="Portrait of Yamuna, a 7-year-old Sahiwal cow with a warm ochre-red coat and gentle dark eyes, standing calmly in a bright sanctuary courtyard. Clean morning light, lime-washed plaster background, and natural stone ground create a serene, authentic light-mode aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAyJkL5LvDJMLSx4l3OiyICTnV8BqoBfJB77SPbdHY3Yuk_2qzyHb8kEzLVJDQ71U7RQhBSFgB5XK7PtJZ9Iw2pOcU8_CpZLILGsMPgTkkUQ0I8GJ2-f4hTtNkZg9BkHEbW28e7pFLp0V2LysS9oLZvQccq-TEJ4yzaArLuqfBoQwZ8s6rhu0vb47m4nwhAM29B-3UXdhLmY9jEHVXIqrFcgAh88MGnHL5fg-o_xAWpkHPirrt2rhBfg-qeqdNAGg"/>
+</div>
+<div class="p-5 flex items-center justify-between gap-4">
+<div>
+<div class="flex items-center gap-2.5">
+<h3 class="font-headline font-bold text-lg text-ink">Yamuna</h3>
+<span class="badge-ok inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold">Available</span>
+</div>
+<p class="text-sm text-muted mt-1">Sahiwal, 7y · Vrindavan Dham, Mathura</p>
+</div>
+<div class="text-right shrink-0">
+<p class="text-base font-bold text-ink tabular-nums">₹1,500/mo</p>
+</div>
+</div>
+</article>
+<!-- Cow 3: Saraswati -->
+<article class="cow-card bg-card border border-hairline rounded-xl overflow-hidden flex flex-col" data-city="jaipur">
+<div class="aspect-square w-full bg-plaster overflow-hidden">
+<img alt="Saraswati, Tharparkar cow, 4 years old" class="w-full h-full object-cover" data-alt="Portrait of Saraswati, a 4-year-old Tharparkar cow with a luminous silver-white coat and dark expressive eyes, standing in a clean Rajasthani gaushala courtyard. Crisp morning sunlight, pale lime-wash arches, and natural textures give a calm, dignified light-mode composition." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBKaaITyWIvi-XFXsPNiXCH37ZjmshRRT1p_b3UD0GBvg5jYrM1NTiBNBe89rO7s7pPyU5swZXW_GB9wmyr2UG6KrsnD1q7qHiP8fUS7RoT0Ki3USSheI3zm5eGLFJXiWh6FCA16D_s3RbD9mhilTw1wCIHwNpMI37kccQRRXZNreszG59b5fHwgx9wthGLBh98u8gnDTBaefPW7wb4RoxgkryXs2e6Dxmjnoyrm-Web4IRBvgPihloJlRZEf9OYg"/>
+</div>
+<div class="p-5 flex items-center justify-between gap-4">
+<div>
+<div class="flex items-center gap-2.5">
+<h3 class="font-headline font-bold text-lg text-ink">Saraswati</h3>
+<span class="badge-ok inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold">Available</span>
+</div>
+<p class="text-sm text-muted mt-1">Tharparkar, 4y · Kamdhenu, Jaipur</p>
+</div>
+<div class="text-right shrink-0">
+<p class="text-base font-bold text-ink tabular-nums">₹1,500/mo</p>
+</div>
+</div>
+</article>
+<!-- Cow 4: Bhagirathi -->
+<article class="cow-card bg-card border border-hairline rounded-xl overflow-hidden flex flex-col" data-city="junagadh">
+<div class="aspect-square w-full bg-plaster overflow-hidden">
+<img alt="Bhagirathi, Gir cow, 9 years old" class="w-full h-full object-cover" data-alt="Portrait of Bhagirathi, a 9-year-old senior Gir cow with a rich speckled mahogany coat and serene expression, resting in the shaded veranda of a Gujarat gaushala. Soft daylight, off-white plaster walls, and subtle deep teal accents frame a peaceful documentary portrait." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAUVUQXuFNAuD-hrVEJ9TWcv7VZl0YGLFX-V6u6hC6DTdJHFmMbOzxprarR9aWOx4TjvScLA1P8neUfdMFFZpl93nd-ebAI6YvuHq53Ldry-m7hfPkO1yx2B9kXokiWhzUsfX7_FEclSUPYz00V9zeIUkw8dOh6sm5nkcNQxn4USFBEVH0pPoLrz74TjFhvXgqWgqsdNkXDteSEtW7orixcTPg1H350Hnse1wSLKLo2lWf21Cm8cqrtkQTqLak8Rg"/>
+</div>
+<div class="p-5 flex items-center justify-between gap-4">
+<div>
+<div class="flex items-center gap-2.5">
+<h3 class="font-headline font-bold text-lg text-ink">Bhagirathi</h3>
+<span class="badge-warn inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold">Adopted</span>
+</div>
+<p class="text-sm text-muted mt-1">Gir, 9y · Girnar Seva, Junagadh</p>
+</div>
+<div class="text-right shrink-0">
+<p class="text-base font-bold text-ink tabular-nums">₹1,500/mo</p>
+</div>
+</div>
+</article>
+</div>
+</section>
+<!-- 2-Column 1:1 Product Cards -->
+<section class="max-w-7xl mx-auto px-6 py-10 pb-14" id="shop">
+<div class="flex items-baseline justify-between mb-6">
+<h2 class="font-headline font-bold text-2xl text-ink tracking-tight">Sanctuary Farm Products</h2>
+<span class="text-sm font-medium text-muted">Direct from partner gaushalas</span>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<!-- Product 1: Fresh A2 Milk -->
+<article class="bg-card border border-hairline rounded-xl overflow-hidden flex flex-col">
+<div class="aspect-square w-full bg-plaster overflow-hidden">
+<img alt="Fresh A2 Milk in glass bottle" class="w-full h-full object-cover" data-alt="A clean glass bottle filled with fresh, creamy A2 cow milk resting on a pale lime-washed stone counter beside a small brass cup. Soft morning daylight filters across the neutral plaster background, creating a pure, minimal, and trustworthy light-mode product photograph." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAe_vMvLEv1BYgCs4_AsGLcbWHMHYHvb0YIFX4x5WNoVYxcZ-R6rwUo9j8Yv5FnsjtTwQq-cPpg3APrPBiklgFvZr5R7SXz7mLkfc_WBnc1Z4blGGRU79xHo2_yc-uxXDKloXmdqXl09wdWaAAA4IRmZwIrGSiELXCgAMRJxcomxx9doM68YO0W75eXlT2DxNzCxsdGGryNNAKZppqK7HXTUD0lV2ToZvqUJe7SC9cwo1LAR0DNsn03Zc4_jrbjNA"/>
+</div>
+<div class="p-5 flex items-center justify-between gap-4">
+<div>
+<h3 class="font-headline font-bold text-lg text-ink">Fresh A2 Milk</h3>
+<p class="text-sm text-muted mt-0.5">Daily morning delivery · Gir &amp; Sahiwal</p>
+</div>
+<p class="text-base font-bold text-ink tabular-nums shrink-0">₹2,100/mo</p>
+</div>
+</article>
+<!-- Product 2: Ghee (desi bilona) -->
+<article class="bg-card border border-hairline rounded-xl overflow-hidden flex flex-col">
+<div class="aspect-square w-full bg-plaster overflow-hidden">
+<img alt="Ghee (desi bilona) in glass jar" class="w-full h-full object-cover" data-alt="A clear glass jar of golden-amber desi bilona cow ghee with a wooden spoon resting on a clean off-white stone surface. Warm natural morning light highlights the rich granular texture against a calm lime-wash plaster backdrop." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBnXbPuQV6Fd5Cptri2kx1IA8JFG18ZfWjqZ6uxddUDn_UsJEW7MN35EJ7vNYY3ogRu8eFA-YVwOdIQm9fLx-GbDbpJA301ow8ZdxrpHjABYNHQZM-mjOmB_SpRNx4HzUGe9tUqZGssfS-j78X6LD9i5z34MuGzAATPU57s2AN2INtFBbpqKBbSRSmyNIKcF9lsemu19NcHvMuKPfVHEGoZH2OaZumtKfx9mp42SmuTgjEZkZtSRmheXSYT6HiWOg"/>
+</div>
+<div class="p-5 flex items-center justify-between gap-4">
+<div>
+<h3 class="font-headline font-bold text-lg text-ink">Ghee (desi bilona)</h3>
+<p class="text-sm text-muted mt-0.5">Hand-churned cultured curd · 500g glass jar</p>
+</div>
+<p class="text-base font-bold text-ink tabular-nums shrink-0">₹850/500g</p>
+</div>
+</article>
+</div>
+</section>
+</main>
+<!-- Utility Footer -->
+<footer class="w-full bg-card border-t border-hairline">
+<div class="max-w-7xl mx-auto px-6 py-8 flex flex-col md:flex-row items-center justify-between gap-6">
+<div class="flex items-center gap-3">
+<span class="text-lg font-headline font-bold text-ink">Gaushala</span>
+<span class="text-sm text-muted">© 2025 Gaushala. All rights reserved.</span>
+</div>
+<nav aria-label="Footer Navigation" class="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm">
+<a class="text-muted hover:text-primary transition-colors duration-150 py-2" href="#gaushalas">Browse Gaushalas</a>
+<a class="text-muted hover:text-primary transition-colors duration-150 py-2" href="#cows">Sponsor a Cow</a>
+<a class="text-muted hover:text-primary transition-colors duration-150 py-2" href="#register-gaushala">Register a Gaushala</a>
+<a class="inline-flex items-center gap-1.5 text-muted hover:text-primary transition-colors duration-150 py-2" href="#download-apk">
+<span class="material-symbols-outlined text-[18px]">download</span>
+<span>Download Android APK</span>
+</a>
+<a class="text-ink font-medium hover:text-primary transition-colors duration-150 py-2" href="#operator-login">Operator Login</a>
+</nav>
+</div>
+</footer>
+<script>
+    (function () {
+      const chips = document.querySelectorAll('.filter-chip');
+      const cards = document.querySelectorAll('.cow-card');
+
+      chips.forEach((chip) => {
+        chip.addEventListener('click', () => {
+          const filter = chip.getAttribute('data-filter');
+
+          chips.forEach((c) => {
+            c.classList.remove('chip-active');
+            c.classList.add('chip-inactive');
+          });
+          chip.classList.remove('chip-inactive');
+          chip.classList.add('chip-active');
+
+          cards.forEach((card) => {
+            const city = card.getAttribute('data-city');
+            if (filter === 'all' || city === filter) {
+              card.classList.remove('hidden');
+            } else {
+              card.classList.add('hidden');
+            }
+          });
+        });
+      });
+    })();
+  </script>
+</body></html>

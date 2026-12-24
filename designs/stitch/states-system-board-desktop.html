@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Gaushala UI States &amp; Resilience Patterns — Civic Sanctuary Registry</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&amp;family=Public+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "primary": "#0E3B3E",
+            "background-light": "#f6f8f8",
+            "background-dark": "#131f1f",
+          },
+          fontFamily: {
+            "display": ["Public Sans"]
+          },
+          borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+        },
+      },
+    }
+  </script>
+<style>
+    :root {
+      --canvas: #F4F7F5;
+      --card-bg: #FFFFFF;
+      --plaster: #EAEFED;
+      --plaster-alt: #E2EAE7;
+      --ink: #122220;
+      --muted: #455956;
+      --border-card: #D5E0DC;
+      --border-subtle: #CED8D3;
+      --accent: #9B5306;
+      --accent-hover: #7E4305;
+      --ok-text: #0F4D39;
+      --ok-bg: #E4F3EC;
+      --warn-text: #7A4700;
+      --warn-bg: #FDF1DC;
+      --danger-text: #8B1E1E;
+      --danger-bg: #FCEAEA;
+      --info-text: #1B4965;
+      --info-bg: #E6F0F6;
+      --table-header: #1A3333;
+    }
+
+    body {
+      font-family: 'Public Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--canvas);
+      color: var(--ink);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .font-mono-code {
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .specimen-card {
+      background-color: var(--card-bg);
+      border: 1px solid var(--border-card);
+    }
+
+    .btn-primary-accent {
+      background-color: var(--accent);
+      color: #FFFFFF;
+    }
+    .btn-primary-accent:hover {
+      background-color: var(--accent-hover);
+    }
+
+    .btn-danger {
+      background-color: var(--danger-text);
+      color: #FFFFFF;
+    }
+    .btn-danger:hover {
+      background-color: #701717;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+<!-- Top Title Strip -->
+<header class="bg-primary text-white h-14 w-full flex items-center justify-between px-6 border-b border-white/10">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-white/90 text-xl" data-icon="admin_panel_settings">admin_panel_settings</span>
+<h1 class="font-display text-lg font-bold tracking-tight">Gaushala UI States &amp; Resilience Patterns</h1>
+</div>
+<p class="text-xs font-medium text-white/75 tracking-wide hidden sm:block">Civic Sanctuary Registry · Reference Sheet</p>
+</header>
+<!-- Main 2x3 Architectural Grid -->
+<main class="flex-1 max-w-7xl w-full mx-auto px-6 py-8">
+<div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
+<!-- 01 · Loading Skeleton -->
+<section class="specimen-card rounded-lg p-6 flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between gap-2 pb-4 mb-5 border-b" style="border-color: var(--border-subtle);">
+<h2 class="text-sm font-bold tracking-tight" style="color: var(--ink);">01 · Loading Skeleton</h2>
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-semibold tabular-nums" style="background-color: var(--plaster); color: var(--muted);">
+              Zero CLS · Exact-height match
+            </span>
+</div>
+<!-- KPI Card Skeleton -->
+<div class="rounded-lg p-4 mb-4 border" style="border-color: var(--border-subtle); background-color: var(--card-bg);">
+<div class="h-3 w-28 rounded mb-3" style="background-color: var(--plaster);"></div>
+<div class="h-7 w-36 rounded mb-2" style="background-color: var(--plaster-alt);"></div>
+<div class="h-2.5 w-20 rounded" style="background-color: var(--plaster);"></div>
+</div>
+<!-- 3-Row Table Skeleton -->
+<div class="rounded-lg overflow-hidden border" style="border-color: var(--border-subtle);">
+<div class="h-8 px-3 flex items-center gap-3" style="background-color: var(--table-header);">
+<div class="h-2.5 w-16 rounded bg-white/20"></div>
+<div class="h-2.5 w-24 rounded bg-white/20"></div>
+<div class="h-2.5 w-14 rounded bg-white/20 ml-auto"></div>
+</div>
+<div class="divide-y" style="border-color: var(--border-subtle);">
+<div class="h-10 px-3 flex items-center gap-3">
+<div class="h-3 w-16 rounded" style="background-color: var(--plaster-alt);"></div>
+<div class="h-3 w-28 rounded" style="background-color: var(--plaster);"></div>
+<div class="h-3 w-14 rounded ml-auto" style="background-color: var(--plaster-alt);"></div>
+</div>
+<div class="h-10 px-3 flex items-center gap-3">
+<div class="h-3 w-14 rounded" style="background-color: var(--plaster-alt);"></div>
+<div class="h-3 w-32 rounded" style="background-color: var(--plaster);"></div>
+<div class="h-3 w-12 rounded ml-auto" style="background-color: var(--plaster-alt);"></div>
+</div>
+<div class="h-10 px-3 flex items-center gap-3">
+<div class="h-3 w-20 rounded" style="background-color: var(--plaster-alt);"></div>
+<div class="h-3 w-24 rounded" style="background-color: var(--plaster);"></div>
+<div class="h-3 w-16 rounded ml-auto" style="background-color: var(--plaster-alt);"></div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- 02 · Empty State with Recovery -->
+<section class="specimen-card rounded-lg p-6 flex flex-col">
+<div class="flex items-center justify-between gap-2 pb-4 mb-5 border-b" style="border-color: var(--border-subtle);">
+<h2 class="text-sm font-bold tracking-tight" style="color: var(--ink);">02 · Empty State with Recovery</h2>
+</div>
+<div class="flex-1 flex flex-col items-center justify-center text-center py-6 px-4 rounded-lg border border-dashed" style="border-color: var(--border-subtle); background-color: var(--canvas);">
+<div class="w-11 h-11 rounded-full flex items-center justify-center mb-3" style="background-color: var(--plaster); color: var(--muted);">
+<span class="material-symbols-outlined text-2xl" data-icon="person_off">person_off</span>
+</div>
+<h3 class="text-base font-bold mb-1" style="color: var(--ink);">No active labourers</h3>
+<p class="text-sm mb-5 max-w-xs leading-relaxed" style="color: var(--muted);">
+            Register one under Labour before mapping Labour cash.
+          </p>
+<button class="btn-primary-accent inline-flex items-center gap-2 px-4 min-h-[44px] rounded-lg text-sm font-semibold" type="button">
+<span>Go to Labour</span>
+<span class="material-symbols-outlined text-base" data-icon="arrow_forward">arrow_forward</span>
+</button>
+</div>
+</section>
+<!-- 03 · API Error with Retry -->
+<section class="specimen-card rounded-lg p-6 flex flex-col">
+<div class="flex items-center justify-between gap-2 pb-4 mb-5 border-b" style="border-color: var(--border-subtle);">
+<h2 class="text-sm font-bold tracking-tight" style="color: var(--ink);">03 · API Error with Retry</h2>
+</div>
+<div class="flex-1 flex flex-col justify-center">
+<div class="rounded-lg p-5 border" style="background-color: var(--danger-bg); border-color: #E8BDBD;">
+<div class="flex items-start gap-3">
+<span class="material-symbols-outlined text-xl shrink-0 mt-0.5" data-icon="error" style="color: var(--danger-text);">error</span>
+<div class="flex-1">
+<p class="text-sm font-bold mb-1" style="color: var(--danger-text);">
+                  Could not load catalog · Network timeout
+                </p>
+<p class="text-xs mb-4 leading-relaxed" style="color: var(--danger-text); opacity: 0.85;">
+                  The registry endpoint did not respond within 8,000 ms. Check connectivity and retry.
+                </p>
+<button class="inline-flex items-center gap-1.5 px-3.5 min-h-[44px] rounded-lg text-sm font-semibold bg-white border" style="color: var(--danger-text); border-color: #D9A3A3;" type="button">
+<span class="material-symbols-outlined text-base" data-icon="refresh">refresh</span>
+<span>Retry</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- 04 · Read-Only VIEWER Role Banner -->
+<section class="specimen-card rounded-lg p-6 flex flex-col">
+<div class="flex items-center justify-between gap-2 pb-4 mb-5 border-b" style="border-color: var(--border-subtle);">
+<h2 class="text-sm font-bold tracking-tight" style="color: var(--ink);">04 · Read-Only VIEWER Role Banner</h2>
+</div>
+<div class="flex-1 flex flex-col justify-center gap-5">
+<!-- Info Pill Banner -->
+<div class="rounded-lg px-4 py-3 flex items-start gap-2.5 border" style="background-color: var(--info-bg); border-color: #C4D9E6; color: var(--info-text);">
+<span class="material-symbols-outlined text-lg shrink-0 mt-0.5" data-icon="visibility">visibility</span>
+<p class="text-xs font-semibold leading-relaxed">
+              View-only access — edit, delete, and import actions are disabled for VIEWER.
+            </p>
+</div>
+<!-- Disabled Action Illustration -->
+<div class="rounded-lg p-4 border flex items-center justify-between" style="border-color: var(--border-subtle); background-color: var(--canvas);">
+<div>
+<p class="text-xs font-semibold" style="color: var(--ink);">Record Actions</p>
+<p class="text-[11px]" style="color: var(--muted);">Disabled state for VIEWER</p>
+</div>
+<div class="flex items-center gap-2">
+<button class="inline-flex items-center gap-1 px-3 min-h-[44px] rounded-lg text-xs font-semibold border cursor-not-allowed opacity-50" disabled="" style="background-color: var(--plaster); border-color: var(--border-subtle); color: var(--muted);" type="button">
+<span class="material-symbols-outlined text-sm" data-icon="edit">edit</span>
+<span>Edit</span>
+</button>
+<button class="inline-flex items-center gap-1 px-3 min-h-[44px] rounded-lg text-xs font-semibold border cursor-not-allowed opacity-50" disabled="" style="background-color: var(--plaster); border-color: var(--border-subtle); color: var(--muted);" type="button">
+<span class="material-symbols-outlined text-sm" data-icon="delete">delete</span>
+<span>Delete</span>
+</button>
+</div>
+</div>
+</div>
+</section>
+<!-- 05 · Inline 2-Step Delete Confirm -->
+<section class="specimen-card rounded-lg p-6 flex flex-col">
+<div class="flex items-center justify-between gap-2 pb-4 mb-5 border-b" style="border-color: var(--border-subtle);">
+<h2 class="text-sm font-bold tracking-tight" style="color: var(--ink);">05 · Inline 2-Step Delete Confirm</h2>
+<span class="text-[11px] font-medium" style="color: var(--muted);">No window.confirm()</span>
+</div>
+<div class="flex-1 flex flex-col justify-center gap-4">
+<!-- Step 1 -->
+<div class="rounded-lg p-3.5 border flex items-center justify-between" style="border-color: var(--border-subtle); background-color: var(--canvas);">
+<div>
+<span class="text-[11px] font-bold uppercase tracking-wider block" style="color: var(--muted);">Step 1 · Initial</span>
+<span class="text-xs font-medium" style="color: var(--ink);">Trigger inline confirmation</span>
+</div>
+<button class="inline-flex items-center gap-1.5 px-3.5 min-h-[44px] rounded-lg text-xs font-semibold border bg-white" style="border-color: var(--border-subtle); color: var(--danger-text);" type="button">
+<span class="material-symbols-outlined text-sm" data-icon="delete">delete</span>
+<span>Delete</span>
+</button>
+</div>
+<!-- Step 2 -->
+<div class="rounded-lg p-3.5 border flex items-center justify-between gap-2" style="border-color: #E8BDBD; background-color: var(--danger-bg);">
+<div>
+<span class="text-[11px] font-bold uppercase tracking-wider block" style="color: var(--danger-text);">Step 2 · Confirm</span>
+<span class="text-xs font-medium" style="color: var(--danger-text);">Inline destructive action</span>
+</div>
+<div class="flex items-center gap-2 shrink-0">
+<button class="btn-danger inline-flex items-center px-3 min-h-[44px] rounded-lg text-xs font-semibold" type="button">
+                Confirm delete
+              </button>
+<button class="inline-flex items-center px-3 min-h-[44px] rounded-lg text-xs font-semibold bg-white border" style="border-color: var(--border-subtle); color: var(--ink);" type="button">
+                Cancel
+              </button>
+</div>
+</div>
+</div>
+</section>
+<!-- 06 · Fixed Overlay Toast Stack & Currency Safety -->
+<section class="specimen-card rounded-lg p-6 flex flex-col">
+<div class="flex items-center justify-between gap-2 pb-4 mb-5 border-b" style="border-color: var(--border-subtle);">
+<h2 class="text-sm font-bold tracking-tight" style="color: var(--ink);">06 · Fixed Overlay Toast Stack &amp; Currency Safety</h2>
+</div>
+<div class="flex-1 flex flex-col justify-between gap-5">
+<!-- Bottom-right Fixed Overlay Toast Preview -->
+<div class="rounded-lg p-3.5 border flex flex-col items-end gap-2" style="border-color: var(--border-subtle); background-color: var(--canvas);">
+<span class="text-[11px] font-medium self-start mb-0.5" style="color: var(--muted);">Bottom-right fixed overlay stack</span>
+<div class="inline-flex items-center gap-2 px-3 py-2 rounded-lg text-xs font-semibold shadow-sm border" style="background-color: var(--ok-bg); color: var(--ok-text); border-color: #B7DFCA;">
+<span>✓ Saved</span>
+</div>
+<div class="inline-flex items-center gap-2 px-3 py-2 rounded-lg text-xs font-semibold shadow-sm border" style="background-color: var(--danger-bg); color: var(--danger-text); border-color: #E8BDBD;">
+<span>✕ Validation failed: breed is required</span>
+</div>
+<div class="inline-flex items-center gap-2 px-3 py-2 rounded-lg text-xs font-semibold shadow-sm border" style="background-color: var(--danger-bg); color: var(--danger-text); border-color: #E8BDBD;">
+<span>✕ End date must be after start date</span>
+</div>
+</div>
+<!-- Currency & Count Formatting Spec Pills -->
+<div>
+<p class="text-[11px] font-bold uppercase tracking-wider mb-2" style="color: var(--muted);">Tabular-Nums Formatting Specs</p>
+<div class="flex flex-wrap gap-2 tabular-nums">
+<span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold border" style="background-color: var(--card-bg); border-color: var(--border-subtle); color: var(--ink);">
+                -₹42,500.75
+              </span>
+<span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold border" style="background-color: var(--plaster); border-color: var(--border-subtle); color: var(--muted);">
+                — for null/NaN
+              </span>
+<span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold border" style="background-color: var(--card-bg); border-color: var(--border-subtle); color: var(--ink);">
+                1 gaushala / 9 gaushalas
+              </span>
+</div>
+</div>
+</div>
+</section>
+</div>
+</main>
+</body></html>

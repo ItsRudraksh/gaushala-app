@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Audit log — Gaushala Desk</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&amp;family=Public+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "primary": "#0E3B3E",
+            "background-light": "#f6f8f8",
+            "background-dark": "#131f1f",
+          },
+          fontFamily: {
+            "display": ["Public Sans"],
+            "mono": ["JetBrains Mono", "monospace"]
+          },
+          borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+        },
+      },
+    }
+  </script>
+<style>
+    body {
+      font-family: 'Public Sans', sans-serif;
+      background-color: #F4F7F5;
+      color: #122220;
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20;
+      font-size: 20px;
+      line-height: 1;
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-[#F4F7F5] text-[#122220] font-display antialiased">
+<!-- Mobile TopNavBar -->
+<header class="flex lg:hidden justify-between items-center w-full px-4 h-14 bg-primary text-white fixed top-0 left-0 z-40">
+<div class="flex items-center gap-3">
+<button aria-label="Open navigation" class="p-2 -ml-2 rounded-lg hover:bg-white/10 min-w-[44px] min-h-[44px] flex items-center justify-center" id="mobile-menu-btn" type="button">
+<span class="material-symbols-outlined" data-icon="menu">menu</span>
+</button>
+<span class="font-display text-base font-bold tracking-tight text-white">Gaushala Desk</span>
+</div>
+<div class="flex items-center gap-2">
+<a class="text-xs font-semibold px-2.5 py-1.5 rounded bg-[#9B5306] text-white" href="#platform-console">Platform Console</a>
+<button aria-label="Refresh" class="p-2 rounded-lg hover:bg-white/10 min-w-[44px] min-h-[44px] flex items-center justify-center" type="button">
+<span class="material-symbols-outlined" data-icon="refresh">refresh</span>
+</button>
+</div>
+</header>
+<!-- Mobile Off-canvas Drawer -->
+<div class="fixed inset-0 bg-black/50 z-50 hidden lg:hidden" id="mobile-drawer-backdrop"></div>
+<aside class="fixed left-0 top-0 h-screen w-72 bg-primary text-white z-50 hidden flex-col justify-between px-3 py-4 overflow-y-auto lg:hidden" id="mobile-drawer">
+<div>
+<div class="flex items-center justify-between px-2 pb-4 border-b border-white/15">
+<div>
+<div class="font-display text-lg font-bold text-white leading-tight">Gaushala Desk</div>
+<div class="text-xs text-white/70">Vrindavan Dham</div>
+</div>
+<button aria-label="Close navigation" class="p-2 rounded-lg hover:bg-white/10 min-w-[44px] min-h-[44px] flex items-center justify-center" id="mobile-drawer-close" type="button">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+<div class="mt-3 mb-4 px-1">
+<a class="flex items-center justify-center gap-2 w-full py-2 px-3 rounded-lg bg-[#9B5306] text-white text-sm font-semibold" href="#platform-console">
+<span>Platform Console</span>
+</a>
+</div>
+<nav class="space-y-0.5 text-sm font-medium">
+<a class="flex items-center gap-3 px-3 py-2 rounded text-white/80 hover:bg-white/10 hover:text-white" href="#"><span class="material-symbols-outlined" data-icon="dashboard">dashboard</span><span>Overview</span></a>
+<a class="flex items-center gap-3 px-3 py-2 rounded text-white/80 hover:bg-white/10 hover:text-white" href="#"><span class="material-symbols-outlined" data-icon="temple_hindu">temple_hindu</span><span>Gaushalas</span></a>
+<a class="flex items-center gap-3 px-3 py-2 rounded text-white/80 hover:bg-white/10 hover:text-white" href="#"><span class="material-symbols-outlined" data-icon="pets">pets</span><span>Cows</span></a>
+<a class="flex items-center gap-3 px-3 py-2 rounded text-white/80 hover:bg-white/10 hover:text-white" href="#"><span class="material-symbols-outlined" data-icon="inventory_2">inventory_2</span><span>Products</span></a>
+<a class="flex items-center gap-3 px-3 py-2 rounded text-white/80 hover:bg-white/10 hover:text-white" href="#"><span class="material-symbols-outlined" data-icon="volunteer_activism">volunteer_activism</span><span>Adoptions</span></a>
+<a class="flex items-center gap-3 px-3 py-2 rounded text-white/80 hover:bg-white/10 hover:text-white" href="#"><span class="material-symbols-outlined" data-icon="shopping_bag">shopping_bag</span><span>Orders</span></a>
+<a class="flex items-center gap-3 px-3 py-2 rounded text-white/80 hover:bg-white/10 hover:text-white" href="#"><span class="material-symbols-outlined" data-icon="payments">payments</span><span>Donations</span></a>
+<a class="flex items-center gap-3 px-3 py-2 rounded text-white/80 hover:bg-white/10 hover:text-white" href="#"><span class="material-symbols-outlined" data-icon="account_balance_wallet">account_balance_wallet</span><span>Cash batches</span></a>
+<a class="flex items-center gap-3 px-3 py-2 rounded text-white/80 hover:bg-white/10 hover:text-white" href="#"><span class="material-symbols-outlined" data-icon="redeem">redeem</span><span>Kind donations</span></a>
+<a class="flex items-center gap-3 px-3 py-2 rounded text-white/80 hover:bg-white/10 hover:text-white" href="#"><span class="material-symbols-outlined" data-icon="receipt_long">receipt_long</span><span>Day expenses</span></a>
+<a class="flex items-center gap-3 px-3 py-2 rounded text-white/80 hover:bg-white/10 hover:text-white" href="#"><span class="material-symbols-outlined" data-icon="handshake">handshake</span><span>Sponsor expenses</span></a>
+<a class="flex items-center gap-3 px-3 py-2 rounded text-white/80 hover:bg-white/10 hover:text-white" href="#"><span class="material-symbols-outlined" data-icon="assessment">assessment</span><span>Reports</span></a>
+<a class="flex items-center gap-3 px-3 py-2 rounded text-white/80 hover:bg-white/10 hover:text-white" href="#"><span class="material-symbols-outlined" data-icon="engineering">engineering</span><span>Labour</span></a>
+<a class="flex items-center gap-3 px-3 py-2 rounded text-white/80 hover:bg-white/10 hover:text-white" href="#"><span class="material-symbols-outlined" data-icon="sms">sms</span><span>SMS log</span></a>
+<a class="flex items-center gap-3 px-3 py-2 rounded text-white/80 hover:bg-white/10 hover:text-white" href="#"><span class="material-symbols-outlined" data-icon="sync_alt">sync_alt</span><span>Import / Export</span></a>
+<a class="flex items-center gap-3 px-3 py-2 rounded text-white font-semibold border-l-4 border-[#9B5306] bg-white/10" href="#"><span class="material-symbols-outlined" data-icon="history">history</span><span>Audit log</span></a>
+<a class="flex items-center gap-3 px-3 py-2 rounded text-white/80 hover:bg-white/10 hover:text-white" href="#"><span class="material-symbols-outlined" data-icon="group">group</span><span>Users</span></a>
+</nav>
+</div>
+<div class="pt-4 mt-4 border-t border-white/15 space-y-1 text-xs">
+<div class="flex items-center gap-2.5 px-3 py-2 text-white/90 font-medium">
+<span class="material-symbols-outlined" data-icon="admin_panel_settings">admin_panel_settings</span>
+<span class="truncate">SUPER_ADMIN · admin@gaushala.in</span>
+</div>
+<a class="flex items-center gap-2.5 px-3 py-2 rounded text-white/80 hover:bg-white/10 hover:text-white" href="#">
+<span class="material-symbols-outlined" data-icon="public">public</span>
+<span>Public web</span>
+</a>
+<a class="flex items-center gap-2.5 px-3 py-2 rounded text-white/80 hover:bg-white/10 hover:text-white" href="#">
+<span class="material-symbols-outlined" data-icon="logout">logout</span>
+<span>Sign out</span>
+</a>
+</div>
+</aside>
+<!-- Desktop Fixed SideNavBar (248px / w-[248px]) -->
+<aside class="hidden lg:flex flex-col justify-between fixed left-0 top-0 h-screen w-[248px] bg-primary text-white px-3 py-4 border-r border-[#CED8D3] z-30">
+<div class="flex flex-col min-h-0 flex-1">
+<!-- Brand Header -->
+<div class="px-2 pb-3 border-b border-white/15">
+<div class="font-display text-lg font-bold text-white leading-tight tracking-tight">Gaushala Desk</div>
+<div class="text-xs text-white/75 mt-0.5">Vrindavan Dham</div>
+</div>
+<!-- Platform Console Switcher CTA -->
+<div class="mt-3 mb-3 px-1">
+<a class="flex items-center justify-center gap-2 w-full py-2 px-3 rounded-lg bg-[#9B5306] hover:bg-[#824505] text-white text-sm font-semibold" href="#platform-console">
+<span>Platform Console</span>
+</a>
+</div>
+<!-- Navigation Links -->
+<nav aria-label="Sidebar Navigation" class="flex-1 overflow-y-auto space-y-0.5 text-sm font-medium pr-1">
+<a class="flex items-center gap-3 px-3 py-1.5 rounded text-white/80 hover:bg-white/10 hover:text-white" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span>Overview</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-1.5 rounded text-white/80 hover:bg-white/10 hover:text-white" href="#">
+<span class="material-symbols-outlined" data-icon="temple_hindu">temple_hindu</span>
+<span>Gaushalas</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-1.5 rounded text-white/80 hover:bg-white/10 hover:text-white" href="#">
+<span class="material-symbols-outlined" data-icon="pets">pets</span>
+<span>Cows</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-1.5 rounded text-white/80 hover:bg-white/10 hover:text-white" href="#">
+<span class="material-symbols-outlined" data-icon="inventory_2">inventory_2</span>
+<span>Products</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-1.5 rounded text-white/80 hover:bg-white/10 hover:text-white" href="#">
+<span class="material-symbols-outlined" data-icon="volunteer_activism">volunteer_activism</span>
+<span>Adoptions</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-1.5 rounded text-white/80 hover:bg-white/10 hover:text-white" href="#">
+<span class="material-symbols-outlined" data-icon="shopping_bag">shopping_bag</span>
+<span>Orders</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-1.5 rounded text-white/80 hover:bg-white/10 hover:text-white" href="#">
+<span class="material-symbols-outlined" data-icon="payments">payments</span>
+<span>Donations</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-1.5 rounded text-white/80 hover:bg-white/10 hover:text-white" href="#">
+<span class="material-symbols-outlined" data-icon="account_balance_wallet">account_balance_wallet</span>
+<span>Cash batches</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-1.5 rounded text-white/80 hover:bg-white/10 hover:text-white" href="#">
+<span class="material-symbols-outlined" data-icon="redeem">redeem</span>
+<span>Kind donations</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-1.5 rounded text-white/80 hover:bg-white/10 hover:text-white" href="#">
+<span class="material-symbols-outlined" data-icon="receipt_long">receipt_long</span>
+<span>Day expenses</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-1.5 rounded text-white/80 hover:bg-white/10 hover:text-white" href="#">
+<span class="material-symbols-outlined" data-icon="handshake">handshake</span>
+<span>Sponsor expenses</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-1.5 rounded text-white/80 hover:bg-white/10 hover:text-white" href="#">
+<span class="material-symbols-outlined" data-icon="assessment">assessment</span>
+<span>Reports</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-1.5 rounded text-white/80 hover:bg-white/10 hover:text-white" href="#">
+<span class="material-symbols-outlined" data-icon="engineering">engineering</span>
+<span>Labour</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-1.5 rounded text-white/80 hover:bg-white/10 hover:text-white" href="#">
+<span class="material-symbols-outlined" data-icon="sms">sms</span>
+<span>SMS log</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-1.5 rounded text-white/80 hover:bg-white/10 hover:text-white" href="#">
+<span class="material-symbols-outlined" data-icon="sync_alt">sync_alt</span>
+<span>Import / Export</span>
+</a>
+<a aria-current="page" class="flex items-center gap-3 px-3 py-1.5 rounded text-white font-semibold border-l-4 border-[#9B5306] bg-white/10" href="#">
+<span class="material-symbols-outlined" data-icon="history">history</span>
+<span>Audit log</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-1.5 rounded text-white/80 hover:bg-white/10 hover:text-white" href="#">
+<span class="material-symbols-outlined" data-icon="group">group</span>
+<span>Users</span>
+</a>
+</nav>
+</div>
+<!-- Footer -->
+<div class="pt-3 mt-2 border-t border-white/15 space-y-1 text-xs">
+<div class="flex items-center gap-2.5 px-2.5 py-1.5 text-white/90 font-medium">
+<span class="material-symbols-outlined" data-icon="admin_panel_settings">admin_panel_settings</span>
+<span class="truncate">SUPER_ADMIN · admin@gaushala.in</span>
+</div>
+<a class="flex items-center gap-2.5 px-2.5 py-1.5 rounded text-white/80 hover:bg-white/10 hover:text-white" href="#">
+<span class="material-symbols-outlined" data-icon="public">public</span>
+<span>Public web</span>
+</a>
+<a class="flex items-center gap-2.5 px-2.5 py-1.5 rounded text-white/80 hover:bg-white/10 hover:text-white" href="#">
+<span class="material-symbols-outlined" data-icon="logout">logout</span>
+<span>Sign out</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="lg:pl-[248px] pt-14 lg:pt-0 pb-20 lg:pb-8 min-h-screen">
+<div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-5">
+<!-- Page Header -->
+<header class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+<div>
+<h1 class="text-2xl font-bold tracking-tight text-[#122220]">Audit log</h1>
+<p class="text-sm text-[#455956] mt-0.5">Immutable record of operator &amp; admin mutations.</p>
+</div>
+</header>
+<!-- Filter Toolbar Card -->
+<section aria-label="Audit log filters" class="bg-white border border-[#CED8D3] rounded-lg p-4 space-y-3">
+<div class="grid grid-cols-1 md:grid-cols-12 gap-3 items-center">
+<!-- Search Input -->
+<div class="md:col-span-5 relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-[#455956] pointer-events-none">search</span>
+<input class="w-full pl-10 pr-3 py-2 text-base sm:text-sm bg-[#F4F7F5] border border-[#CED8D3] rounded-lg text-[#122220] placeholder-[#455956] focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary" id="filter-search" placeholder="Search actor, entity, ID, or detail..." type="text"/>
+</div>
+<!-- Actor Select -->
+<div class="md:col-span-3">
+<select aria-label="Filter by Actor" class="w-full py-2 px-3 text-base sm:text-sm bg-[#F4F7F5] border border-[#CED8D3] rounded-lg text-[#122220] focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary" id="filter-actor">
+<option value="ALL">All Actors</option>
+<option value="admin@gaushala.in">admin@gaushala.in</option>
+<option value="radha.sharma@gaushala.in">radha.sharma@gaushala.in</option>
+<option value="mohan.das@gaushala.in">mohan.das@gaushala.in</option>
+<option value="priya.verma@gaushala.in">priya.verma@gaushala.in</option>
+</select>
+</div>
+<!-- Entity Select -->
+<div class="md:col-span-2">
+<select aria-label="Filter by Entity" class="w-full py-2 px-3 text-base sm:text-sm bg-[#F4F7F5] border border-[#CED8D3] rounded-lg text-[#122220] focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary" id="filter-entity">
+<option value="ALL">All Entities</option>
+<option value="Cow">Cow</option>
+<option value="Donation">Donation</option>
+<option value="CashBatch">CashBatch</option>
+<option value="Product">Product</option>
+<option value="Order">Order</option>
+<option value="User">User</option>
+<option value="Report">Report</option>
+</select>
+</div>
+<!-- Clear Filters Button -->
+<div class="md:col-span-2 flex md:justify-end">
+<button class="w-full md:w-auto px-3.5 py-2 text-sm font-medium text-[#455956] bg-[#EAEFED] hover:bg-[#DCE5E1] border border-[#CED8D3] rounded-lg min-h-[40px]" id="clear-filters-btn" type="button">
+              Clear filters
+            </button>
+</div>
+</div>
+<!-- Action Pill Filter -->
+<div class="flex flex-wrap items-center gap-2 pt-1 border-t border-[#EAEFED]">
+<span class="text-xs font-semibold uppercase tracking-wider text-[#455956] mr-1">Action:</span>
+<button class="action-pill px-3 py-1 rounded-full text-xs font-semibold bg-primary text-white border border-primary" data-action="ALL" type="button">All</button>
+<button class="action-pill px-3 py-1 rounded-full text-xs font-semibold bg-[#F4F7F5] text-[#455956] border border-[#CED8D3] hover:bg-[#EAEFED]" data-action="CREATE" type="button">CREATE</button>
+<button class="action-pill px-3 py-1 rounded-full text-xs font-semibold bg-[#F4F7F5] text-[#455956] border border-[#CED8D3] hover:bg-[#EAEFED]" data-action="UPDATE" type="button">UPDATE</button>
+<button class="action-pill px-3 py-1 rounded-full text-xs font-semibold bg-[#F4F7F5] text-[#455956] border border-[#CED8D3] hover:bg-[#EAEFED]" data-action="DELETE" type="button">DELETE</button>
+<button class="action-pill px-3 py-1 rounded-full text-xs font-semibold bg-[#F4F7F5] text-[#455956] border border-[#CED8D3] hover:bg-[#EAEFED]" data-action="EXPORT" type="button">EXPORT</button>
+</div>
+</section>
+<!-- Table Card (Desktop Table + Mobile Stacked Cards) -->
+<section aria-label="Audit log entries" class="bg-white border border-[#CED8D3] rounded-lg overflow-hidden">
+<!-- Desktop Table -->
+<div class="hidden md:block">
+<table class="w-full table-fixed border-collapse text-left">
+<thead class="bg-[#1A3333] text-white sticky top-0 z-10">
+<tr>
+<th class="px-4 py-3 text-xs font-semibold uppercase tracking-wider w-44" scope="col">When</th>
+<th class="w-[17%] px-4 py-3 text-xs font-semibold uppercase tracking-wider" scope="col">Actor</th>
+<th class="w-[10%] px-4 py-3 text-xs font-semibold uppercase tracking-wider" scope="col">Action</th>
+<th class="w-[11%] px-4 py-3 text-xs font-semibold uppercase tracking-wider" scope="col">Entity</th>
+<th class="w-[15%] px-4 py-3 text-xs font-semibold uppercase tracking-wider" scope="col">ID</th>
+<th class="w-[32%] px-4 py-3 text-xs font-semibold uppercase tracking-wider" scope="col">Detail</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-[#CED8D3] text-sm" id="audit-table-body">
+<!-- Row 1 -->
+<tr class="audit-row hover:bg-[#F4F7F5]" data-action="UPDATE" data-actor="admin@gaushala.in" data-entity="User">
+<td class="px-4 py-3 align-top text-[#455956] tabular-nums whitespace-nowrap">2025-05-14 14:32:18</td>
+<td class="px-4 py-3 align-top font-medium text-[#122220] break-words">admin@gaushala.in</td>
+<td class="px-4 py-3 align-top">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[#FDF1DC] text-[#7A4700]">UPDATE</span>
+</td>
+<td class="px-4 py-3 align-top font-medium text-[#122220]">User</td>
+<td class="px-4 py-3 align-top font-mono text-xs text-[#455956] tabular-nums break-all">usr_9f8a21c4</td>
+<td class="px-4 py-3 align-top text-[#122220] break-words">Updated donor contact email to <span class="font-mono text-xs break-all">bartholomew.fitzgerald@northwind-industries-holdings.example.com</span> and verified SMS receipt preference.</td>
+</tr>
+<!-- Row 2 -->
+<tr class="audit-row hover:bg-[#F4F7F5]" data-action="CREATE" data-actor="radha.sharma@gaushala.in" data-entity="Donation">
+<td class="px-4 py-3 align-top text-[#455956] tabular-nums whitespace-nowrap">2025-05-14 13:45:02</td>
+<td class="px-4 py-3 align-top font-medium text-[#122220] break-words">radha.sharma@gaushala.in</td>
+<td class="px-4 py-3 align-top">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[#E4F3EC] text-[#0F4D39]">CREATE</span>
+</td>
+<td class="px-4 py-3 align-top font-medium text-[#122220]">Donation</td>
+<td class="px-4 py-3 align-top font-mono text-xs text-[#455956] tabular-nums break-all">don_2025_08412</td>
+<td class="px-4 py-3 align-top text-[#122220] break-words">Recorded UPI donation of <span class="tabular-nums font-semibold">₹25,000.00</span> for Gau Seva corpus; receipt <span class="font-mono text-xs">VRN-2025-4419</span> issued.</td>
+</tr>
+<!-- Row 3 -->
+<tr class="audit-row hover:bg-[#F4F7F5]" data-action="CREATE" data-actor="mohan.das@gaushala.in" data-entity="Cow">
+<td class="px-4 py-3 align-top text-[#455956] tabular-nums whitespace-nowrap">2025-05-14 12:18:44</td>
+<td class="px-4 py-3 align-top font-medium text-[#122220] break-words">mohan.das@gaushala.in</td>
+<td class="px-4 py-3 align-top">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[#E4F3EC] text-[#0F4D39]">CREATE</span>
+</td>
+<td class="px-4 py-3 align-top font-medium text-[#122220]">Cow</td>
+<td class="px-4 py-3 align-top font-mono text-xs text-[#455956] tabular-nums break-all">cow_vrn_0391</td>
+<td class="px-4 py-3 align-top text-[#122220] break-words">
+                  Registered rescued Gir cow "Gauri" (Ear tag <span class="font-mono text-xs">IN-UP-8821</span>) to Shed B-4; initial veterinary checkup marked healthy.
+                </td>
+</tr>
+<!-- Row 4 -->
+<tr class="audit-row hover:bg-[#F4F7F5]" data-action="EXPORT" data-actor="admin@gaushala.in" data-entity="Report">
+<td class="px-4 py-3 align-top text-[#455956] tabular-nums whitespace-nowrap">2025-05-14 11:05:19</td>
+<td class="px-4 py-3 align-top font-medium text-[#122220] break-words">admin@gaushala.in</td>
+<td class="px-4 py-3 align-top">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[#E6F0F6] text-[#1B4965]">EXPORT</span>
+</td>
+<td class="px-4 py-3 align-top font-medium text-[#122220]">Report</td>
+<td class="px-4 py-3 align-top font-mono text-xs text-[#455956] tabular-nums break-all">rpt_fy25_q1_csv</td>
+<td class="px-4 py-3 align-top text-[#122220] break-words">Exported Q1 FY25-26 Donation Ledger CSV (<span class="tabular-nums">1,420</span> rows) for internal trust review.</td>
+</tr>
+<!-- Row 5 -->
+<tr class="audit-row hover:bg-[#F4F7F5]" data-action="UPDATE" data-actor="priya.verma@gaushala.in" data-entity="CashBatch">
+<td class="px-4 py-3 align-top text-[#455956] tabular-nums whitespace-nowrap">2025-05-14 10:22:07</td>
+<td class="px-4 py-3 align-top font-medium text-[#122220] break-words">priya.verma@gaushala.in</td>
+<td class="px-4 py-3 align-top">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[#FDF1DC] text-[#7A4700]">UPDATE</span>
+</td>
+<td class="px-4 py-3 align-top font-medium text-[#122220]">CashBatch</td>
+<td class="px-4 py-3 align-top font-mono text-xs text-[#455956] tabular-nums break-all">cb_20250514_02</td>
+<td class="px-4 py-3 align-top text-[#122220] break-words">
+                  Reconciled temple hundi cash batch totaling <span class="tabular-nums font-semibold">₹48,750.00</span>; marked deposited to SBI Vrindavan main account.
+                </td>
+</tr>
+<!-- Row 6 -->
+<tr class="audit-row hover:bg-[#F4F7F5]" data-action="UPDATE" data-actor="radha.sharma@gaushala.in" data-entity="Order">
+<td class="px-4 py-3 align-top text-[#455956] tabular-nums whitespace-nowrap">2025-05-14 09:41:55</td>
+<td class="px-4 py-3 align-top font-medium text-[#122220] break-words">radha.sharma@gaushala.in</td>
+<td class="px-4 py-3 align-top">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[#FDF1DC] text-[#7A4700]">UPDATE</span>
+</td>
+<td class="px-4 py-3 align-top font-medium text-[#122220]">Order</td>
+<td class="px-4 py-3 align-top font-mono text-xs text-[#455956] tabular-nums break-all">ord_77410_ind</td>
+<td class="px-4 py-3 align-top text-[#122220] break-words">
+                  Dispatched Panchagavya A2 Bilona Ghee (2L) order via Delhivery; tracking <span class="font-mono text-xs">DLV992817402</span>.
+                </td>
+</tr>
+<!-- Row 7 -->
+<tr class="audit-row hover:bg-[#F4F7F5]" data-action="DELETE" data-actor="admin@gaushala.in" data-entity="Product">
+<td class="px-4 py-3 align-top text-[#455956] tabular-nums whitespace-nowrap">2025-05-13 18:14:30</td>
+<td class="px-4 py-3 align-top font-medium text-[#122220] break-words">admin@gaushala.in</td>
+<td class="px-4 py-3 align-top">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[#FCEAEA] text-[#8B1E1E]">DELETE</span>
+</td>
+<td class="px-4 py-3 align-top font-medium text-[#122220]">Product</td>
+<td class="px-4 py-3 align-top font-mono text-xs text-[#455956] tabular-nums break-all">prd_dhoop_old9</td>
+<td class="px-4 py-3 align-top text-[#122220] break-words">
+                  Archived discontinued SKU "Sambrani Dhoop Cup (Pack of 12)" after zero-stock verification.
+                </td>
+</tr>
+<!-- Row 8 -->
+<tr class="audit-row hover:bg-[#F4F7F5]" data-action="UPDATE" data-actor="mohan.das@gaushala.in" data-entity="Cow">
+<td class="px-4 py-3 align-top text-[#455956] tabular-nums whitespace-nowrap">2025-05-13 16:50:11</td>
+<td class="px-4 py-3 align-top font-medium text-[#122220] break-words">mohan.das@gaushala.in</td>
+<td class="px-4 py-3 align-top">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[#FDF1DC] text-[#7A4700]">UPDATE</span>
+</td>
+<td class="px-4 py-3 align-top font-medium text-[#122220]">Cow</td>
+<td class="px-4 py-3 align-top font-mono text-xs text-[#455956] tabular-nums break-all">cow_vrn_0142</td>
+<td class="px-4 py-3 align-top text-[#122220] break-words">
+                  Updated lactation status for "Kamdhenu" to dry period; moved to Shed C-1 rest enclosure.
+                </td>
+</tr>
+<!-- Row 9 -->
+<tr class="audit-row hover:bg-[#F4F7F5]" data-action="CREATE" data-actor="priya.verma@gaushala.in" data-entity="Product">
+<td class="px-4 py-3 align-top text-[#455956] tabular-nums whitespace-nowrap">2025-05-13 15:09:48</td>
+<td class="px-4 py-3 align-top font-medium text-[#122220] break-words">priya.verma@gaushala.in</td>
+<td class="px-4 py-3 align-top">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[#E4F3EC] text-[#0F4D39]">CREATE</span>
+</td>
+<td class="px-4 py-3 align-top font-medium text-[#122220]">Product</td>
+<td class="px-4 py-3 align-top font-mono text-xs text-[#455956] tabular-nums break-all">prd_ark_500ml</td>
+<td class="px-4 py-3 align-top text-[#122220] break-words">
+                  Added new catalog item "Distilled Gau Ark (500 ml)" priced at <span class="tabular-nums font-semibold">₹180.00</span> with initial stock <span class="tabular-nums">120</span> units.
+                </td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Mobile Stacked Cards (Zero Horizontal Overflow) -->
+<div class="md:hidden divide-y divide-[#CED8D3]" id="audit-mobile-cards">
+<div class="audit-card p-4 space-y-2" data-action="UPDATE" data-actor="admin@gaushala.in" data-entity="User">
+<div class="flex items-center justify-between gap-2">
+<span class="text-xs text-[#455956] tabular-nums">2025-05-14 14:32:18</span>
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[#FDF1DC] text-[#7A4700]">UPDATE</span>
+</div>
+<div class="flex items-center justify-between text-sm">
+<span class="font-semibold text-[#122220]">User</span>
+<span class="font-mono text-xs text-[#455956] tabular-nums">usr_9f8a21c4</span>
+</div>
+<div class="text-xs text-[#455956]">Actor: <span class="text-[#122220] font-medium">admin@gaushala.in</span></div>
+<p class="text-sm text-[#122220] break-words">Updated donor contact email to <span class="font-mono text-xs break-all">bartholomew.fitzgerald@northwind-industries-holdings.example.com</span> and verified SMS receipt preference.</p>
+</div>
+<div class="audit-card p-4 space-y-2" data-action="CREATE" data-actor="radha.sharma@gaushala.in" data-entity="Donation">
+<div class="flex items-center justify-between gap-2">
+<span class="text-xs text-[#455956] tabular-nums">2025-05-14 13:45:02</span>
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[#E4F3EC] text-[#0F4D39]">CREATE</span>
+</div>
+<div class="flex items-center justify-between text-sm">
+<span class="font-semibold text-[#122220]">Donation</span>
+<span class="font-mono text-xs text-[#455956] tabular-nums">don_2025_08412</span>
+</div>
+<div class="text-xs text-[#455956]">Actor: <span class="text-[#122220] font-medium">radha.sharma@gaushala.in</span></div>
+<p class="text-sm text-[#122220] break-words">Recorded UPI donation of <span class="tabular-nums font-semibold">₹25,000.00</span> for Gau Seva corpus; receipt <span class="font-mono text-xs">VRN-2025-4419</span> issued.</p>
+</div>
+</div>
+<!-- Bottom Pagination Bar -->
+<div class="px-4 py-3 bg-[#F4F7F5] border-t border-[#CED8D3] flex flex-col sm:flex-row items-center justify-between gap-3 text-sm">
+<div class="text-[#455956] tabular-nums">
+            Showing <span class="font-semibold text-[#122220]">1–50</span> of <span class="font-semibold text-[#122220]">1,000</span> entries
+          </div>
+<div class="flex flex-wrap items-center gap-3">
+<div class="flex items-center gap-2">
+<label class="text-xs font-medium text-[#455956]" for="rows-per-page">Rows:</label>
+<select class="py-1 pl-2.5 pr-7 text-sm bg-white border border-[#CED8D3] rounded-lg text-[#122220] tabular-nums focus:outline-none focus:ring-2 focus:ring-primary" id="rows-per-page">
+<option value="25">25</option>
+<option selected="" value="50">50</option>
+</select>
+</div>
+<nav aria-label="Pagination" class="flex items-center gap-1 tabular-nums">
+<button class="px-2.5 py-1.5 rounded-lg border border-[#CED8D3] bg-white text-[#455956] opacity-50 cursor-not-allowed text-xs font-medium" disabled="" type="button">← Prev</button>
+<button aria-current="page" class="px-3 py-1.5 rounded-lg bg-primary text-white text-xs font-semibold" type="button">1</button>
+<button class="px-3 py-1.5 rounded-lg border border-[#CED8D3] bg-white text-[#122220] hover:bg-[#EAEFED] text-xs font-medium" type="button">2</button>
+<button class="px-3 py-1.5 rounded-lg border border-[#CED8D3] bg-white text-[#122220] hover:bg-[#EAEFED] text-xs font-medium" type="button">3</button>
+<span class="px-1.5 text-[#455956] text-xs">…</span>
+<button class="px-3 py-1.5 rounded-lg border border-[#CED8D3] bg-white text-[#122220] hover:bg-[#EAEFED] text-xs font-medium" type="button">20</button>
+<button class="px-2.5 py-1.5 rounded-lg border border-[#CED8D3] bg-white text-[#122220] hover:bg-[#EAEFED] text-xs font-medium" type="button">Next →</button>
+</nav>
+</div>
+</div>
+</section>
+</div>
+</main>
+<!-- Mobile BottomNavBar -->
+<nav aria-label="Mobile Quick Navigation" class="fixed bottom-0 left-0 w-full z-50 flex lg:hidden justify-around items-center px-2 py-1.5 bg-white border-t border-[#CED8D3]">
+<a class="flex flex-col items-center justify-center text-[#455956] px-3 py-1.5 rounded-lg hover:bg-[#EAEFED]" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="text-xs font-medium mt-0.5">Overview</span>
+</a>
+<a class="flex flex-col items-center justify-center text-[#455956] px-3 py-1.5 rounded-lg hover:bg-[#EAEFED]" href="#">
+<span class="material-symbols-outlined" data-icon="pets">pets</span>
+<span class="text-xs font-medium mt-0.5">Cows</span>
+</a>
+<a class="flex flex-col items-center justify-center text-[#455956] px-3 py-1.5 rounded-lg hover:bg-[#EAEFED]" href="#">
+<span class="material-symbols-outlined" data-icon="payments">payments</span>
+<span class="text-xs font-medium mt-0.5">Donations</span>
+</a>
+<button class="flex flex-col items-center justify-center bg-[#9B5306]/15 text-[#9B5306] rounded-lg px-3 py-1.5" id="bottom-more-btn" type="button">
+<span class="material-symbols-outlined" data-icon="menu">menu</span>
+<span class="text-xs font-medium mt-0.5">More</span>
+</button>
+</nav>
+<script>
+    (function () {
+      // Mobile drawer controls
+      const drawer = document.getElementById('mobile-drawer');
+      const backdrop = document.getElementById('mobile-drawer-backdrop');
+      const openBtn = document.getElementById('mobile-menu-btn');
+      const bottomMoreBtn = document.getElementById('bottom-more-btn');
+      const closeBtn = document.getElementById('mobile-drawer-close');
+
+      function openDrawer() {
+        drawer.classList.remove('hidden');
+        drawer.classList.add('flex');
+        backdrop.classList.remove('hidden');
+      }
+      function closeDrawer() {
+        drawer.classList.add('hidden');
+        drawer.classList.remove('flex');
+        backdrop.classList.add('hidden');
+      }
+
+      if (openBtn) openBtn.addEventListener('click', openDrawer);
+      if (bottomMoreBtn) bottomMoreBtn.addEventListener('click', openDrawer);
+      if (closeBtn) closeBtn.addEventListener('click', closeDrawer);
+      if (backdrop) backdrop.addEventListener('click', closeDrawer);
+
+      // Filter logic
+      const searchInput = document.getElementById('filter-search');
+      const actorSelect = document.getElementById('filter-actor');
+      const entitySelect = document.getElementById('filter-entity');
+      const clearBtn = document.getElementById('clear-filters-btn');
+      const actionPills = document.querySelectorAll('.action-pill');
+      const rows = document.querySelectorAll('.audit-row');
+      const cards = document.querySelectorAll('.audit-card');
+
+      let activeAction = 'ALL';
+
+      function applyFilters() {
+        const query = (searchInput.value || '').trim().toLowerCase();
+        const actor = actorSelect.value;
+        const entity = entitySelect.value;
+
+        function matches(el) {
+          const elActor = el.getAttribute('data-actor');
+          const elAction = el.getAttribute('data-action');
+          const elEntity = el.getAttribute('data-entity');
+          const text = el.textContent.toLowerCase();
+
+          if (actor !== 'ALL' && elActor !== actor) return false;
+          if (activeAction !== 'ALL' && elAction !== activeAction) return false;
+          if (entity !== 'ALL' && elEntity !== entity) return false;
+          if (query && !text.includes(query)) return false;
+          return true;
+        }
+
+        rows.forEach(row => {
+          row.style.display = matches(row) ? '' : 'none';
+        });
+        cards.forEach(card => {
+          card.style.display = matches(card) ? '' : 'none';
+        });
+      }
+
+      actionPills.forEach(pill => {
+        pill.addEventListener('click', () => {
+          activeAction = pill.getAttribute('data-action');
+          actionPills.forEach(p => {
+            p.classList.remove('bg-primary', 'text-white', 'border-primary');
+            p.classList.add('bg-[#F4F7F5]', 'text-[#455956]', 'border-[#CED8D3]');
+          });
+          pill.classList.remove('bg-[#F4F7F5]', 'text-[#455956]', 'border-[#CED8D3]');
+          pill.classList.add('bg-primary', 'text-white', 'border-primary');
+          applyFilters();
+        });
+      });
+
+      searchInput.addEventListener('input', applyFilters);
+      actorSelect.addEventListener('change', applyFilters);
+      entitySelect.addEventListener('change', applyFilters);
+
+      clearBtn.addEventListener('click', () => {
+        searchInput.value = '';
+        actorSelect.value = 'ALL';
+        entitySelect.value = 'ALL';
+        activeAction = 'ALL';
+        actionPills.forEach(p => {
+          if (p.getAttribute('data-action') === 'ALL') {
+            p.classList.remove('bg-[#F4F7F5]', 'text-[#455956]', 'border-[#CED8D3]');
+            p.classList.add('bg-primary', 'text-white', 'border-primary');
+          } else {
+            p.classList.remove('bg-primary', 'text-white', 'border-primary');
+            p.classList.add('bg-[#F4F7F5]', 'text-[#455956]', 'border-[#CED8D3]');
+          }
+        });
+        applyFilters();
+      });
+    })();
+  </script>
+</body></html>

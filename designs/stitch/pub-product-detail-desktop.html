@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Ghee (desi bilona) — Shri Krishna Gaushala | Gaushala</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&amp;family=Public+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "primary": "#0E3B3E",
+            "background-light": "#f6f8f8",
+            "background-dark": "#131f1f",
+          },
+          fontFamily: {
+            "display": ["Public Sans"]
+          },
+          borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+        },
+      },
+    }
+  </script>
+<style>
+    :root {
+      --canvas: #F4F7F5;
+      --card: #FFFFFF;
+      --plaster: #EAEFED;
+      --ink: #122220;
+      --muted: #455956;
+      --primary: #0E3B3E;
+      --saffron: #9B5306;
+      --saffron-hover: #7E4304;
+      --border: #CED8D3;
+      --status-ok-text: #0F4D39;
+      --status-ok-bg: #E4F3EC;
+    }
+
+    body {
+      background-color: var(--canvas);
+      color: var(--ink);
+      font-family: 'Public Sans', sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .font-headline {
+      font-family: 'Bricolage Grotesque', sans-serif;
+    }
+
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .hairline-border {
+      border: 1px solid var(--border);
+    }
+
+    .card-surface {
+      background-color: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+    }
+
+    .plaster-strip {
+      background-color: var(--plaster);
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
+
+    .text-ink {
+      color: var(--ink);
+    }
+
+    .text-muted {
+      color: var(--muted);
+    }
+
+    .status-ok {
+      background-color: var(--status-ok-bg);
+      color: var(--status-ok-text);
+    }
+
+    .btn-saffron {
+      background-color: var(--saffron);
+      color: #FFFFFF;
+      transition: background-color 150ms ease;
+    }
+
+    .btn-saffron:hover {
+      background-color: var(--saffron-hover);
+    }
+
+    .pill-selected {
+      background-color: var(--primary);
+      color: #FFFFFF;
+      border: 1px solid var(--primary);
+    }
+
+    .pill-unselected {
+      background-color: var(--card);
+      color: var(--ink);
+      border: 1px solid var(--border);
+    }
+
+    .pill-unselected:hover {
+      background-color: var(--plaster);
+    }
+
+    .input-field {
+      background-color: var(--card);
+      border: 1px solid var(--border);
+      color: var(--ink);
+      font-size: 16px;
+      border-radius: 6px;
+    }
+
+    .input-field:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 1px var(--primary);
+    }
+
+    .footer-surface {
+      background-color: var(--card);
+      border-top: 1px solid var(--border);
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+<!-- TopNavBar -->
+<header class="sticky top-0 w-full h-16 z-50 bg-primary">
+<div class="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
+<div class="flex items-center gap-10">
+<a class="text-xl font-headline font-bold text-white tracking-tight" href="#">Gaushala</a>
+<nav aria-label="Main navigation" class="hidden md:flex items-center gap-8">
+<a class="text-sm font-medium text-white/80 hover:text-white transition-colors duration-150" href="#">Gaushalas</a>
+<a class="text-sm font-medium text-white/80 hover:text-white transition-colors duration-150" href="#">Cows</a>
+<a aria-current="page" class="text-sm font-bold text-white transition-colors duration-150" href="#">Shop</a>
+</nav>
+</div>
+<div class="flex items-center">
+<a class="text-sm font-medium text-white/90 hover:text-white px-4 py-2 rounded-lg border border-white/25 hover:border-white/50 transition-colors duration-150 min-h-[44px] inline-flex items-center" href="#">Operator Login</a>
+</div>
+</div>
+</header>
+<!-- Main Content -->
+<main class="flex-1 w-full max-w-7xl mx-auto px-6 py-8">
+<!-- Breadcrumb -->
+<div class="mb-6">
+<a class="inline-flex items-center gap-1.5 text-sm font-medium text-muted hover:text-primary transition-colors duration-150 min-h-[44px]" href="#">
+<span>← Back to Shop</span>
+</a>
+</div>
+<!-- 2-Column Product Detail Grid -->
+<section class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+<!-- Left Column: 1:1 Studio Photo + Provenance Strip -->
+<div class="lg:col-span-6 flex flex-col gap-4">
+<div class="w-full aspect-square rounded-lg overflow-hidden hairline-border bg-white">
+<img alt="Minimalist studio product photograph of a clear glass jar filled with golden granulated desi bilona ghee, topped with a natural turned wooden lid and a small brass spoon resting beside it on a cool pale stone surface" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDrJArlI8470nsy9hvPOYwLPZddX2wWlh4DQ3siXe2N1pzQHc6aTnRWPJ22oWg5YIUU6DkD2SritV3Ehy9b3ZQmQdE94kZwFaFR_Kp43eaSgtSbhBE8Ls7XR2wvVTLP7LR9l6kdOEPw_kWUklB7QWKYz506tPjOXaErxxeNbd8EalonSDNswkhyc4dvgt3V-IRX5BFkktkhionbGjzJDGJUxZxo_vIbxuaoYTX2AdlWHWrqu6vgbDErg9USTLr1lw"/>
+</div>
+<div class="plaster-strip rounded-lg px-4 py-3 text-sm font-medium flex items-center gap-2">
+<span class="material-symbols-outlined text-base" data-icon="verified">verified</span>
+<span>Small-batch bilona ghee · Indigenous cows · Vrindavan</span>
+</div>
+</div>
+<!-- Right Column: White Hairline-Bordered Order Panel -->
+<div class="lg:col-span-6 card-surface p-6 md:p-8">
+<div class="flex flex-col gap-5">
+<!-- Title & Price -->
+<div>
+<h1 class="font-headline text-2xl md:text-3xl font-bold text-ink tracking-tight">Ghee (desi bilona)</h1>
+<p class="text-sm text-muted mt-1">Shri Krishna Gaushala, Vrindavan</p>
+</div>
+<div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-[#CED8D3]">
+<div class="font-headline text-2xl font-bold text-ink tabular-nums" id="display-price">₹850 / 500g</div>
+<span class="status-ok inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold tabular-nums">
+<span>● 60 packs available / mo</span>
+</span>
+</div>
+<!-- Size Variant Pills -->
+<div>
+<label class="block text-sm font-semibold text-ink mb-2.5">Select Pack Size</label>
+<div class="flex flex-wrap gap-2.5" id="size-variants">
+<button class="variant-btn pill-unselected px-4 py-2.5 rounded-lg text-sm font-medium tabular-nums min-h-[44px] transition-colors duration-150" data-price="450" data-size="250g" type="button">
+                250g · ₹450
+              </button>
+<button class="variant-btn pill-selected px-4 py-2.5 rounded-lg text-sm font-medium tabular-nums min-h-[44px] transition-colors duration-150" data-price="850" data-size="500g" type="button">
+                500g · ₹850
+              </button>
+<button class="variant-btn pill-unselected px-4 py-2.5 rounded-lg text-sm font-medium tabular-nums min-h-[44px] transition-colors duration-150" data-price="1650" data-size="1kg" type="button">
+                1kg · ₹1,650
+              </button>
+</div>
+</div>
+<!-- Payment Mode Chips -->
+<div>
+<label class="block text-sm font-semibold text-ink mb-2.5">Payment Mode</label>
+<div class="flex flex-wrap gap-2.5" id="payment-modes">
+<button class="payment-btn pill-selected px-4 py-2.5 rounded-lg text-sm font-medium min-h-[44px] transition-colors duration-150" type="button">
+                Advance payment
+              </button>
+<button class="payment-btn pill-unselected px-4 py-2.5 rounded-lg text-sm font-medium min-h-[44px] transition-colors duration-150" type="button">
+                After receipt
+              </button>
+</div>
+</div>
+<!-- Quantity Stepper -->
+<div>
+<label class="block text-sm font-semibold text-ink mb-2.5">Quantity</label>
+<div class="inline-flex items-center hairline-border rounded-lg bg-white overflow-hidden">
+<button aria-label="Decrease quantity" class="w-11 h-11 flex items-center justify-center text-ink hover:bg-[#EAEFED] transition-colors duration-150 text-lg font-medium" id="qty-minus" type="button">−</button>
+<span class="w-12 text-center font-semibold text-ink tabular-nums select-none" id="qty-value">1</span>
+<button aria-label="Increase quantity" class="w-11 h-11 flex items-center justify-center text-ink hover:bg-[#EAEFED] transition-colors duration-150 text-lg font-medium" id="qty-plus" type="button">+</button>
+</div>
+</div>
+<!-- Concise Order / Reserve Form -->
+<form class="flex flex-col gap-4 pt-2" id="order-form">
+<div>
+<label class="block text-sm font-medium text-ink mb-1.5" for="full-name">Full Name</label>
+<input class="input-field w-full px-3.5 py-2.5 min-h-[44px]" id="full-name" placeholder="Enter your full name" required="" type="text"/>
+</div>
+<div>
+<label class="block text-sm font-medium text-ink mb-1.5" for="phone">Phone</label>
+<input class="input-field w-full px-3.5 py-2.5 min-h-[44px]" id="phone" placeholder="+91 98765 43210" required="" type="tel"/>
+</div>
+<div>
+<label class="block text-sm font-medium text-ink mb-1.5" for="address">Delivery address</label>
+<textarea class="input-field w-full px-3.5 py-2.5" id="address" placeholder="House/flat no., street, city, PIN code" required="" rows="2"></textarea>
+</div>
+<!-- Total Line -->
+<div class="flex items-center justify-between pt-3 border-t border-[#CED8D3]">
+<span class="text-base font-semibold text-ink">Total:</span>
+<span class="font-headline text-xl font-bold text-ink tabular-nums" id="total-amount">₹850</span>
+</div>
+<!-- Primary CTA -->
+<button class="btn-saffron w-full h-12 rounded-lg font-semibold text-base tracking-wide flex items-center justify-center cursor-pointer" type="submit">
+              Place Order Request
+            </button>
+<p class="hidden status-ok px-4 py-3 rounded-lg text-sm font-medium" id="order-confirmation">
+              Order request received for Shri Krishna Gaushala. We will confirm dispatch details on your phone shortly.
+            </p>
+</form>
+</div>
+</div>
+</section>
+<!-- Related Farm Products -->
+<section class="mt-16 pt-10 border-t border-[#CED8D3]">
+<h2 class="font-headline text-xl md:text-2xl font-bold text-ink mb-6">Related farm products</h2>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<!-- Product 1: Fresh A2 Milk -->
+<article class="card-surface overflow-hidden flex flex-col">
+<div class="w-full aspect-square bg-[#EAEFED] border-b border-[#CED8D3]">
+<img class="w-full h-full object-cover" data-alt="Minimalist studio product photograph of a clear glass bottle of fresh creamy white A2 cow milk with a simple metal cap on a cool pale stone surface, soft natural daylight, clean lime-wash plaster background, crisp editorial photography, no text overlays, 1:1 square composition." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBnuyuJW9zQrAejnq7CaO0w5yhf1I8lCAFt-oMEPgtjuKVQ-Sa0IJVk8xOngUrnPpWRHvrzltUc8MoGhJuwb4y-AI4qLKygHwJdpaWozVJkLLWe2k43FynrE8UBpNQRmjrnCwi1YF3BJgh9b4jjYBFHCxCRJHwKaduhJLAks_UZkQSllbtBFNPMnnXC4GoQml5ZcOh7rcuhCH5UKCjUnYfdlOvZHfydyeuWramIiSDQMXSka_Rwk44ZfEkrtfoDVQ"/>
+</div>
+<div class="p-5 flex flex-col flex-1 justify-between gap-4">
+<div>
+<h3 class="font-headline text-lg font-bold text-ink">Fresh A2 Milk</h3>
+<p class="text-sm font-semibold text-muted tabular-nums mt-1">₹2,100/L·30d</p>
+</div>
+<a class="w-full min-h-[44px] inline-flex items-center justify-center rounded-lg hairline-border text-sm font-semibold text-primary hover:bg-[#EAEFED] transition-colors duration-150" href="#">
+              Order / Enquire
+            </a>
+</div>
+</article>
+<!-- Product 2: A2 Curd set -->
+<article class="card-surface overflow-hidden flex flex-col">
+<div class="w-full aspect-square bg-[#EAEFED] border-b border-[#CED8D3]">
+<img class="w-full h-full object-cover" data-alt="Minimalist studio product photograph of traditional terracotta matka pot filled with thick creamy white A2 cow curd and a small wooden spoon beside it on a cool pale stone surface, soft natural daylight, clean lime-wash plaster background, crisp editorial photography, no text overlays, 1:1 square composition." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBopYDER18rGEiq1B_UqyQRIKCKFQ5Xzuk7unfNd6I-5ODvvquTIVix0osLW2P_43-0zizx7PYsqZHnbxbKSmIsr4ToRvI38ojT2O6yeD0tMpoewphB5ifX3MrHyPKqs3_R4KqPbIcyWfwrbRfVZkPENUoGFUMH3tfPcfydnQfU1uupCDzJ6tz-IThbEAPo9l-2EcCjwdj3heJZJSGixGElluN1gXWpwnbhILY-5K9UEffX9ZsieQ39QeuYL2U2qg"/>
+</div>
+<div class="p-5 flex flex-col flex-1 justify-between gap-4">
+<div>
+<h3 class="font-headline text-lg font-bold text-ink">A2 Curd set</h3>
+<p class="text-sm font-semibold text-muted tabular-nums mt-1">₹800/kg</p>
+</div>
+<a class="w-full min-h-[44px] inline-flex items-center justify-center rounded-lg hairline-border text-sm font-semibold text-primary hover:bg-[#EAEFED] transition-colors duration-150" href="#">
+              Order / Enquire
+            </a>
+</div>
+</article>
+<!-- Product 3: Panchgavya kit -->
+<article class="card-surface overflow-hidden flex flex-col">
+<div class="w-full aspect-square bg-[#EAEFED] border-b border-[#CED8D3]">
+<img class="w-full h-full object-cover" data-alt="Minimalist studio product photograph of a neatly arranged Panchgavya wellness kit with small amber glass bottles and natural kraft paper packaging on a cool pale stone surface, soft natural daylight, clean lime-wash plaster background, crisp editorial photography, no text overlays, 1:1 square composition." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCFRkeI0iJHmj-WTK0c_L3TqvFjZqYvD32CaQYw-vGbhId85WK5RSznrd2axguBMJmd8ULjvi4jlC5GPTlUUVDjtesb85BEIPxvI2Ga8Gp3plyX0AfwgaVAHQa8AkLCZUiAa8wyCHOx6CY3HBB7eonEMFEegTVY1mjd3JLlu7OwY-0p1R5fM9T0-XJTrsP0mjSHXRJzVCHuWDrSiWbnD60A3kAVfxtXXzUJQ41pgiJkofLR9YzR89S3d9Bqfl518Q"/>
+</div>
+<div class="p-5 flex flex-col flex-1 justify-between gap-4">
+<div>
+<h3 class="font-headline text-lg font-bold text-ink">Panchgavya kit</h3>
+<p class="text-sm font-semibold text-muted tabular-nums mt-1">₹1,100/kit</p>
+</div>
+<a class="w-full min-h-[44px] inline-flex items-center justify-center rounded-lg hairline-border text-sm font-semibold text-primary hover:bg-[#EAEFED] transition-colors duration-150" href="#">
+              Order / Enquire
+            </a>
+</div>
+</article>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="w-full footer-surface mt-16">
+<div class="max-w-7xl mx-auto px-6 py-8 flex flex-col md:flex-row items-center justify-between gap-4">
+<p class="text-sm text-muted">© 2025 Gaushala. All rights reserved.</p>
+<nav aria-label="Footer navigation" class="flex flex-wrap items-center justify-center gap-6">
+<a class="text-sm text-muted hover:text-primary transition-colors duration-150" href="#">Browse Gaushalas</a>
+<a class="text-sm text-muted hover:text-primary transition-colors duration-150" href="#">Sponsor a Cow</a>
+<a class="text-sm text-muted hover:text-primary transition-colors duration-150" href="#">Register Gaushala</a>
+<a class="text-sm text-muted hover:text-primary transition-colors duration-150" href="#">Download APK</a>
+<a class="text-sm text-muted hover:text-primary transition-colors duration-150" href="#">Operator Login</a>
+</nav>
+</div>
+</footer>
+<script>
+    (function () {
+      let selectedPrice = 850;
+      let selectedSize = '500g';
+      let quantity = 1;
+
+      const displayPriceEl = document.getElementById('display-price');
+      const totalAmountEl = document.getElementById('total-amount');
+      const qtyValueEl = document.getElementById('qty-value');
+      const variantBtns = document.querySelectorAll('.variant-btn');
+      const paymentBtns = document.querySelectorAll('.payment-btn');
+      const qtyMinus = document.getElementById('qty-minus');
+      const qtyPlus = document.getElementById('qty-plus');
+      const orderForm = document.getElementById('order-form');
+      const confirmationEl = document.getElementById('order-confirmation');
+
+      function formatINR(num) {
+        return '₹' + num.toLocaleString('en-IN');
+      }
+
+      function updateTotals() {
+        displayPriceEl.textContent = formatINR(selectedPrice) + ' / ' + selectedSize;
+        totalAmountEl.textContent = formatINR(selectedPrice * quantity);
+      }
+
+      variantBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          variantBtns.forEach(function (b) {
+            b.classList.remove('pill-selected');
+            b.classList.add('pill-unselected');
+          });
+          btn.classList.remove('pill-unselected');
+          btn.classList.add('pill-selected');
+          selectedPrice = parseInt(btn.getAttribute('data-price'), 10);
+          selectedSize = btn.getAttribute('data-size');
+          updateTotals();
+        });
+      });
+
+      paymentBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          paymentBtns.forEach(function (b) {
+            b.classList.remove('pill-selected');
+            b.classList.add('pill-unselected');
+          });
+          btn.classList.remove('pill-unselected');
+          btn.classList.add('pill-selected');
+        });
+      });
+
+      qtyMinus.addEventListener('click', function () {
+        if (quantity > 1) {
+          quantity -= 1;
+          qtyValueEl.textContent = quantity;
+          updateTotals();
+        }
+      });
+
+      qtyPlus.addEventListener('click', function () {
+        quantity += 1;
+        qtyValueEl.textContent = quantity;
+        updateTotals();
+      });
+
+      orderForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        confirmationEl.classList.remove('hidden');
+      });
+    })();
+  </script>
+</body></html>

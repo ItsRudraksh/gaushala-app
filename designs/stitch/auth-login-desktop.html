@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Operator Sign In — Gaushala Operate</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "primary": "#0E3B3E",
+            "background-light": "#f6f8f8",
+            "background-dark": "#131f1f",
+          },
+          fontFamily: {
+            "display": ["Public Sans"]
+          },
+          borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+        },
+      },
+    }
+  </script>
+<style>
+    body {
+      font-family: 'Public Sans', sans-serif;
+      background-color: #F4F7F5;
+      color: #122220;
+    }
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col lg:flex-row bg-background-light text-slate-900 antialiased">
+<!-- Left Panel: Quiet Deep-Teal Brand Panel -->
+<aside class="w-full lg:w-5/12 xl:w-1/2 bg-primary text-white flex flex-col justify-between p-8 sm:p-12 lg:p-16">
+<div class="max-w-md">
+<!-- Minimalist Architectural Arch Mark -->
+<div aria-hidden="true" class="mb-10">
+<svg fill="none" height="56" viewbox="0 0 48 56" width="48" xmlns="http://www.w3.org/2000/svg">
+<path d="M4 52V24C4 12.9543 12.9543 4 24 4C35.0457 4 44 12.9543 44 24V52" stroke="white" stroke-width="2.5"></path>
+<path d="M13 52V25C13 18.9249 17.9249 14 24 14C30.0751 14 35 18.9249 35 25V52" stroke="white" stroke-opacity="0.45" stroke-width="2"></path>
+<line stroke="white" stroke-width="2.5" x1="2" x2="46" y1="52" y2="52"></line>
+</svg>
+</div>
+<!-- Wordmark -->
+<h1 class="font-display text-3xl sm:text-4xl font-bold tracking-tight text-white mb-4">
+        Gaushala Operate
+      </h1>
+<!-- Calm Desk Description -->
+<p class="text-base sm:text-lg leading-relaxed text-white/80 font-normal">
+        Calm operational workspace for gaushala intake, herd care, donations, and daily ledger.
+      </p>
+</div>
+<div class="hidden lg:block pt-12 border-t border-white/15 max-w-md">
+<p class="text-xs uppercase tracking-wider text-white/60 font-medium">
+        Civic Sanctuary Registry • Operator Desk
+      </p>
+</div>
+</aside>
+<!-- Right Panel: Centered White Sign-In Card on #F4F7F5 Canvas -->
+<main class="flex-1 flex flex-col justify-between min-h-screen lg:min-h-0" style="background-color: #F4F7F5;">
+<div class="flex-1 flex items-center justify-center p-6 sm:p-10 lg:p-16">
+<div class="w-full max-w-md bg-white rounded-lg p-8 sm:p-10 shadow-sm" style="border: 1px solid #CED8D3;">
+<!-- Card Heading -->
+<div class="mb-6">
+<h2 class="font-display text-2xl font-bold tracking-tight" style="color: #122220;">
+            Operator Sign In
+          </h2>
+<p class="mt-1.5 text-sm font-normal" style="color: #455956;">
+            Enter your assigned operator credentials to access the sanctuary desk.
+          </p>
+</div>
+<!-- Subtle Inline Error Banner -->
+<div class="mb-6 rounded-lg p-3.5 flex items-start gap-3" id="error-banner" role="alert" style="background-color: #FCEAEA; color: #8B1E1E; border: 1px solid #F5C2C2;">
+<span aria-hidden="true" class="material-symbols-outlined text-xl shrink-0 mt-0.5" data-icon="error">error</span>
+<p class="text-sm font-medium leading-snug">
+            Invalid username or password. Check credentials and try again.
+          </p>
+</div>
+<!-- Sign-In Form -->
+<form class="space-y-5" id="signin-form" novalidate="">
+<!-- Username Field -->
+<div>
+<label class="block text-sm font-semibold mb-1.5" for="username" style="color: #122220;">
+              Username
+            </label>
+<input autocomplete="username" class="w-full rounded-lg px-3.5 text-base bg-white focus:outline-none focus:ring-2 focus:ring-primary/30" id="username" name="username" placeholder="operator.desk" required="" style="min-height: 44px; font-size: 16px; border: 1px solid #CED8D3; color: #122220;" type="text"/>
+<p class="mt-1.5 text-xs" style="color: #455956;">
+              Use your sanctuary-issued operator ID or registered email.
+            </p>
+</div>
+<!-- Password Field -->
+<div>
+<label class="block text-sm font-semibold mb-1.5" for="password" style="color: #122220;">
+              Password
+            </label>
+<div class="relative flex items-center">
+<input autocomplete="current-password" class="w-full rounded-lg pl-3.5 pr-12 text-base bg-white focus:outline-none focus:ring-2 focus:ring-primary/30" id="password" name="password" placeholder="Enter password" required="" style="min-height: 44px; font-size: 16px; border: 1px solid #CED8D3; color: #122220;" type="password"/>
+<button aria-label="Show password" aria-pressed="false" class="absolute right-0 flex items-center justify-center rounded-r-lg focus:outline-none focus:ring-2 focus:ring-primary/30" id="toggle-password" style="min-width: 44px; min-height: 44px; color: #455956;" type="button">
+<span class="material-symbols-outlined text-xl" data-icon="visibility" id="toggle-icon">visibility</span>
+</button>
+</div>
+</div>
+<!-- Primary CTA Button -->
+<div class="pt-2">
+<button class="w-full rounded-lg font-semibold text-base text-white flex items-center justify-center transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-offset-2" style="min-height: 48px; background-color: #9B5306;" type="submit">
+              Sign in
+            </button>
+</div>
+</form>
+<!-- Footer Links Below Button (>=44px tap targets) -->
+<div class="mt-6 pt-5 flex flex-wrap items-center justify-between gap-2" style="border-top: 1px solid #EAEFED;">
+<a class="inline-flex items-center text-sm font-medium rounded px-2 -ml-2 transition-colors duration-150 hover:underline" href="#public-web" style="min-height: 44px; color: #0E3B3E;">
+            Public web
+          </a>
+<a class="inline-flex items-center text-sm font-medium rounded px-2 -mr-2 transition-colors duration-150 hover:underline" href="#management-register" style="min-height: 44px; color: #0E3B3E;">
+            Management register
+          </a>
+</div>
+</div>
+</div>
+<!-- Shared Footer Component -->
+<footer class="bg-transparent border-t border-outline-variant dark:border-outline-variant" style="border-color: #CED8D3;">
+<div class="flex justify-between items-center w-full px-6 py-4 max-w-7xl mx-auto">
+<span class="font-headline text-sm font-bold" style="color: #122220;">Gaushala Operate</span>
+<div class="flex items-center gap-6 font-body text-sm font-medium">
+<a class="transition-colors duration-150 hover:underline" href="#public-web" style="color: #455956;">Public web</a>
+<a class="transition-colors duration-150 hover:underline" href="#management-register" style="color: #455956;">Management register</a>
+</div>
+</div>
+</footer>
+</main>
+<script>
+    (function () {
+      const passwordInput = document.getElementById('password');
+      const toggleButton = document.getElementById('toggle-password');
+      const toggleIcon = document.getElementById('toggle-icon');
+
+      toggleButton.addEventListener('click', function () {
+        const isPassword = passwordInput.getAttribute('type') === 'password';
+        passwordInput.setAttribute('type', isPassword ? 'text' : 'password');
+        toggleButton.setAttribute('aria-pressed', String(isPassword));
+        toggleButton.setAttribute('aria-label', isPassword ? 'Hide password' : 'Show password');
+        toggleIcon.textContent = isPassword ? 'visibility_off' : 'visibility';
+      });
+
+      const form = document.getElementById('signin-form');
+      const errorBanner = document.getElementById('error-banner');
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        errorBanner.classList.remove('hidden');
+      });
+    })();
+  </script>
+</body></html>

@@ -1,0 +1,243 @@
+﻿<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<title>Ganga — Cow Adoption Profile | Gaushala</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&amp;family=JetBrains+Mono:wght@500&amp;family=Public+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "primary": "#0E3B3E",
+            "background-light": "#f6f8f8",
+            "background-dark": "#131f1f",
+          },
+          fontFamily: {
+            "display": ["Public Sans"]
+          },
+          borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+        },
+      },
+    }
+  </script>
+<style>
+    body {
+      font-family: 'Public Sans', sans-serif;
+      background-color: #F4F7F5;
+      color: #122220;
+      -webkit-font-smoothing: antialiased;
+    }
+    .font-headline {
+      font-family: 'Bricolage Grotesque', sans-serif;
+    }
+    .font-mono-id {
+      font-family: 'JetBrains Mono', monospace;
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+  </style>
+</head>
+<body class="bg-[#F4F7F5] text-[#122220] min-h-screen flex justify-center">
+<div class="w-full max-w-[390px] bg-[#F4F7F5] min-h-screen flex flex-col relative pb-24">
+<!-- 1. Top Bar: Compact 56px (#0E3B3E) sticky top bar -->
+<header class="sticky top-0 z-50 h-14 bg-primary text-white flex items-center px-2 shadow-sm">
+<button aria-label="Go back" class="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-lg text-white hover:bg-[#1E5B46] active:scale-[0.98] transition-all duration-150" onclick="history.back()" type="button">
+<span class="material-symbols-outlined text-[22px]" data-icon="arrow_back">arrow_back</span>
+</button>
+<h1 class="font-headline font-bold text-xl tracking-tight text-white ml-1">Ganga</h1>
+</header>
+<!-- Main Content -->
+<main class="flex-1 flex flex-col">
+<!-- 2. Hero Portrait: Full-width 1:1 square portrait -->
+<section class="relative w-full aspect-square bg-[#EAEFED] overflow-hidden">
+<img alt="Ganga, a healthy indigenous Gir cow standing in a sunlit Vrindavan courtyard" class="w-full h-full object-cover" src="../assets/cow-gir-portrait.jpg"/>
+<div class="absolute top-3.5 left-3.5">
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#E4F3EC] text-[#0F4D39] text-xs font-semibold shadow-sm">
+<span class="w-1.5 h-1.5 rounded-full bg-[#0F4D39]"></span>
+            Available
+          </span>
+</div>
+</section>
+<!-- 3. Identity & Meta Row -->
+<section class="px-4 pt-5 pb-4 bg-white border-b border-[#CED8D3]">
+<div class="flex items-baseline justify-between gap-2">
+<h2 class="font-headline font-bold text-[26px] leading-tight text-[#122220]">Ganga</h2>
+<span class="font-mono-id text-xs text-[#455956] tabular-nums">ID: VR-GIR-042</span>
+</div>
+<p class="mt-1.5 text-sm text-[#455956] leading-relaxed">
+          Gir · 5 yrs · Shri Krishna Gaushala, Vrindavan
+        </p>
+</section>
+<div class="px-4 py-4 flex flex-col gap-4">
+<!-- 4. Health & Feeding Summary -->
+<section class="bg-white border border-[#CED8D3] rounded-lg p-4">
+<h3 class="font-headline font-bold text-lg text-[#122220]">Health &amp; Feeding</h3>
+<p class="mt-2 text-sm text-[#455956] leading-relaxed">
+            Ganga receives 14 kg of fresh seasonal green fodder, 6 kg of dry wheat straw, and 150 g of balanced mineral mix daily, alongside clean well water and routine fortnightly veterinary checkups.
+          </p>
+<div class="mt-3.5 pt-3 border-t border-[#EAEFED] grid grid-cols-3 gap-2 text-center">
+<div>
+<p class="text-xs text-[#455956]">Green Fodder</p>
+<p class="text-sm font-semibold text-[#122220] tabular-nums mt-0.5">14 kg/day</p>
+</div>
+<div>
+<p class="text-xs text-[#455956]">Dry Fodder</p>
+<p class="text-sm font-semibold text-[#122220] tabular-nums mt-0.5">6 kg/day</p>
+</div>
+<div>
+<p class="text-xs text-[#455956]">Vet Status</p>
+<p class="text-sm font-semibold text-[#0F4D39] mt-0.5">Healthy</p>
+</div>
+</div>
+</section>
+<!-- 5. Care Updates Timeline -->
+<section class="bg-white border border-[#CED8D3] rounded-lg p-4">
+<h3 class="font-headline font-bold text-lg text-[#122220]">Care Updates</h3>
+<ol class="mt-3.5 relative border-l border-[#CED8D3] ml-2 space-y-4">
+<li class="pl-4 relative">
+<span class="absolute -left-[5px] top-1.5 w-2.5 h-2.5 rounded-full bg-primary ring-4 ring-white"></span>
+<div class="flex items-center justify-between gap-2">
+<span class="text-sm font-semibold text-[#122220]">Vet Check</span>
+<span class="text-xs text-[#455956] tabular-nums">12 Oct 2024</span>
+</div>
+<p class="text-sm text-[#455956] mt-0.5">Routine hoof trimming and coat inspection completed by Dr. Sharma.</p>
+</li>
+<li class="pl-4 relative">
+<span class="absolute -left-[5px] top-1.5 w-2.5 h-2.5 rounded-full bg-[#1E5B46] ring-4 ring-white"></span>
+<div class="flex items-center justify-between gap-2">
+<span class="text-sm font-semibold text-[#122220]">Feeding</span>
+<span class="text-xs text-[#455956] tabular-nums">04 Oct 2024</span>
+</div>
+<p class="text-sm text-[#455956] mt-0.5">Switched to winter-season berseem green fodder and jaggery supplement.</p>
+</li>
+<li class="pl-4 relative">
+<span class="absolute -left-[5px] top-1.5 w-2.5 h-2.5 rounded-full bg-[#455956] ring-4 ring-white"></span>
+<div class="flex items-center justify-between gap-2">
+<span class="text-sm font-semibold text-[#122220]">Vaccination</span>
+<span class="text-xs text-[#455956] tabular-nums">18 Sep 2024</span>
+</div>
+<p class="text-sm text-[#455956] mt-0.5">Annual FMD booster administered; vitals normal and active appetite.</p>
+</li>
+</ol>
+</section>
+<!-- 6. Sponsorship Tier Selector -->
+<section class="bg-white border border-[#CED8D3] rounded-lg p-4">
+<h3 class="font-headline font-bold text-lg text-[#122220]">Sponsor Ganga</h3>
+<!-- Monthly / One-time segmented toggle (>=44px height) -->
+<div aria-label="Sponsorship frequency" class="mt-3 p-1 bg-[#EAEFED] rounded-lg grid grid-cols-2 gap-1" role="tablist">
+<button aria-selected="true" class="min-h-[44px] rounded-md text-sm font-semibold bg-white text-primary shadow-sm transition-all duration-150" id="freq-monthly" onclick="setFrequency('monthly')" role="tab" type="button">
+              Monthly
+            </button>
+<button aria-selected="false" class="min-h-[44px] rounded-md text-sm font-medium text-[#455956] hover:text-[#122220] transition-all duration-150" id="freq-onetime" onclick="setFrequency('onetime')" role="tab" type="button">
+              One-time
+            </button>
+</div>
+<!-- Amount pills (>=44px tap targets) -->
+<div aria-label="Sponsorship amount" class="mt-3.5 grid grid-cols-2 gap-2.5" role="radiogroup">
+<button class="amount-pill min-h-[44px] px-3 rounded-lg border border-[#CED8D3] bg-white text-[#122220] text-sm font-semibold tabular-nums hover:bg-[#EAEFED] transition-all duration-150" data-amount="500" onclick="setAmount(500)" type="button">
+              ₹500
+            </button>
+<button class="amount-pill min-h-[44px] px-3 rounded-lg border-2 border-primary bg-[#EAEFED] text-primary text-sm font-bold tabular-nums transition-all duration-150" data-amount="1500" onclick="setAmount(1500)" type="button">
+              ₹1,500
+            </button>
+<button class="amount-pill min-h-[44px] px-3 rounded-lg border border-[#CED8D3] bg-white text-[#122220] text-sm font-semibold tabular-nums hover:bg-[#EAEFED] transition-all duration-150" data-amount="3000" onclick="setAmount(3000)" type="button">
+              ₹3,000
+            </button>
+<button class="amount-pill min-h-[44px] px-3 rounded-lg border border-[#CED8D3] bg-white text-[#122220] text-sm font-semibold tabular-nums hover:bg-[#EAEFED] transition-all duration-150" data-amount="5000" onclick="setAmount(5000)" type="button">
+              ₹5,000
+            </button>
+</div>
+<!-- Clear recurring billing note -->
+<p class="mt-3.5 text-xs text-[#455956] leading-relaxed" id="billing-note">
+            ₹1,500/mo covers Ganga’s daily green fodder, dry straw, and mineral mix for two weeks. Billed monthly; you can pause or cancel anytime via the sanctuary desk.
+          </p>
+</section>
+</div>
+</main>
+<!-- 7. Sticky Bottom Bar -->
+<div class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[390px] bg-white border-t border-[#CED8D3] px-4 py-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] z-40 flex items-center justify-between gap-3 shadow-[0_-4px_12px_rgba(18,34,32,0.06)]">
+<div class="flex flex-col">
+<span class="text-base font-bold text-[#122220] tabular-nums" id="bottom-amount">₹1,500 / month</span>
+<span class="text-xs text-[#455956]" id="bottom-sub">Direct to Vrindavan</span>
+</div>
+<button class="h-12 min-h-[48px] px-6 rounded-lg bg-[#9B5306] hover:bg-[#824405] active:scale-[0.98] text-white font-semibold text-sm transition-all duration-150 shrink-0" type="button">
+        Sponsor Ganga
+      </button>
+</div>
+</div>
+<script>
+    let currentFreq = 'monthly';
+    let currentAmount = 1500;
+
+    const notes = {
+      500: "covers Ganga’s mineral mix and clean drinking water supplements.",
+      1500: "covers Ganga’s daily green fodder, dry straw, and mineral mix for two weeks.",
+      3000: "covers Ganga’s full monthly fodder, bedding, and routine veterinary care.",
+      5000: "covers Ganga’s complete monthly care plus emergency medical reserve."
+    };
+
+    function formatINR(num) {
+      return '₹' + num.toLocaleString('en-IN');
+    }
+
+    function updateUI() {
+      const monthlyBtn = document.getElementById('freq-monthly');
+      const onetimeBtn = document.getElementById('freq-onetime');
+
+      if (currentFreq === 'monthly') {
+        monthlyBtn.className = "min-h-[44px] rounded-md text-sm font-semibold bg-white text-primary shadow-sm transition-all duration-150";
+        monthlyBtn.setAttribute('aria-selected', 'true');
+        onetimeBtn.className = "min-h-[44px] rounded-md text-sm font-medium text-[#455956] hover:text-[#122220] transition-all duration-150";
+        onetimeBtn.setAttribute('aria-selected', 'false');
+      } else {
+        onetimeBtn.className = "min-h-[44px] rounded-md text-sm font-semibold bg-white text-primary shadow-sm transition-all duration-150";
+        onetimeBtn.setAttribute('aria-selected', 'true');
+        monthlyBtn.className = "min-h-[44px] rounded-md text-sm font-medium text-[#455956] hover:text-[#122220] transition-all duration-150";
+        monthlyBtn.setAttribute('aria-selected', 'false');
+      }
+
+      document.querySelectorAll('.amount-pill').forEach(btn => {
+        const val = Number(btn.dataset.amount);
+        if (val === currentAmount) {
+          btn.className = "amount-pill min-h-[44px] px-3 rounded-lg border-2 border-primary bg-[#EAEFED] text-primary text-sm font-bold tabular-nums transition-all duration-150";
+        } else {
+          btn.className = "amount-pill min-h-[44px] px-3 rounded-lg border border-[#CED8D3] bg-white text-[#122220] text-sm font-semibold tabular-nums hover:bg-[#EAEFED] transition-all duration-150";
+        }
+      });
+
+      const formatted = formatINR(currentAmount);
+      const bottomAmount = document.getElementById('bottom-amount');
+      const billingNote = document.getElementById('billing-note');
+
+      if (currentFreq === 'monthly') {
+        bottomAmount.textContent = `${formatted} / month`;
+        billingNote.textContent = `${formatted}/mo ${notes[currentAmount]} Billed monthly; you can pause or cancel anytime via the sanctuary desk.`;
+      } else {
+        bottomAmount.textContent = `${formatted} one-time`;
+        billingNote.textContent = `A one-time contribution of ${formatted} ${notes[currentAmount]} No recurring charges.`;
+      }
+    }
+
+    function setFrequency(freq) {
+      currentFreq = freq;
+      updateUI();
+    }
+
+    function setAmount(amt) {
+      currentAmount = amt;
+      updateUI();
+    }
+  </script>
+</body></html>

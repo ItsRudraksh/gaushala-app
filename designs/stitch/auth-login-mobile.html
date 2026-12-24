@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<title>Operator sign in — Gaushala Operator Desk</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "primary": "#0E3B3E",
+            "background-light": "#f6f8f8",
+            "background-dark": "#131f1f",
+          },
+          fontFamily: {
+            "display": ["Public Sans"]
+          },
+          borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+        },
+      },
+    }
+  </script>
+<style>
+    :root {
+      --canvas: #F4F7F5;
+      --ink: #122220;
+      --muted: #455956;
+      --border-hairline: #CED8D3;
+      --saffron: #9B5306;
+      --saffron-hover: #824505;
+      --status-ok-bg: #E4F3EC;
+      --status-ok-ink: #0F4D39;
+    }
+    html, body {
+      font-family: 'Public Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--canvas);
+      color: var(--ink);
+      overflow-x: hidden;
+    }
+    .bg-canvas { background-color: var(--canvas); }
+    .text-ink { color: var(--ink); }
+    .text-muted { color: var(--muted); }
+    .border-hairline { border-color: var(--border-hairline); }
+    .bg-saffron { background-color: var(--saffron); }
+    .bg-saffron:hover { background-color: var(--saffron-hover); }
+    .bg-status-ok { background-color: var(--status-ok-bg); }
+    .text-status-ok { color: var(--status-ok-ink); }
+    .min-h-dvh-screen { min-height: 100dvh; }
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      user-select: none;
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="font-display bg-canvas text-ink min-h-dvh-screen flex flex-col antialiased">
+<!-- Compact solid #0E3B3E top header band -->
+<header class="bg-primary text-white w-full h-14 px-4 flex items-center justify-between shrink-0">
+<div class="flex items-center gap-2.5 min-w-0">
+<!-- White arch mark -->
+<svg aria-hidden="true" class="w-7 h-7 shrink-0 text-white" fill="none" viewbox="0 0 28 28" xmlns="http://www.w3.org/2000/svg">
+<path d="M5 24V13C5 8.02944 9.02944 4 14 4C18.9706 4 23 8.02944 23 13V24" stroke="currentColor" stroke-linecap="square" stroke-width="2.2"></path>
+<path d="M9.5 24V13.5C9.5 11.0147 11.5147 9 14 9C16.4853 9 18.5 11.0147 18.5 13.5V24" stroke="currentColor" stroke-width="1.8"></path>
+<line stroke="currentColor" stroke-linecap="round" stroke-width="2.2" x1="3" x2="25" y1="24" y2="24"></line>
+</svg>
+<div class="flex flex-col leading-tight min-w-0">
+<span class="text-base font-bold tracking-tight text-white truncate">Gaushala</span>
+<span class="text-xs font-medium text-white/80 truncate">Operator Desk</span>
+</div>
+</div>
+</header>
+<!-- Main Sign-In Canvas -->
+<main class="flex-1 w-full max-w-md mx-auto px-4 pt-8 pb-24 flex flex-col justify-start">
+<section class="bg-white border border-hairline rounded-lg p-6 w-full">
+<div class="mb-6">
+<h1 class="text-xl font-bold tracking-tight text-ink">Operator sign in</h1>
+<p class="mt-1 text-sm text-muted">Admin, operator, and viewer access.</p>
+</div>
+<form class="space-y-4" id="signin-form" novalidate="">
+<!-- Username Input -->
+<div>
+<label class="block text-sm font-medium text-ink mb-1.5" for="username">Username</label>
+<input autocapitalize="none" autocomplete="username" autocorrect="off" class="w-full h-12 px-3.5 text-base text-ink bg-white border border-hairline rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary" id="username" name="username" placeholder="operator.id" required="" spellcheck="false" type="text"/>
+</div>
+<!-- Password Input with 44x44px eye toggle -->
+<div>
+<label class="block text-sm font-medium text-ink mb-1.5" for="password">Password</label>
+<div class="relative flex items-center">
+<input autocomplete="current-password" class="w-full h-12 pl-3.5 pr-12 text-base text-ink bg-white border border-hairline rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary" id="password" name="password" placeholder="Enter password" required="" type="password"/>
+<button aria-label="Show password" aria-pressed="false" class="absolute right-0.5 w-11 h-11 flex items-center justify-center text-muted hover:text-ink rounded-lg focus:outline-none focus:ring-2 focus:ring-primary" id="toggle-password" type="button">
+<span aria-hidden="true" class="material-symbols-outlined text-xl" id="toggle-icon">visibility</span>
+</button>
+</div>
+</div>
+<!-- Validation message (hidden by default) -->
+<p class="hidden text-sm font-medium text-red-700" id="form-error" role="alert"></p>
+<!-- Full-width 48px Saffron #9B5306 Sign in button -->
+<div class="pt-2">
+<button class="w-full h-12 bg-saffron text-white text-base font-semibold rounded-lg flex items-center justify-center focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary" type="submit">
+            Sign in
+          </button>
+</div>
+</form>
+<!-- Inline footer links (>=44px tap height) -->
+<div class="mt-5 pt-4 border-t border-hairline flex items-center justify-between gap-2">
+<a class="min-h-[44px] inline-flex items-center text-sm font-medium text-primary hover:underline px-1 -ml-1" href="#public-web">
+          ← Public web
+        </a>
+<a class="min-h-[44px] inline-flex items-center text-sm font-medium text-primary hover:underline px-1 -mr-1" href="#management-register">
+          Management register
+        </a>
+</div>
+</section>
+</main>
+<!-- Bottom fixed green overlay toast pill -->
+<div aria-live="polite" class="fixed bottom-4 left-1/2 -translate-x-1/2 z-50 bg-status-ok text-status-ok border border-hairline rounded-full px-4 py-2.5 flex items-center gap-2 shadow-sm max-w-[calc(100vw-2rem)]" id="status-toast" role="status">
+<span aria-hidden="true" class="material-symbols-outlined text-lg shrink-0">check_circle</span>
+<span class="text-sm font-medium whitespace-nowrap">Signed out successfully.</span>
+</div>
+<script>
+    (function () {
+      const passwordInput = document.getElementById('password');
+      const toggleBtn = document.getElementById('toggle-password');
+      const toggleIcon = document.getElementById('toggle-icon');
+      const form = document.getElementById('signin-form');
+      const usernameInput = document.getElementById('username');
+      const formError = document.getElementById('form-error');
+
+      if (toggleBtn && passwordInput && toggleIcon) {
+        toggleBtn.addEventListener('click', function () {
+          const isPassword = passwordInput.type === 'password';
+          passwordInput.type = isPassword ? 'text' : 'password';
+          toggleIcon.textContent = isPassword ? 'visibility_off' : 'visibility';
+          toggleBtn.setAttribute('aria-label', isPassword ? 'Hide password' : 'Show password');
+          toggleBtn.setAttribute('aria-pressed', String(isPassword));
+        });
+      }
+
+      if (form) {
+        form.addEventListener('submit', function (e) {
+          e.preventDefault();
+          const userVal = usernameInput.value.trim();
+          const passVal = passwordInput.value;
+          if (!userVal || !passVal) {
+            formError.textContent = 'Enter both username and password.';
+            formError.classList.remove('hidden');
+            return;
+          }
+          formError.classList.add('hidden');
+        });
+      }
+    })();
+  </script>
+</body></html>

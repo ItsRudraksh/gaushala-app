@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Orders &amp; Monthly Slips — Gaushala Desk</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&amp;family=Public+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "primary": "#0E3B3E",
+            "background-light": "#f6f8f8",
+            "background-dark": "#131f1f",
+          },
+          fontFamily: {
+            "display": ["Public Sans"]
+          },
+          borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+        },
+      },
+    }
+  </script>
+<style>
+    body {
+      font-family: 'Public Sans', sans-serif;
+    }
+    .font-mono-id {
+      font-family: 'JetBrains Mono', monospace;
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+  </style>
+</head>
+<body class="bg-background-light text-slate-900 font-display antialiased selection:bg-primary selection:text-white">
+<!-- Desktop Fixed Sidebar Rail (248px / w-64) -->
+<aside class="hidden lg:flex flex-col justify-between w-64 h-screen px-3 py-4 fixed left-0 top-0 bg-primary text-white border-r border-slate-700/50 z-40">
+<div class="flex flex-col min-h-0">
+<!-- Brand Header -->
+<div class="px-2 pb-3">
+<div class="flex items-center gap-2.5">
+<div class="w-8 h-8 rounded-lg bg-white/10 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-amber-400 text-xl">temple_hindu</span>
+</div>
+<div class="min-w-0">
+<div class="text-base font-bold text-white leading-tight truncate">Gaushala Desk</div>
+<div class="text-xs text-white/70 truncate">Vrindavan Dham</div>
+</div>
+</div>
+<!-- Platform Console Switcher -->
+<button class="mt-3 w-full flex items-center justify-between px-2.5 py-2 rounded-lg bg-white/10 hover:bg-white/15 text-xs font-semibold text-white border border-white/15" type="button">
+<span class="flex items-center gap-2">
+<span class="material-symbols-outlined text-sm">swap_horiz</span>
+<span>Platform Console</span>
+</span>
+<span class="material-symbols-outlined text-sm text-white/70">open_in_new</span>
+</button>
+</div>
+<!-- Navigation Links -->
+<nav aria-label="Primary Navigation" class="mt-1 flex-1 overflow-y-auto space-y-0.5 pr-1">
+<a class="flex items-center gap-2.5 px-2.5 py-1.5 rounded text-sm font-medium text-white/80 hover:bg-white/10 hover:text-white" href="#">
+<span class="material-symbols-outlined text-[18px]">dashboard</span>
+<span>Overview</span>
+</a>
+<a class="flex items-center gap-2.5 px-2.5 py-1.5 rounded text-sm font-medium text-white/80 hover:bg-white/10 hover:text-white" href="#">
+<span class="material-symbols-outlined text-[18px]">temple_hindu</span>
+<span>Gaushalas</span>
+</a>
+<a class="flex items-center gap-2.5 px-2.5 py-1.5 rounded text-sm font-medium text-white/80 hover:bg-white/10 hover:text-white" href="#">
+<span class="material-symbols-outlined text-[18px]">pets</span>
+<span>Cows</span>
+</a>
+<a class="flex items-center gap-2.5 px-2.5 py-1.5 rounded text-sm font-medium text-white/80 hover:bg-white/10 hover:text-white" href="#">
+<span class="material-symbols-outlined text-[18px]">inventory_2</span>
+<span>Products</span>
+</a>
+<a class="flex items-center gap-2.5 px-2.5 py-1.5 rounded text-sm font-medium text-white/80 hover:bg-white/10 hover:text-white" href="#">
+<span class="material-symbols-outlined text-[18px]">volunteer_activism</span>
+<span>Adoptions</span>
+</a>
+<!-- Active Item: Orders -->
+<a aria-current="page" class="flex items-center gap-2.5 px-2.5 py-1.5 rounded text-sm font-semibold text-white bg-white/10 border-l-4 border-amber-500" href="#">
+<span class="material-symbols-outlined text-[18px] text-amber-400">shopping_bag</span>
+<span>Orders</span>
+</a>
+<a class="flex items-center gap-2.5 px-2.5 py-1.5 rounded text-sm font-medium text-white/80 hover:bg-white/10 hover:text-white" href="#">
+<span class="material-symbols-outlined text-[18px]">payments</span>
+<span>Donations</span>
+</a>
+<a class="flex items-center gap-2.5 px-2.5 py-1.5 rounded text-sm font-medium text-white/80 hover:bg-white/10 hover:text-white" href="#">
+<span class="material-symbols-outlined text-[18px]">account_balance_wallet</span>
+<span>Cash batches</span>
+</a>
+<a class="flex items-center gap-2.5 px-2.5 py-1.5 rounded text-sm font-medium text-white/80 hover:bg-white/10 hover:text-white" href="#">
+<span class="material-symbols-outlined text-[18px]">redeem</span>
+<span>Kind donations</span>
+</a>
+<a class="flex items-center gap-2.5 px-2.5 py-1.5 rounded text-sm font-medium text-white/80 hover:bg-white/10 hover:text-white" href="#">
+<span class="material-symbols-outlined text-[18px]">receipt_long</span>
+<span>Day expenses</span>
+</a>
+<a class="flex items-center gap-2.5 px-2.5 py-1.5 rounded text-sm font-medium text-white/80 hover:bg-white/10 hover:text-white" href="#">
+<span class="material-symbols-outlined text-[18px]">handshake</span>
+<span>Sponsor expenses</span>
+</a>
+<a class="flex items-center gap-2.5 px-2.5 py-1.5 rounded text-sm font-medium text-white/80 hover:bg-white/10 hover:text-white" href="#">
+<span class="material-symbols-outlined text-[18px]">assessment</span>
+<span>Reports</span>
+</a>
+<a class="flex items-center gap-2.5 px-2.5 py-1.5 rounded text-sm font-medium text-white/80 hover:bg-white/10 hover:text-white" href="#">
+<span class="material-symbols-outlined text-[18px]">engineering</span>
+<span>Labour</span>
+</a>
+<a class="flex items-center gap-2.5 px-2.5 py-1.5 rounded text-sm font-medium text-white/80 hover:bg-white/10 hover:text-white" href="#">
+<span class="material-symbols-outlined text-[18px]">sms</span>
+<span>SMS log</span>
+</a>
+<a class="flex items-center gap-2.5 px-2.5 py-1.5 rounded text-sm font-medium text-white/80 hover:bg-white/10 hover:text-white" href="#">
+<span class="material-symbols-outlined text-[18px]">sync_alt</span>
+<span>Import / Export</span>
+</a>
+<a class="flex items-center gap-2.5 px-2.5 py-1.5 rounded text-sm font-medium text-white/80 hover:bg-white/10 hover:text-white" href="#">
+<span class="material-symbols-outlined text-[18px]">history</span>
+<span>Audit log</span>
+</a>
+<a class="flex items-center gap-2.5 px-2.5 py-1.5 rounded text-sm font-medium text-white/80 hover:bg-white/10 hover:text-white" href="#">
+<span class="material-symbols-outlined text-[18px]">group</span>
+<span>Users</span>
+</a>
+</nav>
+</div>
+<!-- Sidebar Footer -->
+<div class="pt-3 border-t border-white/15 space-y-1">
+<div class="flex items-center gap-2 px-2.5 py-1.5 text-xs font-medium text-white/90">
+<span class="material-symbols-outlined text-[16px] text-amber-400">admin_panel_settings</span>
+<span class="truncate">SUPER_ADMIN · admin@gaushala.in</span>
+</div>
+<a class="flex items-center gap-2.5 px-2.5 py-1.5 rounded text-xs font-medium text-white/80 hover:bg-white/10 hover:text-white" href="#">
+<span class="material-symbols-outlined text-[16px]">public</span>
+<span>Public web</span>
+</a>
+<a class="flex items-center gap-2.5 px-2.5 py-1.5 rounded text-xs font-medium text-white/80 hover:bg-white/10 hover:text-white" href="#">
+<span class="material-symbols-outlined text-[16px]">logout</span>
+<span>Sign out</span>
+</a>
+</div>
+</aside>
+<!-- Mobile TopNavBar -->
+<header class="flex lg:hidden justify-between items-center w-full px-4 h-14 bg-primary text-white sticky top-0 z-30">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-amber-400">temple_hindu</span>
+<span class="text-base font-bold text-white">Gaushala Desk</span>
+</div>
+<div class="flex items-center gap-2">
+<button aria-label="Refresh" class="p-2 rounded hover:bg-white/10 text-white" type="button">
+<span class="material-symbols-outlined text-xl">refresh</span>
+</button>
+<button aria-label="Menu" class="p-2 rounded hover:bg-white/10 text-white" type="button">
+<span class="material-symbols-outlined text-xl">menu</span>
+</button>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="lg:pl-64 min-h-screen pb-20 lg:pb-10">
+<div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-5">
+<!-- Page Header + Segmented Sub-tabs -->
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+<div>
+<h1 class="text-2xl font-bold text-slate-900 tracking-tight">Orders &amp; Monthly Slips</h1>
+<p class="text-sm text-slate-600 mt-1">Manage sanctuary shop orders, dispatch channels, and monthly delivery slips.</p>
+</div>
+<!-- Segmented Sub-tabs -->
+<div class="inline-flex p-1 bg-slate-200/80 rounded-lg border border-slate-300/70 self-start md:self-auto" role="tablist">
+<button aria-selected="true" class="px-3.5 py-1.5 rounded-md text-sm font-semibold bg-white text-primary shadow-sm" id="tab-shop-orders" role="tab" type="button">
+            Shop Orders &amp; Slips (12)
+          </button>
+<button aria-selected="false" class="px-3.5 py-1.5 rounded-md text-sm font-medium text-slate-600 hover:text-slate-900" id="tab-adoptions" role="tab" type="button">
+            Active Adoptions (6)
+          </button>
+</div>
+</div>
+<!-- Filter Bar -->
+<div class="bg-white rounded-lg border border-slate-200 p-3.5 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+<div class="relative flex-1">
+<span class="material-symbols-outlined text-slate-400 text-[20px] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none">search</span>
+<input class="w-full pl-10 pr-3 py-2 text-base sm:text-sm bg-slate-50 border border-slate-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary text-slate-900 placeholder:text-slate-400" id="search-input" placeholder="Search order #, product, or customer..." type="text"/>
+</div>
+<div class="flex flex-col sm:flex-row gap-3 sm:w-auto">
+<select class="px-3 py-2 text-base sm:text-sm bg-slate-50 border border-slate-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary text-slate-800 min-w-[160px]" id="channel-filter">
+<option value="all">All Channels</option>
+<option value="Online">Online</option>
+<option value="Subscription">Subscription</option>
+<option value="Walk-in">Walk-in</option>
+<option value="WhatsApp">WhatsApp</option>
+</select>
+<select class="px-3 py-2 text-base sm:text-sm bg-slate-50 border border-slate-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary text-slate-800 min-w-[160px]" id="status-filter">
+<option value="all">All Statuses</option>
+<option value="Pending">Pending</option>
+<option value="Dispatched">Dispatched</option>
+<option value="Delivered">Delivered</option>
+</select>
+</div>
+</div>
+<!-- 1) TOP FULL-WIDTH WHITE PANEL: 9-Column Orders Table -->
+<section class="bg-white rounded-lg border border-slate-200 overflow-hidden">
+<!-- Desktop Table (Zero horizontal clipping) -->
+<div class="hidden md:block">
+<table class="w-full text-left border-collapse table-auto">
+<thead>
+<tr class="bg-primary text-white text-xs font-semibold uppercase tracking-wider">
+<th class="py-3 px-3.5 whitespace-nowrap">#</th>
+<th class="py-3 px-3">Product</th>
+<th class="py-3 px-3">Customer</th>
+<th class="py-3 px-3 text-right whitespace-nowrap">Qty</th>
+<th class="py-3 px-3 text-right whitespace-nowrap">Total ₹</th>
+<th class="py-3 px-3 whitespace-nowrap">Channel</th>
+<th class="py-3 px-3 whitespace-nowrap">Slip Month</th>
+<th class="py-3 px-3 whitespace-nowrap">Status</th>
+<th class="py-3 px-3.5 text-right whitespace-nowrap">Date</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-slate-200 text-sm text-slate-800" id="orders-tbody">
+<tr class="hover:bg-slate-50/80" data-channel="Online" data-status="Delivered">
+<td class="py-3 px-3.5 font-mono-id text-xs font-semibold text-primary whitespace-nowrap">ORD-2026-041</td>
+<td class="py-3 px-3 font-medium text-slate-900">Ghee (desi bilona)</td>
+<td class="py-3 px-3 text-slate-700">Rajeshwari Devi</td>
+<td class="py-3 px-3 text-right tabular-nums">2</td>
+<td class="py-3 px-3 text-right tabular-nums font-semibold text-slate-900 whitespace-nowrap">₹2,400.00</td>
+<td class="py-3 px-3 whitespace-nowrap">
+<span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-slate-100 text-slate-700 border border-slate-200">Online</span>
+</td>
+<td class="py-3 px-3 font-mono-id text-xs text-slate-600 whitespace-nowrap">2026-12</td>
+<td class="py-3 px-3 whitespace-nowrap">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200">Delivered</span>
+</td>
+<td class="py-3 px-3.5 text-right tabular-nums text-slate-600 whitespace-nowrap">12 Dec 2026</td>
+</tr>
+<tr class="hover:bg-slate-50/80" data-channel="Subscription" data-status="Dispatched">
+<td class="py-3 px-3.5 font-mono-id text-xs font-semibold text-primary whitespace-nowrap">ORD-2026-040</td>
+<td class="py-3 px-3 font-medium text-slate-900">Fresh A2 Milk</td>
+<td class="py-3 px-3 text-slate-700">Mohan Lal Sharma</td>
+<td class="py-3 px-3 text-right tabular-nums">15</td>
+<td class="py-3 px-3 text-right tabular-nums font-semibold text-slate-900 whitespace-nowrap">₹1,350.00</td>
+<td class="py-3 px-3 whitespace-nowrap">
+<span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-sky-50 text-sky-800 border border-sky-200">Subscription</span>
+</td>
+<td class="py-3 px-3 font-mono-id text-xs text-slate-600 whitespace-nowrap">2026-12</td>
+<td class="py-3 px-3 whitespace-nowrap">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-sky-50 text-sky-800 border border-sky-200">Dispatched</span>
+</td>
+<td class="py-3 px-3.5 text-right tabular-nums text-slate-600 whitespace-nowrap">11 Dec 2026</td>
+</tr>
+<tr class="hover:bg-slate-50/80" data-channel="Walk-in" data-status="Pending">
+<td class="py-3 px-3.5 font-mono-id text-xs font-semibold text-primary whitespace-nowrap">ORD-2026-039</td>
+<td class="py-3 px-3 font-medium text-slate-900">A2 Curd Set</td>
+<td class="py-3 px-3 text-slate-700">Priya Nair</td>
+<td class="py-3 px-3 text-right tabular-nums">4</td>
+<td class="py-3 px-3 text-right tabular-nums font-semibold text-slate-900 whitespace-nowrap">₹480.00</td>
+<td class="py-3 px-3 whitespace-nowrap">
+<span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-slate-100 text-slate-700 border border-slate-200">Walk-in</span>
+</td>
+<td class="py-3 px-3 font-mono-id text-xs text-slate-600 whitespace-nowrap">2026-12</td>
+<td class="py-3 px-3 whitespace-nowrap">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-amber-50 text-amber-800 border border-amber-200">Pending</span>
+</td>
+<td class="py-3 px-3.5 text-right tabular-nums text-slate-600 whitespace-nowrap">11 Dec 2026</td>
+</tr>
+<tr class="hover:bg-slate-50/80" data-channel="Online" data-status="Delivered">
+<td class="py-3 px-3.5 font-mono-id text-xs font-semibold text-primary whitespace-nowrap">ORD-2026-038</td>
+<td class="py-3 px-3 font-medium text-slate-900">Panchgavya Kit</td>
+<td class="py-3 px-3 text-slate-700">Vikramaditya Rao</td>
+<td class="py-3 px-3 text-right tabular-nums">1</td>
+<td class="py-3 px-3 text-right tabular-nums font-semibold text-slate-900 whitespace-nowrap">₹1,850.00</td>
+<td class="py-3 px-3 whitespace-nowrap">
+<span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-slate-100 text-slate-700 border border-slate-200">Online</span>
+</td>
+<td class="py-3 px-3 font-mono-id text-xs text-slate-600 whitespace-nowrap">2026-12</td>
+<td class="py-3 px-3 whitespace-nowrap">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200">Delivered</span>
+</td>
+<td class="py-3 px-3.5 text-right tabular-nums text-slate-600 whitespace-nowrap">10 Dec 2026</td>
+</tr>
+<tr class="hover:bg-slate-50/80" data-channel="WhatsApp" data-status="Dispatched">
+<td class="py-3 px-3.5 font-mono-id text-xs font-semibold text-primary whitespace-nowrap">ORD-2026-037</td>
+<td class="py-3 px-3 font-medium text-slate-900">Gobarya Incense Pack</td>
+<td class="py-3 px-3 text-slate-700">Ananya Verma</td>
+<td class="py-3 px-3 text-right tabular-nums">6</td>
+<td class="py-3 px-3 text-right tabular-nums font-semibold text-slate-900 whitespace-nowrap">₹720.00</td>
+<td class="py-3 px-3 whitespace-nowrap">
+<span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-emerald-50 text-emerald-800 border border-emerald-200">WhatsApp</span>
+</td>
+<td class="py-3 px-3 font-mono-id text-xs text-slate-600 whitespace-nowrap">2026-12</td>
+<td class="py-3 px-3 whitespace-nowrap">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-sky-50 text-sky-800 border border-sky-200">Dispatched</span>
+</td>
+<td class="py-3 px-3.5 text-right tabular-nums text-slate-600 whitespace-nowrap">09 Dec 2026</td>
+</tr>
+<tr class="hover:bg-slate-50/80" data-channel="Subscription" data-status="Pending">
+<td class="py-3 px-3.5 font-mono-id text-xs font-semibold text-primary whitespace-nowrap">ORD-2026-036</td>
+<td class="py-3 px-3 font-medium text-slate-900">Ghee (desi bilona)</td>
+<td class="py-3 px-3 text-slate-700">Suresh Kulkarni</td>
+<td class="py-3 px-3 text-right tabular-nums">1</td>
+<td class="py-3 px-3 text-right tabular-nums font-semibold text-slate-900 whitespace-nowrap">₹1,200.00</td>
+<td class="py-3 px-3 whitespace-nowrap">
+<span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-sky-50 text-sky-800 border border-sky-200">Subscription</span>
+</td>
+<td class="py-3 px-3 font-mono-id text-xs text-slate-600 whitespace-nowrap">2026-12</td>
+<td class="py-3 px-3 whitespace-nowrap">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-amber-50 text-amber-800 border border-amber-200">Pending</span>
+</td>
+<td class="py-3 px-3.5 text-right tabular-nums text-slate-600 whitespace-nowrap">08 Dec 2026</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Mobile Stacked Cards (Zero horizontal overflow) -->
+<div class="md:hidden divide-y divide-slate-200">
+<div class="p-4 space-y-2">
+<div class="flex items-center justify-between">
+<span class="font-mono-id text-xs font-semibold text-primary">ORD-2026-041</span>
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200">Delivered</span>
+</div>
+<div class="font-semibold text-slate-900">Ghee (desi bilona)</div>
+<div class="text-sm text-slate-600">Rajeshwari Devi · Qty: <span class="tabular-nums font-medium">2</span></div>
+<div class="flex items-center justify-between pt-1 text-sm">
+<span class="font-semibold tabular-nums text-slate-900">₹2,400.00</span>
+<span class="text-xs text-slate-500 tabular-nums">12 Dec 2026 · 2026-12</span>
+</div>
+</div>
+<div class="p-4 space-y-2">
+<div class="flex items-center justify-between">
+<span class="font-mono-id text-xs font-semibold text-primary">ORD-2026-040</span>
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-sky-50 text-sky-800 border border-sky-200">Dispatched</span>
+</div>
+<div class="font-semibold text-slate-900">Fresh A2 Milk</div>
+<div class="text-sm text-slate-600">Mohan Lal Sharma · Qty: <span class="tabular-nums font-medium">15</span></div>
+<div class="flex items-center justify-between pt-1 text-sm">
+<span class="font-semibold tabular-nums text-slate-900">₹1,350.00</span>
+<span class="text-xs text-slate-500 tabular-nums">11 Dec 2026 · 2026-12</span>
+</div>
+</div>
+</div>
+<!-- Pagination Footer -->
+<div class="px-4 py-3 bg-slate-50 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-3">
+<div class="text-sm text-slate-600 tabular-nums">
+            Showing <span class="font-semibold text-slate-900">1–6</span> of <span class="font-semibold text-slate-900">12</span> orders
+          </div>
+<div class="flex items-center gap-2">
+<button class="px-3 py-1.5 text-sm font-medium rounded border border-slate-300 bg-white text-slate-400 cursor-not-allowed" disabled="" type="button">
+              Previous
+            </button>
+<button class="px-3 py-1.5 text-sm font-medium rounded border border-slate-300 bg-white text-slate-700 hover:bg-slate-100" type="button">
+              Next
+            </button>
+</div>
+</div>
+</section>
+<!-- 2) DIRECTLY BELOW: Full-Width Horizontal White Panel "Update order slip" -->
+<section class="bg-white rounded-lg border border-slate-200 p-5">
+<div class="flex items-center justify-between pb-4 mb-4 border-b border-slate-200">
+<div>
+<h2 class="text-base font-bold text-slate-900">Update order slip</h2>
+<p class="text-xs text-slate-500 mt-0.5">Assign monthly dispatch slip details and delivery address for an active order.</p>
+</div>
+<span class="font-mono-id text-xs px-2.5 py-1 rounded bg-slate-100 text-slate-600 border border-slate-200">SLIP-BATCH-2026-12</span>
+</div>
+<form class="grid grid-cols-1 md:grid-cols-2 gap-4" id="update-slip-form">
+<!-- Order dropdown select -->
+<div>
+<label class="block text-sm font-medium text-slate-700 mb-1" for="slip-order">Order</label>
+<select class="w-full px-3 py-2 text-base sm:text-sm bg-white border border-slate-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary text-slate-900" id="slip-order">
+<option value="ORD-2026-041">ORD-2026-041 — Ghee (desi bilona) · Rajeshwari Devi</option>
+<option value="ORD-2026-040">ORD-2026-040 — Fresh A2 Milk · Mohan Lal Sharma</option>
+<option selected="" value="ORD-2026-039">ORD-2026-039 — A2 Curd Set · Priya Nair</option>
+<option value="ORD-2026-038">ORD-2026-038 — Panchgavya Kit · Vikramaditya Rao</option>
+<option value="ORD-2026-037">ORD-2026-037 — Gobarya Incense Pack · Ananya Verma</option>
+<option value="ORD-2026-036">ORD-2026-036 — Ghee (desi bilona) · Suresh Kulkarni</option>
+</select>
+</div>
+<!-- Slip month input -->
+<div>
+<label class="block text-sm font-medium text-slate-700 mb-1" for="slip-month">Slip month</label>
+<input class="w-full px-3 py-2 text-base sm:text-sm font-mono-id bg-white border border-slate-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary text-slate-900" id="slip-month" type="text" value="2026-12"/>
+</div>
+<!-- Slip note input -->
+<div>
+<label class="block text-sm font-medium text-slate-700 mb-1" for="slip-note">Slip note</label>
+<input class="w-full px-3 py-2 text-base sm:text-sm bg-white border border-slate-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary text-slate-900 placeholder:text-slate-400" id="slip-note" placeholder="e.g., Morning dispatch before 7:30 AM, earthen pot packaging" type="text"/>
+</div>
+<!-- Delivery address textarea -->
+<div>
+<label class="block text-sm font-medium text-slate-700 mb-1" for="slip-address">Delivery address</label>
+<textarea class="w-full px-3 py-2 text-base sm:text-sm bg-white border border-slate-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary text-slate-900 placeholder:text-slate-400" id="slip-address" placeholder="Flat 402, Radha Kunj Apartments, Parikrama Marg, Vrindavan - 281121" rows="2"></textarea>
+</div>
+<!-- Right-aligned Saffron Save slip button -->
+<div class="md:col-span-2 flex justify-end pt-1">
+<button class="inline-flex items-center gap-2 px-5 py-2.5 rounded-md text-sm font-semibold text-white bg-amber-700 hover:bg-amber-800 focus:outline-none focus:ring-2 focus:ring-amber-700/40" type="submit">
+<span class="material-symbols-outlined text-[18px]">save</span>
+<span>Save slip</span>
+</button>
+</div>
+</form>
+</section>
+</div>
+</main>
+<!-- Mobile BottomNavBar -->
+<nav aria-label="Mobile Navigation" class="fixed bottom-0 left-0 w-full z-50 flex lg:hidden justify-around items-center px-2 py-1.5 bg-white border-t border-slate-200">
+<a class="flex flex-col items-center justify-center text-slate-500 px-3 py-1.5 text-xs font-medium" href="#">
+<span class="material-symbols-outlined text-xl">dashboard</span>
+<span>Overview</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-500 px-3 py-1.5 text-xs font-medium" href="#">
+<span class="material-symbols-outlined text-xl">pets</span>
+<span>Cows</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-500 px-3 py-1.5 text-xs font-medium" href="#">
+<span class="material-symbols-outlined text-xl">payments</span>
+<span>Donations</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-amber-700/10 text-amber-800 rounded-lg px-3 py-1.5 text-xs font-semibold" href="#">
+<span class="material-symbols-outlined text-xl">menu</span>
+<span>More</span>
+</a>
+</nav>
+<!-- Fixed Bottom-Right Toast Notification -->
+<div class="hidden fixed bottom-20 lg:bottom-6 right-6 z-50 flex items-center gap-2.5 px-4 py-3 rounded-lg bg-primary text-white text-sm font-medium shadow-lg border border-white/15" id="toast">
+<span class="material-symbols-outlined text-emerald-400 text-xl">check_circle</span>
+<span id="toast-message">Order slip saved successfully.</span>
+</div>
+<script>
+    (function () {
+      const searchInput = document.getElementById('search-input');
+      const channelFilter = document.getElementById('channel-filter');
+      const statusFilter = document.getElementById('status-filter');
+      const rows = document.querySelectorAll('#orders-tbody tr');
+
+      function filterTable() {
+        const query = searchInput.value.trim().toLowerCase();
+        const channel = channelFilter.value;
+        const status = statusFilter.value;
+
+        rows.forEach((row) => {
+          const text = row.textContent.toLowerCase();
+          const rowChannel = row.getAttribute('data-channel');
+          const rowStatus = row.getAttribute('data-status');
+
+          const matchesQuery = !query || text.includes(query);
+          const matchesChannel = channel === 'all' || rowChannel === channel;
+          const matchesStatus = status === 'all' || rowStatus === status;
+
+          row.style.display = matchesQuery && matchesChannel && matchesStatus ? '' : 'none';
+        });
+      }
+
+      searchInput.addEventListener('input', filterTable);
+      channelFilter.addEventListener('change', filterTable);
+      statusFilter.addEventListener('change', filterTable);
+
+      const form = document.getElementById('update-slip-form');
+      const toast = document.getElementById('toast');
+      const toastMsg = document.getElementById('toast-message');
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        const orderId = document.getElementById('slip-order').value;
+        const month = document.getElementById('slip-month').value || '2026-12';
+        toastMsg.textContent = `Slip updated for ${orderId} (${month}).`;
+        toast.classList.remove('hidden');
+        setTimeout(() => {
+          toast.classList.add('hidden');
+        }, 3000);
+      });
+    })();
+  </script>
+</body></html>

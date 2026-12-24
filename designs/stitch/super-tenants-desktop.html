@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Tenants — Platform Console</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&amp;family=Public+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "primary": "#0E3B3E",
+            "background-light": "#f6f8f8",
+            "background-dark": "#131f1f",
+          },
+          fontFamily: {
+            "display": ["Public Sans"]
+          },
+          borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+        },
+      },
+    }
+  </script>
+<style>
+    body {
+      font-family: 'Public Sans', sans-serif;
+      background-color: #F4F7F5;
+      color: #122220;
+    }
+    .font-mono-code {
+      font-family: 'JetBrains Mono', monospace;
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20;
+    }
+  </style>
+</head>
+<body class="bg-background-light text-[#122220] antialiased min-h-screen flex flex-col md:flex-row">
+<!-- Mobile Top Header (56px) -->
+<header class="md:hidden fixed top-0 left-0 right-0 h-14 bg-primary text-white flex items-center justify-between px-4 z-40 shadow-sm">
+<div class="flex items-center gap-3">
+<button aria-label="Open navigation" class="w-11 h-11 -ml-2 flex items-center justify-center rounded-lg hover:bg-white/10" id="mobile-menu-btn" type="button">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<span class="font-display text-lg font-bold tracking-tight">Platform Console</span>
+</div>
+<span class="text-xs font-medium bg-white/15 px-2.5 py-1 rounded-full">Super Admin</span>
+</header>
+<!-- Mobile Off-Canvas Drawer Backdrop -->
+<div class="fixed inset-0 bg-black/40 z-40 hidden md:hidden" id="mobile-drawer-backdrop"></div>
+<!-- Left Deep Teal Sidebar (248px desktop, off-canvas 18rem on mobile) -->
+<aside class="fixed left-0 top-0 h-screen w-72 md:w-[248px] bg-primary text-white z-50 transform -translate-x-full md:translate-x-0 flex flex-col justify-between px-3 py-5 transition-none" id="sidebar">
+<div>
+<!-- Brand Header -->
+<div class="px-3 pb-5 mb-4 border-b border-white/15 flex items-center justify-between">
+<div>
+<div class="font-display text-lg font-bold text-white tracking-tight">Platform Console</div>
+<div class="text-xs text-white/70 font-medium mt-0.5">Super Admin</div>
+</div>
+<button aria-label="Close navigation" class="md:hidden w-10 h-10 flex items-center justify-center rounded-lg hover:bg-white/10" id="mobile-close-btn" type="button">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+<!-- Primary Navigation -->
+<nav aria-label="Platform Console Navigation" class="space-y-1">
+<a class="flex items-center gap-3 py-2.5 text-sm text-white font-bold border-l-4 border-[#9B5306] pl-3 bg-white/10 rounded-r-lg transition-none" href="#tenants">
+<span class="material-symbols-outlined text-[20px]">domain</span>
+<span>Tenants</span>
+</a>
+<a class="flex items-center gap-3 py-2.5 text-sm text-white/80 pl-4 hover:bg-white/10 hover:text-white rounded-lg transition-none" href="#organizations">
+<span class="material-symbols-outlined text-[20px]">corporate_fare</span>
+<span>Organizations</span>
+</a>
+<a class="flex items-center gap-3 py-2.5 text-sm text-white/80 pl-4 hover:bg-white/10 hover:text-white rounded-lg transition-none" href="#subscriptions">
+<span class="material-symbols-outlined text-[20px]">card_membership</span>
+<span>Subscriptions</span>
+</a>
+</nav>
+</div>
+<!-- Bottom Utility Section -->
+<div class="pt-4 border-t border-white/15 space-y-1">
+<a class="flex items-center justify-between py-2.5 px-3 text-sm text-white/90 hover:bg-white/10 hover:text-white rounded-lg transition-none" href="#operator-desk">
+<span class="flex items-center gap-2.5">
+<span class="material-symbols-outlined text-[18px]">swap_horiz</span>
+<span>Tenant Operator Desk</span>
+</span>
+<span class="text-xs opacity-80">→</span>
+</a>
+<a class="flex items-center gap-2.5 py-2.5 px-3 text-sm text-white/80 hover:bg-white/10 hover:text-white rounded-lg transition-none" href="#public-web">
+<span class="material-symbols-outlined text-[18px]">public</span>
+<span>Public web</span>
+</a>
+<form action="/logout" class="pt-1" method="POST">
+<button class="w-full flex items-center justify-between py-2.5 px-3 text-sm text-white/80 hover:bg-white/10 hover:text-white rounded-lg transition-none text-left" type="submit">
+<span class="flex items-center gap-2.5">
+<span class="material-symbols-outlined text-[18px]">logout</span>
+<span>Sign out</span>
+</span>
+<span class="font-mono-code text-[10px] text-white/50">POST /logout</span>
+</button>
+</form>
+</div>
+</aside>
+<!-- Main Content Shell -->
+<div class="flex-1 md:ml-[248px] flex flex-col min-h-screen pt-14 md:pt-0 pb-20 md:pb-8">
+<!-- Top Header & Summary Strip -->
+<header class="bg-white px-4 sm:px-6 lg:px-8 py-5 shadow-[0_1px_0_0_#CED8D3]">
+<div class="max-w-[1440px] mx-auto flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+<div>
+<h1 class="font-display text-2xl font-bold text-[#122220] tracking-tight">Tenants</h1>
+<p class="text-sm text-[#455956] mt-1 tabular-nums font-medium">
+            9 Tenants · <span class="text-[#0F4D39] font-semibold">6 Active</span> · <span class="text-[#7A4700] font-semibold">1 Expiring</span> · <span class="text-[#455956]">2 None</span>
+</p>
+</div>
+<!-- Search Input -->
+<div class="w-full lg:w-96 relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-[#455956] text-[20px] pointer-events-none">search</span>
+<input class="w-full pl-10 pr-4 py-2.5 text-base bg-[#F4F7F5] border border-[#CED8D3] rounded-lg text-[#122220] placeholder-[#455956] focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary" id="tenant-search" placeholder="Search tenants by name, slug, or organization..." type="search"/>
+</div>
+</div>
+</header>
+<!-- Primary Content Area (Two-Column Split Layout) -->
+<main class="flex-1 px-4 sm:px-6 lg:px-8 py-6">
+<div class="max-w-[1440px] mx-auto flex flex-col xl:flex-row items-start gap-6">
+<!-- Left/Main Column: Searchable Tenants Table -->
+<section class="w-full xl:flex-1 min-w-0 bg-white border border-[#CED8D3] rounded-xl overflow-hidden shadow-sm">
+<!-- Desktop Table -->
+<div class="hidden md:block overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-[#1A3333] text-white text-xs font-semibold uppercase tracking-wider">
+<th class="py-3.5 px-4">Name</th>
+<th class="py-3.5 px-4">Slug / Public URL</th>
+<th class="py-3.5 px-4">Organization</th>
+<th class="py-3.5 px-4">Status &amp; Period</th>
+<th class="py-3.5 px-4 text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-[#CED8D3] text-sm" id="tenants-table-body">
+<!-- Row 1: ACTIVE -->
+<tr class="tenant-row hover:bg-[#F4F7F5]/70" data-search="shri krishna gaushala shri-krishna /t/shri-krishna shri krishna trust">
+<td class="py-3.5 px-4 font-semibold text-[#122220]">Shri Krishna Gaushala</td>
+<td class="py-3.5 px-4">
+<div class="font-mono-code text-xs font-medium text-[#122220]">shri-krishna</div>
+<div class="font-mono-code text-xs text-[#455956]">/t/shri-krishna</div>
+</td>
+<td class="py-3.5 px-4 text-[#455956]">Shri Krishna Trust</td>
+<td class="py-3.5 px-4">
+<div class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[#E4F3EC] text-[#0F4D39]">● ACTIVE</div>
+<div class="text-xs text-[#455956] tabular-nums whitespace-nowrap mt-1">2026-01-01 → 2026-12-31</div>
+</td>
+<td class="py-3.5 px-4 text-right">
+<div class="inline-flex items-center gap-2">
+<button class="px-3 py-1.5 text-xs font-semibold rounded-lg border border-[#CED8D3] bg-white text-[#122220] hover:bg-[#EAEFED] whitespace-nowrap" type="button">Activate / Renew</button>
+<button class="px-3 py-1.5 text-xs font-semibold rounded-lg bg-[#9B5306] text-white hover:bg-[#7A4700] whitespace-nowrap" type="button">Issue Admin</button>
+</div>
+</td>
+</tr>
+<!-- Row 2: EXPIRING -->
+<tr class="tenant-row hover:bg-[#F4F7F5]/70" data-search="nandigram seva sadan nandigram-seva /t/nandigram-seva nandigram foundation">
+<td class="py-3.5 px-4 font-semibold text-[#122220]">Nandigram Seva Sadan</td>
+<td class="py-3.5 px-4">
+<div class="font-mono-code text-xs font-medium text-[#122220]">nandigram-seva</div>
+<div class="font-mono-code text-xs text-[#455956]">/t/nandigram-seva</div>
+</td>
+<td class="py-3.5 px-4 text-[#455956]">Nandigram Foundation</td>
+<td class="py-3.5 px-4">
+<div class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[#FDF1DC] text-[#7A4700]">◐ EXPIRING (&lt;=14d)</div>
+<div class="text-xs text-[#455956] tabular-nums whitespace-nowrap mt-1">2026-01-01 → 2026-05-05</div>
+</td>
+<td class="py-3.5 px-4 text-right">
+<div class="inline-flex items-center gap-2">
+<button class="px-3 py-1.5 text-xs font-semibold rounded-lg border border-[#CED8D3] bg-white text-[#122220] hover:bg-[#EAEFED] whitespace-nowrap" type="button">Activate / Renew</button>
+<button class="px-3 py-1.5 text-xs font-semibold rounded-lg bg-[#9B5306] text-white hover:bg-[#7A4700] whitespace-nowrap" type="button">Issue Admin</button>
+</div>
+</td>
+</tr>
+<!-- Row 3: EXPIRED -->
+<tr class="tenant-row hover:bg-[#F4F7F5]/70" data-search="gokul dham sanctuary gokul-dham /t/gokul-dham gokul charitable society">
+<td class="py-3.5 px-4 font-semibold text-[#122220]">Gokul Dham Sanctuary</td>
+<td class="py-3.5 px-4">
+<div class="font-mono-code text-xs font-medium text-[#122220]">gokul-dham</div>
+<div class="font-mono-code text-xs text-[#455956]">/t/gokul-dham</div>
+</td>
+<td class="py-3.5 px-4 text-[#455956]">Gokul Charitable Society</td>
+<td class="py-3.5 px-4">
+<div class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[#FCEAEA] text-[#8B1E1E]">✕ EXPIRED</div>
+<div class="text-xs text-[#455956] tabular-nums whitespace-nowrap mt-1">2025-01-01 → 2025-12-31</div>
+</td>
+<td class="py-3.5 px-4 text-right">
+<div class="inline-flex items-center gap-2">
+<button class="px-3 py-1.5 text-xs font-semibold rounded-lg border border-[#CED8D3] bg-white text-[#122220] hover:bg-[#EAEFED] whitespace-nowrap" type="button">Activate / Renew</button>
+<button class="px-3 py-1.5 text-xs font-semibold rounded-lg bg-[#9B5306] text-white hover:bg-[#7A4700] whitespace-nowrap" type="button">Issue Admin</button>
+</div>
+</td>
+</tr>
+<!-- Row 4: NONE -->
+<tr class="tenant-row hover:bg-[#F4F7F5]/70" data-search="vrindavan gau seva vrindavan-gau /t/vrindavan-gau braj seva mandal">
+<td class="py-3.5 px-4 font-semibold text-[#122220]">Vrindavan Gau Seva</td>
+<td class="py-3.5 px-4">
+<div class="font-mono-code text-xs font-medium text-[#122220]">vrindavan-gau</div>
+<div class="font-mono-code text-xs text-[#455956]">/t/vrindavan-gau</div>
+</td>
+<td class="py-3.5 px-4 text-[#455956]">Braj Seva Mandal</td>
+<td class="py-3.5 px-4">
+<div class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[#EAEFED] text-[#455956]">— NONE</div>
+<div class="text-xs text-[#455956] whitespace-nowrap mt-1">No active period</div>
+</td>
+<td class="py-3.5 px-4 text-right">
+<div class="inline-flex items-center gap-2">
+<button class="px-3 py-1.5 text-xs font-semibold rounded-lg border border-[#CED8D3] bg-white text-[#122220] hover:bg-[#EAEFED] whitespace-nowrap" type="button">Activate / Renew</button>
+<button class="px-3 py-1.5 text-xs font-semibold rounded-lg bg-[#9B5306] text-white hover:bg-[#7A4700] whitespace-nowrap" type="button">Issue Admin</button>
+</div>
+</td>
+</tr>
+<!-- Row 5: ACTIVE -->
+<tr class="tenant-row hover:bg-[#F4F7F5]/70" data-search="kamdhenu ashram kamdhenu-ashram /t/kamdhenu-ashram kamdhenu welfare trust">
+<td class="py-3.5 px-4 font-semibold text-[#122220]">Kamdhenu Ashram</td>
+<td class="py-3.5 px-4">
+<div class="font-mono-code text-xs font-medium text-[#122220]">kamdhenu-ashram</div>
+<div class="font-mono-code text-xs text-[#455956]">/t/kamdhenu-ashram</div>
+</td>
+<td class="py-3.5 px-4 text-[#455956]">Kamdhenu Welfare Trust</td>
+<td class="py-3.5 px-4">
+<div class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[#E4F3EC] text-[#0F4D39]">● ACTIVE</div>
+<div class="text-xs text-[#455956] tabular-nums whitespace-nowrap mt-1">2026-01-01 → 2026-12-31</div>
+</td>
+<td class="py-3.5 px-4 text-right">
+<div class="inline-flex items-center gap-2">
+<button class="px-3 py-1.5 text-xs font-semibold rounded-lg border border-[#CED8D3] bg-white text-[#122220] hover:bg-[#EAEFED] whitespace-nowrap" type="button">Activate / Renew</button>
+<button class="px-3 py-1.5 text-xs font-semibold rounded-lg bg-[#9B5306] text-white hover:bg-[#7A4700] whitespace-nowrap" type="button">Issue Admin</button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Mobile Stacked Labeled Cards (zero horizontal overflow) -->
+<div class="md:hidden divide-y divide-[#CED8D3]" id="tenants-mobile-cards">
+<!-- Card 1 -->
+<div class="tenant-card p-4 space-y-3" data-search="shri krishna gaushala shri-krishna /t/shri-krishna shri krishna trust">
+<div class="flex items-start justify-between gap-2">
+<div>
+<div class="font-semibold text-[#122220]">Shri Krishna Gaushala</div>
+<div class="text-xs text-[#455956]">Shri Krishna Trust</div>
+</div>
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[#E4F3EC] text-[#0F4D39]">● ACTIVE</span>
+</div>
+<div class="grid grid-cols-2 gap-2 text-xs">
+<div>
+<span class="text-[#455956] block">Slug / URL</span>
+<span class="font-mono-code text-[#122220]">shri-krishna</span>
+</div>
+<div>
+<span class="text-[#455956] block">Period</span>
+<span class="tabular-nums text-[#122220]">2026-01-01 → 2026-12-31</span>
+</div>
+</div>
+<div class="flex items-center gap-2 pt-1">
+<button class="flex-1 min-h-[44px] px-3 py-2 text-xs font-semibold rounded-lg border border-[#CED8D3] bg-white text-[#122220]" type="button">Activate / Renew</button>
+<button class="flex-1 min-h-[44px] px-3 py-2 text-xs font-semibold rounded-lg bg-[#9B5306] text-white" type="button">Issue Admin</button>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="tenant-card p-4 space-y-3" data-search="nandigram seva sadan nandigram-seva /t/nandigram-seva nandigram foundation">
+<div class="flex items-start justify-between gap-2">
+<div>
+<div class="font-semibold text-[#122220]">Nandigram Seva Sadan</div>
+<div class="text-xs text-[#455956]">Nandigram Foundation</div>
+</div>
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[#FDF1DC] text-[#7A4700]">◐ EXPIRING (&lt;=14d)</span>
+</div>
+<div class="grid grid-cols-2 gap-2 text-xs">
+<div>
+<span class="text-[#455956] block">Slug / URL</span>
+<span class="font-mono-code text-[#122220]">nandigram-seva</span>
+</div>
+<div>
+<span class="text-[#455956] block">Period</span>
+<span class="tabular-nums text-[#122220]">2026-01-01 → 2026-05-05</span>
+</div>
+</div>
+<div class="flex items-center gap-2 pt-1">
+<button class="flex-1 min-h-[44px] px-3 py-2 text-xs font-semibold rounded-lg border border-[#CED8D3] bg-white text-[#122220]" type="button">Activate / Renew</button>
+<button class="flex-1 min-h-[44px] px-3 py-2 text-xs font-semibold rounded-lg bg-[#9B5306] text-white" type="button">Issue Admin</button>
+</div>
+</div>
+</div>
+<!-- Pagination Footer -->
+<div class="px-4 py-3 bg-[#F4F7F5] border-t border-[#CED8D3] flex items-center justify-between text-xs text-[#455956] tabular-nums">
+<span>Showing 5 of 9 tenants (25 per page)</span>
+<div class="flex items-center gap-2">
+<button class="px-2.5 py-1 rounded border border-[#CED8D3] bg-white/60 text-[#455956] opacity-50 cursor-not-allowed" disabled="" type="button">Previous</button>
+<button class="px-2.5 py-1 rounded border border-[#CED8D3] bg-white/60 text-[#455956] opacity-50 cursor-not-allowed" disabled="" type="button">Next</button>
+</div>
+</div>
+</section>
+<!-- Right-Side Panel: Dismissible One-Time Credential Panel -->
+<aside class="w-full xl:w-[360px] shrink-0 bg-[#FDF8F0] border-2 border-dashed border-[#9B5306] rounded-xl p-5 shadow-sm" id="credential-panel">
+<!-- Amber Warning Banner -->
+<div class="flex items-center gap-2 bg-[#FDF1DC] text-[#7A4700] px-3 py-2 rounded-lg text-xs font-semibold mb-4">
+<span class="material-symbols-outlined text-[18px]">warning</span>
+<span>Shown once — save before closing</span>
+</div>
+<!-- Tenant Label -->
+<div class="mb-4">
+<div class="text-xs font-medium text-[#455956]">Issued Admin Credentials for</div>
+<div class="text-base font-bold text-[#122220] mt-0.5">Shri Krishna Gaushala</div>
+</div>
+<!-- Username Field -->
+<div class="mb-3">
+<label class="block text-xs font-semibold text-[#455956] mb-1">Username</label>
+<div class="flex items-center justify-between gap-2 bg-white border border-[#CED8D3] rounded-lg p-2.5">
+<span class="font-mono-code text-xs text-[#122220] break-all select-all" id="cred-username">admin@shri-krishna.gaushala.app</span>
+<button class="copy-btn w-20 shrink-0 py-1.5 text-xs font-semibold rounded-md border border-[#CED8D3] bg-[#F4F7F5] text-[#122220] hover:bg-[#EAEFED] text-center" data-copy-target="cred-username" type="button">Copy</button>
+</div>
+</div>
+<!-- Password Field -->
+<div class="mb-5">
+<label class="block text-xs font-semibold text-[#455956] mb-1">One-Time Password</label>
+<div class="flex items-center justify-between gap-2 bg-white border border-[#CED8D3] rounded-lg p-2.5">
+<span class="font-mono-code text-xs text-[#122220] break-all select-all" id="cred-password">DEMO-PLACEHOLDER-ONLY</span>
+<button class="copy-btn w-20 shrink-0 py-1.5 text-xs font-semibold rounded-md bg-[#E4F3EC] text-[#0F4D39] border border-[#0F4D39]/20 text-center" data-copy-target="cred-password" type="button">Copied!</button>
+</div>
+</div>
+<!-- Dismiss CTA -->
+<button class="w-full min-h-[44px] py-2.5 px-4 bg-[#9B5306] hover:bg-[#7A4700] text-white text-sm font-semibold rounded-lg" id="dismiss-cred-btn" type="button">
+            I have saved these credentials
+          </button>
+</aside>
+</div>
+</main>
+</div>
+<!-- Mobile 4-Item Bottom Quick-Bar -->
+<nav aria-label="Mobile Quick Navigation" class="md:hidden fixed bottom-0 left-0 right-0 bg-white shadow-[0_-2px_10px_rgba(14,59,62,0.08)] flex items-center justify-around h-16 z-30 px-2">
+<a class="flex flex-col items-center justify-center min-w-[64px] py-1 text-[#9B5306] font-bold" href="#tenants">
+<span class="material-symbols-outlined text-[22px]">domain</span>
+<span class="text-[11px] mt-0.5">Tenants</span>
+</a>
+<a class="flex flex-col items-center justify-center min-w-[64px] py-1 text-[#455956]" href="#organizations">
+<span class="material-symbols-outlined text-[22px]">corporate_fare</span>
+<span class="text-[11px] mt-0.5">Orgs</span>
+</a>
+<a class="flex flex-col items-center justify-center min-w-[64px] py-1 text-[#455956]" href="#subscriptions">
+<span class="material-symbols-outlined text-[22px]">card_membership</span>
+<span class="text-[11px] mt-0.5">Plans</span>
+</a>
+<a class="flex flex-col items-center justify-center min-w-[64px] py-1 text-[#455956]" href="#operator-desk">
+<span class="material-symbols-outlined text-[22px]">swap_horiz</span>
+<span class="text-[11px] mt-0.5">Desk</span>
+</a>
+</nav>
+<script>
+    // Mobile Drawer Toggle
+    const sidebar = document.getElementById('sidebar');
+    const backdrop = document.getElementById('mobile-drawer-backdrop');
+    const openBtn = document.getElementById('mobile-menu-btn');
+    const closeBtn = document.getElementById('mobile-close-btn');
+
+    function toggleDrawer(open) {
+      if (open) {
+        sidebar.classList.remove('-translate-x-full');
+        backdrop.classList.remove('hidden');
+      } else {
+        sidebar.classList.add('-translate-x-full');
+        backdrop.classList.add('hidden');
+      }
+    }
+
+    openBtn?.addEventListener('click', () => toggleDrawer(true));
+    closeBtn?.addEventListener('click', () => toggleDrawer(false));
+    backdrop?.addEventListener('click', () => toggleDrawer(false));
+
+    // Search Filter
+    const searchInput = document.getElementById('tenant-search');
+    const rows = document.querySelectorAll('.tenant-row');
+    const cards = document.querySelectorAll('.tenant-card');
+
+    searchInput?.addEventListener('input', (e) => {
+      const q = e.target.value.trim().toLowerCase();
+      rows.forEach(row => {
+        const hay = row.getAttribute('data-search') || '';
+        row.style.display = hay.includes(q) ? '' : 'none';
+      });
+      cards.forEach(card => {
+        const hay = card.getAttribute('data-search') || '';
+        card.style.display = hay.includes(q) ? '' : 'none';
+      });
+    });
+
+    // Copy Credential Buttons
+    document.querySelectorAll('.copy-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const targetId = btn.getAttribute('data-copy-target');
+        const text = document.getElementById(targetId)?.textContent || '';
+        if (navigator.clipboard && text) {
+          navigator.clipboard.writeText(text).catch(() => {});
+        }
+        btn.textContent = 'Copied!';
+        btn.className = 'copy-btn w-20 shrink-0 py-1.5 text-xs font-semibold rounded-md bg-[#E4F3EC] text-[#0F4D39] border border-[#0F4D39]/20 text-center';
+      });
+    });
+
+    // Dismiss Credential Panel
+    const dismissBtn = document.getElementById('dismiss-cred-btn');
+    const credPanel = document.getElementById('credential-panel');
+    dismissBtn?.addEventListener('click', () => {
+      credPanel?.classList.add('hidden');
+    });
+  </script>
+</body></html>

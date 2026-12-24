@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Products — Gaushala Desk</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&amp;family=Public+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "primary": "#0E3B3E",
+            "background-light": "#f6f8f8",
+            "background-dark": "#131f1f",
+          },
+          fontFamily: {
+            "display": ["Public Sans"]
+          },
+          borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+        },
+      },
+    }
+  </script>
+<style>
+    :root {
+      --canvas: #F4F7F5;
+      --card: #FFFFFF;
+      --plaster: #EAEFED;
+      --table-head: #1A3333;
+      --ink: #122220;
+      --muted: #455956;
+      --teal: #0E3B3E;
+      --saffron: #B85D00;
+      --border: #CED8D3;
+      --ok-text: #0F4D39;
+      --ok-bg: #E4F3EC;
+      --warn-text: #7A4700;
+      --warn-bg: #FDF1DC;
+      --danger-text: #8B1E1E;
+      --danger-bg: #FCEAEA;
+      --info-text: #1B4965;
+      --info-bg: #E6F0F6;
+    }
+    body {
+      font-family: 'Public Sans', sans-serif;
+      background-color: var(--canvas);
+      color: var(--ink);
+    }
+    .font-mono-code {
+      font-family: 'JetBrains Mono', monospace;
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+    .material-symbols-outlined {
+      font-size: 20px;
+      line-height: 1;
+      vertical-align: middle;
+    }
+    /* Custom scrollbar for sidebar */
+    .sidebar-scroll::-webkit-scrollbar {
+      width: 4px;
+    }
+    .sidebar-scroll::-webkit-scrollbar-thumb {
+      background: rgba(255, 255, 255, 0.2);
+      border-radius: 4px;
+    }
+  </style>
+</head>
+<body class="bg-background-light text-[#122220] antialiased overflow-x-hidden">
+<!-- Desktop Fixed Left Sidebar (248px / w-64) -->
+<aside class="bg-primary text-white hidden lg:flex flex-col justify-between fixed left-0 top-0 h-screen w-64 rounded-none border-r border-[#CED8D3]/20 z-40">
+<!-- Top Brand & Switcher -->
+<div class="px-3 pt-4 pb-2">
+<div class="flex items-center gap-3 px-2 mb-3">
+<div class="w-9 h-9 rounded-lg bg-white/10 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-white">temple_hindu</span>
+</div>
+<div class="min-w-0">
+<div class="font-display text-lg font-bold text-white leading-tight truncate">Gaushala Desk</div>
+<div class="text-xs text-white/70 truncate">Vrindavan Dham</div>
+</div>
+</div>
+<button class="w-full flex items-center justify-between px-3 py-2 rounded-lg bg-white/10 hover:bg-white/15 text-xs font-medium text-white border border-white/15 min-h-[40px]" onclick="showToast('Switched to Platform Console view')" type="button">
+<span class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px]">swap_horiz</span>
+<span>Platform Console</span>
+</span>
+<span class="material-symbols-outlined text-[16px] text-white/70">chevron_right</span>
+</button>
+</div>
+<!-- Navigation Links -->
+<nav class="flex-1 overflow-y-auto sidebar-scroll px-2 py-2 space-y-0.5 text-sm font-medium">
+<a class="flex items-center gap-3 px-3 py-2 rounded-r-lg text-white/80 hover:bg-white/10 hover:text-white" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span>Overview</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-r-lg text-white/80 hover:bg-white/10 hover:text-white" href="#">
+<span class="material-symbols-outlined">temple_hindu</span>
+<span>Gaushalas</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-r-lg text-white/80 hover:bg-white/10 hover:text-white" href="#">
+<span class="material-symbols-outlined">pets</span>
+<span>Cows</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-r-lg text-white font-semibold border-l-4 border-[#B85D00] bg-white/10" href="#">
+<span class="material-symbols-outlined">inventory_2</span>
+<span>Products</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-r-lg text-white/80 hover:bg-white/10 hover:text-white" href="#">
+<span class="material-symbols-outlined">volunteer_activism</span>
+<span>Adoptions</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-r-lg text-white/80 hover:bg-white/10 hover:text-white" href="#">
+<span class="material-symbols-outlined">shopping_bag</span>
+<span>Orders</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-r-lg text-white/80 hover:bg-white/10 hover:text-white" href="#">
+<span class="material-symbols-outlined">payments</span>
+<span>Donations</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-r-lg text-white/80 hover:bg-white/10 hover:text-white" href="#">
+<span class="material-symbols-outlined">account_balance_wallet</span>
+<span>Cash batches</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-r-lg text-white/80 hover:bg-white/10 hover:text-white" href="#">
+<span class="material-symbols-outlined">redeem</span>
+<span>Kind donations</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-r-lg text-white/80 hover:bg-white/10 hover:text-white" href="#">
+<span class="material-symbols-outlined">receipt_long</span>
+<span>Day expenses</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-r-lg text-white/80 hover:bg-white/10 hover:text-white" href="#">
+<span class="material-symbols-outlined">handshake</span>
+<span>Sponsor expenses</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-r-lg text-white/80 hover:bg-white/10 hover:text-white" href="#">
+<span class="material-symbols-outlined">assessment</span>
+<span>Reports</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-r-lg text-white/80 hover:bg-white/10 hover:text-white" href="#">
+<span class="material-symbols-outlined">engineering</span>
+<span>Labour</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-r-lg text-white/80 hover:bg-white/10 hover:text-white" href="#">
+<span class="material-symbols-outlined">sms</span>
+<span>SMS log</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-r-lg text-white/80 hover:bg-white/10 hover:text-white" href="#">
+<span class="material-symbols-outlined">sync_alt</span>
+<span>Import / Export</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-r-lg text-white/80 hover:bg-white/10 hover:text-white" href="#">
+<span class="material-symbols-outlined">history</span>
+<span>Audit log</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-r-lg text-white/80 hover:bg-white/10 hover:text-white" href="#">
+<span class="material-symbols-outlined">group</span>
+<span>Users</span>
+</a>
+</nav>
+<!-- Footer -->
+<div class="px-3 py-3 border-t border-white/15 space-y-1 text-xs">
+<div class="flex items-center gap-2.5 px-2 py-1.5 text-white/90 font-medium">
+<span class="material-symbols-outlined text-[18px]">admin_panel_settings</span>
+<span class="truncate">SUPER_ADMIN · admin@gaushala.in</span>
+</div>
+<a class="flex items-center gap-2.5 px-2 py-1.5 rounded text-white/80 hover:bg-white/10 hover:text-white" href="#">
+<span class="material-symbols-outlined text-[18px]">public</span>
+<span>Public web</span>
+</a>
+<a class="flex items-center gap-2.5 px-2 py-1.5 rounded text-white/80 hover:bg-white/10 hover:text-white" href="#">
+<span class="material-symbols-outlined text-[18px]">logout</span>
+<span>Sign out</span>
+</a>
+</div>
+</aside>
+<!-- Mobile TopNavBar -->
+<header class="bg-primary text-white flex lg:hidden justify-between items-center w-full px-4 h-14 fixed top-0 left-0 z-40">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined">temple_hindu</span>
+<span class="font-display text-base font-bold text-white">Gaushala Desk</span>
+</div>
+<div class="flex items-center gap-2">
+<button aria-label="Refresh" class="p-2 rounded-lg hover:bg-white/10 min-w-[44px] min-h-[44px] flex items-center justify-center" onclick="showToast('Catalog refreshed')" type="button">
+<span class="material-symbols-outlined">refresh</span>
+</button>
+<button aria-label="Menu" class="p-2 rounded-lg hover:bg-white/10 min-w-[44px] min-h-[44px] flex items-center justify-center" type="button">
+<span class="material-symbols-outlined">menu</span>
+</button>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="lg:pl-64 pt-14 lg:pt-0 pb-20 lg:pb-8 min-h-screen">
+<div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-6">
+<!-- Top Header -->
+<div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6">
+<div>
+<h1 class="text-2xl font-bold text-[#122220] tracking-tight">Products</h1>
+<p class="text-sm text-[#455956] mt-0.5">Manage sanctuary dairy, wellness, seva items, and monthly stock allocations.</p>
+</div>
+<!-- Segmented Switcher -->
+<div class="inline-flex items-center bg-[#EAEFED] p-1 rounded-lg border border-[#CED8D3] self-start sm:self-auto" role="tablist">
+<button class="px-4 py-2 rounded-md text-sm font-semibold bg-white text-[#122220] shadow-sm tabular-nums min-h-[40px]" id="tab-catalog" onclick="switchTab('catalog')" type="button">
+            Catalog (14)
+          </button>
+<button class="px-4 py-2 rounded-md text-sm font-medium text-[#455956] hover:text-[#122220] tabular-nums min-h-[40px]" id="tab-categories" onclick="switchTab('categories')" type="button">
+            Categories (5)
+          </button>
+</div>
+</div>
+<!-- 60% / 40% Split Workbench (Catalog View) -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start" id="view-catalog">
+<!-- Left (60% -> 7 cols on 12-col grid) -->
+<section class="lg:col-span-7 bg-white rounded-xl border border-[#CED8D3] overflow-hidden">
+<!-- Desktop Table -->
+<div class="hidden md:block overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead class="bg-[#1A3333] text-white text-xs font-semibold uppercase tracking-wider sticky top-0 z-10">
+<tr>
+<th class="py-3.5 px-4">Product</th>
+<th class="py-3.5 px-3">Category</th>
+<th class="py-3.5 px-3 text-right">Price</th>
+<th class="py-3.5 px-3 text-right">Stock/mo</th>
+<th class="py-3.5 px-3">Unit</th>
+<th class="py-3.5 px-4 text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-[#CED8D3] text-sm" id="product-table-body">
+<!-- Rows rendered by JS -->
+</tbody>
+</table>
+</div>
+<!-- Mobile Stacked Cards -->
+<div class="md:hidden divide-y divide-[#CED8D3]" id="product-mobile-list">
+<!-- Cards rendered by JS -->
+</div>
+<!-- Pagination Footer -->
+<div class="px-4 py-3 bg-[#EAEFED]/60 border-t border-[#CED8D3] flex items-center justify-between text-xs text-[#455956] tabular-nums">
+<span>Showing 1–6 of 14 products</span>
+<div class="flex items-center gap-2">
+<button class="px-2.5 py-1.5 rounded border border-[#CED8D3] bg-white text-[#455956] hover:bg-[#EAEFED] min-h-[36px]" type="button">Prev</button>
+<span class="font-semibold text-[#122220] px-1">1 / 3</span>
+<button class="px-2.5 py-1.5 rounded border border-[#CED8D3] bg-white text-[#122220] hover:bg-[#EAEFED] min-h-[36px]" type="button">Next</button>
+</div>
+</div>
+</section>
+<!-- Right (40% -> 5 cols on 12-col grid): Sticky Edit Product Panel -->
+<aside class="lg:col-span-5 bg-white rounded-xl border border-[#CED8D3] p-5 lg:sticky lg:top-6">
+<div class="flex items-center justify-between pb-4 mb-4 border-b border-[#CED8D3]">
+<div>
+<h2 class="text-lg font-bold text-[#122220]">Edit product</h2>
+<p class="text-xs text-[#455956] font-mono-code mt-0.5" id="edit-subtitle">PRD-VRN-001</p>
+</div>
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-[#E4F3EC] text-[#0F4D39]">
+              Active
+            </span>
+</div>
+<form class="space-y-4" id="edit-product-form" onsubmit="handleUpdateProduct(event)">
+<!-- Gaushala Select -->
+<div>
+<label class="block text-xs font-semibold text-[#455956] mb-1.5" for="field-gaushala">Gaushala</label>
+<select class="w-full rounded-lg border border-[#CED8D3] bg-white px-3 py-2.5 text-base text-[#122220] focus:border-[#0E3B3E] focus:ring-1 focus:ring-[#0E3B3E]" id="field-gaushala">
+<option value="Shri Krishna Gaushala, Vrindavan">Shri Krishna Gaushala, Vrindavan</option>
+<option value="Radha Kund Seva Sadan">Radha Kund Seva Sadan</option>
+<option value="Govardhan Giriraj Ashram">Govardhan Giriraj Ashram</option>
+</select>
+</div>
+<!-- Category Select -->
+<div>
+<label class="block text-xs font-semibold text-[#455956] mb-1.5" for="field-category">Category</label>
+<select class="w-full rounded-lg border border-[#CED8D3] bg-white px-3 py-2.5 text-base text-[#122220] focus:border-[#0E3B3E] focus:ring-1 focus:ring-[#0E3B3E]" id="field-category">
+<option value="Dairy">Dairy</option>
+<option value="Wellness">Wellness</option>
+<option value="Puja &amp; Seva">Puja &amp; Seva</option>
+<option value="Sponsorship">Sponsorship</option>
+</select>
+</div>
+<!-- Name Input -->
+<div>
+<label class="block text-xs font-semibold text-[#455956] mb-1.5" for="field-name">Name</label>
+<input class="w-full rounded-lg border border-[#CED8D3] bg-white px-3 py-2.5 text-base text-[#122220] focus:border-[#0E3B3E] focus:ring-1 focus:ring-[#0E3B3E]" id="field-name" required="" type="text" value="Ghee (desi bilona)"/>
+</div>
+<!-- Description Textarea -->
+<div>
+<label class="block text-xs font-semibold text-[#455956] mb-1.5" for="field-description">Description</label>
+<textarea class="w-full rounded-lg border border-[#CED8D3] bg-white px-3 py-2.5 text-base text-[#122220] focus:border-[#0E3B3E] focus:ring-1 focus:ring-[#0E3B3E] resize-none" id="field-description" oninput="autoGrow(this)" rows="3">Small-batch hand-churned desi bilona ghee crafted from indigenous Gir cow A2 milk in Vrindavan.</textarea>
+</div>
+<!-- Two-column row: Unit & Price INR -->
+<div class="grid grid-cols-2 gap-3">
+<div>
+<label class="block text-xs font-semibold text-[#455956] mb-1.5" for="field-unit">Unit</label>
+<input class="w-full rounded-lg border border-[#CED8D3] bg-white px-3 py-2.5 text-base text-[#122220] focus:border-[#0E3B3E] focus:ring-1 focus:ring-[#0E3B3E]" id="field-unit" required="" type="text" value="500g"/>
+</div>
+<div>
+<label class="block text-xs font-semibold text-[#455956] mb-1.5" for="field-price">Price INR (₹)</label>
+<input class="w-full rounded-lg border border-[#CED8D3] bg-white px-3 py-2.5 text-base text-[#122220] tabular-nums focus:border-[#0E3B3E] focus:ring-1 focus:ring-[#0E3B3E]" id="field-price" required="" type="number" value="850"/>
+</div>
+</div>
+<!-- Monthly available -->
+<div>
+<label class="block text-xs font-semibold text-[#455956] mb-1.5" for="field-stock">Monthly available</label>
+<input class="w-full rounded-lg border border-[#CED8D3] bg-white px-3 py-2.5 text-base text-[#122220] tabular-nums focus:border-[#0E3B3E] focus:ring-1 focus:ring-[#0E3B3E]" id="field-stock" required="" type="number" value="60"/>
+</div>
+<!-- Payment modes chips -->
+<div>
+<span class="block text-xs font-semibold text-[#455956] mb-2">Payment modes</span>
+<div class="flex flex-wrap gap-2">
+<button class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-sm font-medium border border-[#0E3B3E] bg-[#0E3B3E] text-white min-h-[40px]" id="chip-advance" onclick="togglePaymentMode('advance')" type="button">
+<span class="material-symbols-outlined text-[16px]">check</span>
+<span>Advance</span>
+</button>
+<button class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-sm font-medium border border-[#CED8D3] bg-[#EAEFED] text-[#455956] hover:text-[#122220] min-h-[40px]" id="chip-after" onclick="togglePaymentMode('after')" type="button">
+<span class="material-symbols-outlined text-[16px] hidden">check</span>
+<span>After receipt</span>
+</button>
+</div>
+</div>
+<!-- Footer Actions -->
+<div class="pt-4 border-t border-[#CED8D3] flex items-center gap-3">
+<button class="flex-1 bg-[#B85D00] hover:bg-[#9B5306] text-white font-semibold text-sm px-4 py-2.5 rounded-lg min-h-[44px]" type="submit">
+                Update product
+              </button>
+<button class="px-4 py-2.5 rounded-lg text-sm font-medium text-[#455956] hover:bg-[#EAEFED] border border-transparent min-h-[44px]" onclick="resetForm()" type="button">
+                Cancel
+              </button>
+</div>
+</form>
+</aside>
+</div>
+<!-- Categories View (Hidden by default) -->
+<div class="hidden bg-white rounded-xl border border-[#CED8D3] overflow-hidden" id="view-categories">
+<div class="p-4 border-b border-[#CED8D3] flex items-center justify-between">
+<h2 class="text-base font-bold text-[#122220]">Product Categories (5)</h2>
+<button class="bg-[#B85D00] hover:bg-[#9B5306] text-white text-sm font-semibold px-4 py-2 rounded-lg min-h-[40px]" onclick="showToast('New category modal ready')" type="button">
+            + Add category
+          </button>
+</div>
+<div class="divide-y divide-[#CED8D3] text-sm">
+<div class="p-4 flex items-center justify-between">
+<div>
+<div class="font-semibold text-[#122220]">Dairy</div>
+<div class="text-xs text-[#455956] font-mono-code">cat-dairy · 5 products</div>
+</div>
+<span class="px-2.5 py-0.5 rounded-full text-xs font-medium bg-[#E4F3EC] text-[#0F4D39]">Active</span>
+</div>
+<div class="p-4 flex items-center justify-between">
+<div>
+<div class="font-semibold text-[#122220]">Wellness</div>
+<div class="text-xs text-[#455956] font-mono-code">cat-wellness · 3 products</div>
+</div>
+<span class="px-2.5 py-0.5 rounded-full text-xs font-medium bg-[#E4F3EC] text-[#0F4D39]">Active</span>
+</div>
+<div class="p-4 flex items-center justify-between">
+<div>
+<div class="font-semibold text-[#122220]">Puja &amp; Seva</div>
+<div class="text-xs text-[#455956] font-mono-code">cat-puja-seva · 4 products</div>
+</div>
+<span class="px-2.5 py-0.5 rounded-full text-xs font-medium bg-[#E4F3EC] text-[#0F4D39]">Active</span>
+</div>
+<div class="p-4 flex items-center justify-between">
+<div>
+<div class="font-semibold text-[#122220]">Sponsorship</div>
+<div class="text-xs text-[#455956] font-mono-code">cat-sponsorship · 2 products</div>
+</div>
+<span class="px-2.5 py-0.5 rounded-full text-xs font-medium bg-[#E4F3EC] text-[#0F4D39]">Active</span>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Mobile BottomNavBar -->
+<nav class="bg-white border-t border-[#CED8D3] fixed bottom-0 left-0 w-full z-50 flex lg:hidden justify-around items-center px-2 py-1.5">
+<a class="flex flex-col items-center justify-center text-[#455956] px-3 py-1.5 min-h-[44px]" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="text-xs font-medium mt-0.5">Overview</span>
+</a>
+<a class="flex flex-col items-center justify-center text-[#455956] px-3 py-1.5 min-h-[44px]" href="#">
+<span class="material-symbols-outlined">pets</span>
+<span class="text-xs font-medium mt-0.5">Cows</span>
+</a>
+<a class="flex flex-col items-center justify-center text-[#455956] px-3 py-1.5 min-h-[44px]" href="#">
+<span class="material-symbols-outlined">payments</span>
+<span class="text-xs font-medium mt-0.5">Donations</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-[#B85D00]/15 text-[#B85D00] rounded-lg px-3 py-1.5 min-h-[44px]" href="#">
+<span class="material-symbols-outlined">menu</span>
+<span class="text-xs font-medium mt-0.5">More</span>
+</a>
+</nav>
+<!-- Fixed Bottom-Right Overlay Toast -->
+<div class="fixed bottom-20 lg:bottom-6 right-4 lg:right-6 z-50 hidden items-center gap-2.5 bg-[#122220] text-white text-sm font-medium px-4 py-3 rounded-lg shadow-lg border border-white/10" id="toast">
+<span class="material-symbols-outlined text-[#E4F3EC]">check_circle</span>
+<span id="toast-msg">Product updated</span>
+</div>
+<script>
+    const products = [
+      {
+        id: "PRD-VRN-001",
+        name: "Ghee (desi bilona)",
+        category: "Dairy",
+        price: 850,
+        stock: 60,
+        unit: "500g",
+        gaushala: "Shri Krishna Gaushala, Vrindavan",
+        description: "Small-batch hand-churned desi bilona ghee crafted from indigenous Gir cow A2 milk in Vrindavan.",
+        modes: { advance: true, after: false }
+      },
+      {
+        id: "PRD-VRN-002",
+        name: "Fresh A2 Milk",
+        category: "Dairy",
+        price: 2100,
+        stock: 120,
+        unit: "1L · 30d",
+        gaushala: "Shri Krishna Gaushala, Vrindavan",
+        description: "Daily morning delivery of raw, unpasteurized A2 milk from grass-fed indigenous cows.",
+        modes: { advance: true, after: false }
+      },
+      {
+        id: "PRD-VRN-003",
+        name: "A2 Curd Set",
+        category: "Dairy",
+        price: 800,
+        stock: 45,
+        unit: "1kg",
+        gaushala: "Shri Krishna Gaushala, Vrindavan",
+        description: "Traditional clay-pot set curd cultured from pure A2 milk with natural probiotics.",
+        modes: { advance: true, after: true }
+      },
+      {
+        id: "PRD-VRN-004",
+        name: "Panchgavya Kit",
+        category: "Wellness",
+        price: 1100,
+        stock: 30,
+        unit: "kit",
+        gaushala: "Radha Kund Seva Sadan",
+        description: "Complete traditional Panchgavya wellness kit prepared under strict Vedic sanctuary standards.",
+        modes: { advance: true, after: false }
+      },
+      {
+        id: "PRD-VRN-005",
+        name: "Gobarya Incense Pack",
+        category: "Puja & Seva",
+        price: 150,
+        stock: 200,
+        unit: "box",
+        gaushala: "Govardhan Giriraj Ashram",
+        description: "Hand-rolled natural incense sticks crafted from sun-dried cow dung, herbs, and pure resins.",
+        modes: { advance: true, after: true }
+      },
+      {
+        id: "PRD-VRN-006",
+        name: "Fodder Sponsorship",
+        category: "Sponsorship",
+        price: 1500,
+        stock: 50,
+        unit: "1 cow/mo",
+        gaushala: "Shri Krishna Gaushala, Vrindavan",
+        description: "Monthly green fodder and nutritious dry hay sponsorship for one rescued cow at Vrindavan Dham.",
+        modes: { advance: true, after: false }
+      }
+    ];
+
+    let selectedId = "PRD-VRN-001";
+    let confirmDeleteId = null;
+
+    function formatINR(num) {
+      return "₹" + Number(num).toLocaleString("en-IN");
+    }
+
+    function getCategoryIconBadge(category) {
+      let svg = "";
+      let bgClass = "bg-[#EAEFED]";
+
+      if (category === "Dairy") {
+        bgClass = "bg-[#E4F3EC]";
+        svg = `<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="text-[#0E3B3E]"><path d="M7 16.3c2.2 0 4-1.83 4-4.05 0-1.16-.57-2.26-1.71-3.19S7.29 6.75 7 5.3c-.29 1.45-1.14 2.84-2.29 3.76S3 11.1 3 12.25c0 2.22 1.8 4.05 4 4.05z"/><path d="M12.56 6.6A10.97 10.97 0 0 0 14 3.02c.5 2.5 2 4.9 4 6.5s3 3.5 3 5.5a6.98 6.98 0 0 1-11.91 4.97"/></svg>`;
+      } else if (category === "Wellness") {
+        bgClass = "bg-[#EAEFED]";
+        svg = `<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="text-[#0E3B3E]"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>`;
+      } else if (category === "Puja & Seva") {
+        bgClass = "bg-[#EAEFED]";
+        svg = `<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="text-[#0E3B3E]"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>`;
+      } else {
+        bgClass = "bg-[#E4F3EC]";
+        svg = `<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="text-[#0E3B3E]"><path d="M7 20h10"/><path d="M10 20c5.5-2.5.8-6.4 3-10"/><path d="M9.5 9.4c1.1.8 1.8 2.2 2.3 3.7-2 .4-3.5.4-4.8-.3-1.2-.6-2.3-1.9-3-4.2 2.8-.5 4.4 0 5.5.8z"/><path d="M14.1 6a7 7 0 0 0-1.1 4c1.9-.1 3.3-.6 4.3-1.4 1-1 1.6-2.3 1.7-4.6-2.7.1-4 1-4.9 2z"/></svg>`;
+      }
+
+      return `<div class="w-10 h-10 rounded-lg ${bgClass} border border-[#CED8D3] flex items-center justify-center shrink-0" aria-hidden="true">${svg}</div>`;
+    }
+
+    function renderProducts() {
+      const tbody = document.getElementById("product-table-body");
+      const mobileList = document.getElementById("product-mobile-list");
+      tbody.innerHTML = "";
+      mobileList.innerHTML = "";
+
+      products.forEach((p) => {
+        const isSelected = p.id === selectedId;
+        const isConfirming = p.id === confirmDeleteId;
+        const iconBadge = getCategoryIconBadge(p.category);
+
+        // Desktop Row
+        const tr = document.createElement("tr");
+        tr.className = isSelected
+          ? "bg-[#FDF1DC]/50 border-l-4 border-l-[#B85D00]"
+          : "hover:bg-[#EAEFED]/50";
+
+        tr.innerHTML = `
+          <td class="py-3 px-4">
+            <div class="flex items-center gap-3">
+              ${iconBadge}
+              <span class="font-semibold text-[#122220]">${p.name}</span>
+            </div>
+          </td>
+          <td class="py-3 px-3">
+            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-[#EAEFED] text-[#122220]">${p.category}</span>
+          </td>
+          <td class="py-3 px-3 text-right font-semibold tabular-nums text-[#122220]">${formatINR(p.price)}</td>
+          <td class="py-3 px-3 text-right tabular-nums text-[#455956]">${p.stock}</td>
+          <td class="py-3 px-3 text-[#455956]">${p.unit}</td>
+          <td class="py-3 px-4 text-right whitespace-nowrap">
+            ${
+              isConfirming
+                ? `<span class="inline-flex items-center gap-2">
+                     <button type="button" onclick="confirmDelete('${p.id}')" class="text-xs font-semibold text-[#8B1E1E] bg-[#FCEAEA] px-2.5 py-1 rounded">Confirm</button>
+                     <button type="button" onclick="cancelDelete()" class="text-xs font-medium text-[#455956] hover:text-[#122220]">Cancel</button>
+                   </span>`
+                : `<span class="inline-flex items-center gap-3">
+                     <button type="button" onclick="selectProduct('${p.id}')" class="text-xs font-semibold text-[#0E3B3E] hover:underline">Edit</button>
+                     <button type="button" onclick="askDelete('${p.id}')" class="text-xs font-medium text-[#8B1E1E] hover:underline">Delete</button>
+                   </span>`
+            }
+          </td>
+        `;
+        tbody.appendChild(tr);
+
+        // Mobile Card
+        const card = document.createElement("div");
+        card.className = `p-4 ${isSelected ? "bg-[#FDF1DC]/40 border-l-4 border-l-[#B85D00]" : ""}`;
+        card.innerHTML = `
+          <div class="flex items-start justify-between gap-3">
+            <div class="flex items-center gap-3">
+              ${iconBadge}
+              <div>
+                <div class="font-semibold text-[#122220]">${p.name}</div>
+                <span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-[#EAEFED] text-[#122220] mt-1">${p.category}</span>
+              </div>
+            </div>
+            <div class="text-right tabular-nums">
+              <div class="font-bold text-[#122220]">${formatINR(p.price)}</div>
+              <div class="text-xs text-[#455956]">${p.unit} · ${p.stock}/mo</div>
+            </div>
+          </div>
+          <div class="mt-3 pt-2 border-t border-[#CED8D3]/60 flex justify-end gap-4">
+            <button type="button" onclick="selectProduct('${p.id}')" class="text-xs font-semibold text-[#0E3B3E] min-h-[36px] px-2">Edit</button>
+            <button type="button" onclick="askDelete('${p.id}')" class="text-xs font-medium text-[#8B1E1E] min-h-[36px] px-2">Delete</button>
+          </div>
+        `;
+        mobileList.appendChild(card);
+      });
+    }
+
+    function selectProduct(id) {
+      selectedId = id;
+      confirmDeleteId = null;
+      const p = products.find((item) => item.id === id);
+      if (!p) return;
+
+      document.getElementById("edit-subtitle").textContent = p.id;
+      document.getElementById("field-gaushala").value = p.gaushala;
+      document.getElementById("field-category").value = p.category;
+      document.getElementById("field-name").value = p.name;
+      const descEl = document.getElementById("field-description");
+      descEl.value = p.description;
+      autoGrow(descEl);
+      document.getElementById("field-unit").value = p.unit;
+      document.getElementById("field-price").value = p.price;
+      document.getElementById("field-stock").value = p.stock;
+
+      updatePaymentChips(p.modes);
+      renderProducts();
+    }
+
+    function updatePaymentChips(modes) {
+      const adv = document.getElementById("chip-advance");
+      const aft = document.getElementById("chip-after");
+      setChipState(adv, modes.advance);
+      setChipState(aft, modes.after);
+    }
+
+    function setChipState(el, active) {
+      const icon = el.querySelector(".material-symbols-outlined");
+      if (active) {
+        el.className = "inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-sm font-medium border border-[#0E3B3E] bg-[#0E3B3E] text-white min-h-[40px]";
+        icon.classList.remove("hidden");
+      } else {
+        el.className = "inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-sm font-medium border border-[#CED8D3] bg-[#EAEFED] text-[#455956] hover:text-[#122220] min-h-[40px]";
+        icon.classList.add("hidden");
+      }
+    }
+
+    function togglePaymentMode(mode) {
+      const p = products.find((item) => item.id === selectedId);
+      if (!p) return;
+      p.modes[mode] = !p.modes[mode];
+      updatePaymentChips(p.modes);
+    }
+
+    function handleUpdateProduct(e) {
+      e.preventDefault();
+      const p = products.find((item) => item.id === selectedId);
+      if (!p) return;
+
+      p.gaushala = document.getElementById("field-gaushala").value;
+      p.category = document.getElementById("field-category").value;
+      p.name = document.getElementById("field-name").value;
+      p.description = document.getElementById("field-description").value;
+      p.unit = document.getElementById("field-unit").value;
+      p.price = Number(document.getElementById("field-price").value) || 0;
+      p.stock = Number(document.getElementById("field-stock").value) || 0;
+
+      renderProducts();
+      showToast(`Updated "${p.name}"`);
+    }
+
+    function resetForm() {
+      selectProduct(selectedId);
+      showToast("Changes discarded");
+    }
+
+    function askDelete(id) {
+      confirmDeleteId = id;
+      renderProducts();
+    }
+
+    function cancelDelete() {
+      confirmDeleteId = null;
+      renderProducts();
+    }
+
+    function confirmDelete(id) {
+      const idx = products.findIndex((p) => p.id === id);
+      if (idx > -1) {
+        const removed = products.splice(idx, 1)[0];
+        confirmDeleteId = null;
+        if (selectedId === id && products.length > 0) {
+          selectProduct(products[0].id);
+        } else {
+          renderProducts();
+        }
+        showToast(`Deleted "${removed.name}"`);
+      }
+    }
+
+    function autoGrow(el) {
+      el.style.height = "auto";
+      el.style.height = el.scrollHeight + "px";
+    }
+
+    function switchTab(tab) {
+      const catBtn = document.getElementById("tab-catalog");
+      const catsBtn = document.getElementById("tab-categories");
+      const catView = document.getElementById("view-catalog");
+      const catsView = document.getElementById("view-categories");
+
+      if (tab === "catalog") {
+        catBtn.className = "px-4 py-2 rounded-md text-sm font-semibold bg-white text-[#122220] shadow-sm tabular-nums min-h-[40px]";
+        catsBtn.className = "px-4 py-2 rounded-md text-sm font-medium text-[#455956] hover:text-[#122220] tabular-nums min-h-[40px]";
+        catView.classList.remove("hidden");
+        catsView.classList.add("hidden");
+      } else {
+        catsBtn.className = "px-4 py-2 rounded-md text-sm font-semibold bg-white text-[#122220] shadow-sm tabular-nums min-h-[40px]";
+        catBtn.className = "px-4 py-2 rounded-md text-sm font-medium text-[#455956] hover:text-[#122220] tabular-nums min-h-[40px]";
+        catsView.classList.remove("hidden");
+        catView.classList.add("hidden");
+      }
+    }
+
+    let toastTimer;
+    function showToast(msg) {
+      const toast = document.getElementById("toast");
+      document.getElementById("toast-msg").textContent = msg;
+      toast.classList.remove("hidden");
+      toast.classList.add("flex");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add("hidden");
+        toast.classList.remove("flex");
+      }, 2800);
+    }
+
+    // Initialize
+    renderProducts();
+  </script>
+</body></html>

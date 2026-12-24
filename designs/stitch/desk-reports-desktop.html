@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Reports — Gaushala Desk</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&amp;family=Public+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "primary": "#0E3B3E",
+            "background-light": "#f6f8f8",
+            "background-dark": "#131f1f",
+          },
+          fontFamily: {
+            "display": ["Public Sans"]
+          },
+          borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+        },
+      },
+    }
+  </script>
+<style>
+    body {
+      font-family: 'Public Sans', sans-serif;
+      background-color: #F4F7F5;
+      color: #122220;
+    }
+    .font-mono-code {
+      font-family: 'JetBrains Mono', monospace;
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20;
+      font-size: 20px;
+      line-height: 1;
+      user-select: none;
+    }
+    /* Custom scrollbar for sidebar */
+    .sidebar-scroll::-webkit-scrollbar {
+      width: 4px;
+    }
+    .sidebar-scroll::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .sidebar-scroll::-webkit-scrollbar-thumb {
+      background: rgba(255, 255, 255, 0.2);
+      border-radius: 2px;
+    }
+  </style>
+</head>
+<body class="bg-[#F4F7F5] text-[#122220] antialiased min-h-screen flex flex-col lg:flex-row">
+<!-- Desktop Left Sidebar (248px fixed rail) -->
+<aside class="hidden lg:flex flex-col justify-between w-[248px] fixed left-0 top-0 h-screen bg-primary text-white border-r border-[#CED8D3] z-30 select-none">
+<!-- Brand Header -->
+<div class="px-4 pt-4 pb-3 border-b border-white/10">
+<div class="flex items-center gap-2.5">
+<div aria-label="Gaushala Desk sanctuary emblem" class="w-8 h-8 rounded-md bg-white/10 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-white">temple_hindu</span>
+</div>
+<div class="min-w-0">
+<div class="font-display text-base font-bold text-white leading-tight truncate">Gaushala Desk</div>
+<div class="text-xs text-white/70 truncate">Vrindavan Dham</div>
+</div>
+</div>
+<!-- Tenant Desk <-> Platform Console Switcher -->
+<button class="mt-3 w-full flex items-center justify-between px-2.5 py-1.5 rounded bg-white/10 hover:bg-white/15 text-xs font-medium text-white border border-white/15" type="button">
+<span>Platform Console</span>
+<span class="material-symbols-outlined text-[16px]">swap_horiz</span>
+</button>
+</div>
+<!-- Navigation Links -->
+<nav aria-label="Primary Sidebar" class="flex-1 overflow-y-auto sidebar-scroll px-2.5 py-2 space-y-0.5">
+<a class="flex items-center gap-2.5 px-2.5 py-2 rounded text-sm font-medium text-white/80 hover:bg-white/10 hover:text-white" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span>Overview</span>
+</a>
+<a class="flex items-center gap-2.5 px-2.5 py-2 rounded text-sm font-medium text-white/80 hover:bg-white/10 hover:text-white" href="#">
+<span class="material-symbols-outlined">temple_hindu</span>
+<span>Gaushalas</span>
+</a>
+<a class="flex items-center gap-2.5 px-2.5 py-2 rounded text-sm font-medium text-white/80 hover:bg-white/10 hover:text-white" href="#">
+<span class="material-symbols-outlined">pets</span>
+<span>Cows</span>
+</a>
+<a class="flex items-center gap-2.5 px-2.5 py-2 rounded text-sm font-medium text-white/80 hover:bg-white/10 hover:text-white" href="#">
+<span class="material-symbols-outlined">inventory_2</span>
+<span>Products</span>
+</a>
+<a class="flex items-center gap-2.5 px-2.5 py-2 rounded text-sm font-medium text-white/80 hover:bg-white/10 hover:text-white" href="#">
+<span class="material-symbols-outlined">volunteer_activism</span>
+<span>Adoptions</span>
+</a>
+<a class="flex items-center gap-2.5 px-2.5 py-2 rounded text-sm font-medium text-white/80 hover:bg-white/10 hover:text-white" href="#">
+<span class="material-symbols-outlined">shopping_bag</span>
+<span>Orders</span>
+</a>
+<a class="flex items-center gap-2.5 px-2.5 py-2 rounded text-sm font-medium text-white/80 hover:bg-white/10 hover:text-white" href="#">
+<span class="material-symbols-outlined">payments</span>
+<span>Donations</span>
+</a>
+<a class="flex items-center gap-2.5 px-2.5 py-2 rounded text-sm font-medium text-white/80 hover:bg-white/10 hover:text-white" href="#">
+<span class="material-symbols-outlined">account_balance_wallet</span>
+<span>Cash batches</span>
+</a>
+<a class="flex items-center gap-2.5 px-2.5 py-2 rounded text-sm font-medium text-white/80 hover:bg-white/10 hover:text-white" href="#">
+<span class="material-symbols-outlined">redeem</span>
+<span>Kind donations</span>
+</a>
+<a class="flex items-center gap-2.5 px-2.5 py-2 rounded text-sm font-medium text-white/80 hover:bg-white/10 hover:text-white" href="#">
+<span class="material-symbols-outlined">receipt_long</span>
+<span>Day expenses</span>
+</a>
+<a class="flex items-center gap-2.5 px-2.5 py-2 rounded text-sm font-medium text-white/80 hover:bg-white/10 hover:text-white" href="#">
+<span class="material-symbols-outlined">handshake</span>
+<span>Sponsor expenses</span>
+</a>
+<!-- Active Tab: Reports -->
+<a aria-current="page" class="flex items-center gap-2.5 px-2.5 py-2 rounded text-sm font-semibold text-white bg-white/10 border-l-4 border-[#9B5306]" href="#">
+<span class="material-symbols-outlined">assessment</span>
+<span>Reports</span>
+</a>
+<a class="flex items-center gap-2.5 px-2.5 py-2 rounded text-sm font-medium text-white/80 hover:bg-white/10 hover:text-white" href="#">
+<span class="material-symbols-outlined">engineering</span>
+<span>Labour</span>
+</a>
+<a class="flex items-center gap-2.5 px-2.5 py-2 rounded text-sm font-medium text-white/80 hover:bg-white/10 hover:text-white" href="#">
+<span class="material-symbols-outlined">sms</span>
+<span>SMS log</span>
+</a>
+<a class="flex items-center gap-2.5 px-2.5 py-2 rounded text-sm font-medium text-white/80 hover:bg-white/10 hover:text-white" href="#">
+<span class="material-symbols-outlined">sync_alt</span>
+<span>Import / Export</span>
+</a>
+<a class="flex items-center gap-2.5 px-2.5 py-2 rounded text-sm font-medium text-white/80 hover:bg-white/10 hover:text-white" href="#">
+<span class="material-symbols-outlined">history</span>
+<span>Audit log</span>
+</a>
+<a class="flex items-center gap-2.5 px-2.5 py-2 rounded text-sm font-medium text-white/80 hover:bg-white/10 hover:text-white" href="#">
+<span class="material-symbols-outlined">group</span>
+<span>Users</span>
+</a>
+</nav>
+<!-- Sidebar Footer -->
+<div class="px-2.5 py-3 border-t border-white/10 space-y-0.5 text-xs">
+<div class="flex items-center gap-2 px-2.5 py-1.5 text-white/90 font-medium">
+<span class="material-symbols-outlined text-[18px]">admin_panel_settings</span>
+<span class="truncate">SUPER_ADMIN · admin@gaushala.in</span>
+</div>
+<a class="flex items-center gap-2 px-2.5 py-1.5 rounded text-white/80 hover:bg-white/10 hover:text-white" href="#">
+<span class="material-symbols-outlined text-[18px]">public</span>
+<span>Public web</span>
+</a>
+<a class="flex items-center gap-2 px-2.5 py-1.5 rounded text-white/80 hover:bg-white/10 hover:text-white" href="#">
+<span class="material-symbols-outlined text-[18px]">logout</span>
+<span>Sign out</span>
+</a>
+</div>
+</aside>
+<!-- Mobile TopNavBar (56px compact) -->
+<header class="flex lg:hidden justify-between items-center w-full px-4 h-14 bg-primary text-white sticky top-0 z-40">
+<div class="flex items-center gap-2.5">
+<button aria-label="Open navigation" class="w-11 h-11 -ml-2 flex items-center justify-center rounded hover:bg-white/10" id="mobile-menu-btn" type="button">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<span class="font-display text-base font-bold text-white">Gaushala Desk</span>
+</div>
+<div class="flex items-center gap-2">
+<button class="px-2.5 py-1.5 rounded bg-white/10 text-xs font-medium text-white border border-white/15" type="button">
+        Platform Console
+      </button>
+<button aria-label="Refresh" class="w-11 h-11 -mr-2 flex items-center justify-center rounded hover:bg-white/10" type="button">
+<span class="material-symbols-outlined">refresh</span>
+</button>
+</div>
+</header>
+<!-- Main Content Area -->
+<main class="flex-1 lg:ml-[248px] pb-20 lg:pb-10 min-w-0">
+<div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-6">
+<!-- Top Header & Date Range Filter Bar -->
+<div class="flex flex-col xl:flex-row xl:items-center xl:justify-between gap-4 pb-6 border-b border-[#CED8D3]">
+<div>
+<h1 class="font-display text-2xl font-bold text-[#122220] tracking-tight">Reports</h1>
+<p class="text-sm text-[#455956] mt-0.5">Financial summary, inflows, outflows, and channel breakdown for Vrindavan Dham.</p>
+</div>
+<!-- Compact Inline Date Range Filter Bar -->
+<form class="flex flex-wrap items-end gap-2.5 bg-white p-3 rounded-lg border border-[#CED8D3]" id="date-range-form">
+<div class="flex flex-col">
+<label class="text-[11px] font-semibold uppercase tracking-wider text-[#455956] mb-1" for="date-from">From</label>
+<input class="h-10 px-3 rounded-md border border-[#CED8D3] bg-white text-sm text-[#122220] tabular-nums focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary" id="date-from" name="from" type="date" value="2026-11-01"/>
+</div>
+<div class="flex flex-col">
+<label class="text-[11px] font-semibold uppercase tracking-wider text-[#455956] mb-1" for="date-to">To</label>
+<input class="h-10 px-3 rounded-md border border-[#CED8D3] bg-white text-sm text-[#122220] tabular-nums focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary" id="date-to" name="to" type="date" value="2026-12-23"/>
+</div>
+<button class="h-10 px-4 rounded-md bg-[#9B5306] hover:bg-[#824404] text-white text-sm font-semibold inline-flex items-center gap-1.5 cursor-pointer" type="submit">
+<span class="material-symbols-outlined text-[18px]">filter_alt</span>
+<span>Apply range</span>
+</button>
+<button class="h-10 px-3.5 rounded-md bg-white hover:bg-[#EAEFED] text-[#122220] border border-[#CED8D3] text-sm font-medium inline-flex items-center gap-1.5 cursor-pointer" id="export-btn" type="button">
+<span class="material-symbols-outlined text-[18px]">download</span>
+<span>Export PDF/CSV</span>
+</button>
+</form>
+</div>
+<!-- Top KPI Grid (11 KPIs) -->
+<section aria-label="Financial KPIs" class="mt-6">
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
+<!-- 1. Donations -->
+<div class="bg-white rounded-lg border border-[#CED8D3] p-5 flex flex-col justify-between">
+<div class="flex items-center justify-between gap-2">
+<span class="text-xs font-semibold uppercase tracking-wider text-[#455956]">Donations</span>
+<span class="material-symbols-outlined text-[#0E3B3E] text-[18px]">payments</span>
+</div>
+<div class="mt-3 text-2xl font-bold text-[#122220] tabular-nums whitespace-nowrap">₹1,23,450</div>
+<div class="mt-1 text-xs text-[#455956]">Total voluntary receipts</div>
+</div>
+<!-- 2. Cash -->
+<div class="bg-white rounded-lg border border-[#CED8D3] p-5 flex flex-col justify-between">
+<div class="flex items-center justify-between gap-2">
+<span class="text-xs font-semibold uppercase tracking-wider text-[#455956]">Cash</span>
+<span class="material-symbols-outlined text-[#455956] text-[18px]">account_balance_wallet</span>
+</div>
+<div class="mt-3 text-2xl font-bold text-[#122220] tabular-nums whitespace-nowrap">₹42,000</div>
+<div class="mt-1 text-xs text-[#455956]">34.0% of total donations</div>
+</div>
+<!-- 3. Bank -->
+<div class="bg-white rounded-lg border border-[#CED8D3] p-5 flex flex-col justify-between">
+<div class="flex items-center justify-between gap-2">
+<span class="text-xs font-semibold uppercase tracking-wider text-[#455956]">Bank</span>
+<span class="material-symbols-outlined text-[#455956] text-[18px]">account_balance</span>
+</div>
+<div class="mt-3 text-2xl font-bold text-[#122220] tabular-nums whitespace-nowrap">₹31,450</div>
+<div class="mt-1 text-xs text-[#455956]">25.5% of total donations</div>
+</div>
+<!-- 4. Online -->
+<div class="bg-white rounded-lg border border-[#CED8D3] p-5 flex flex-col justify-between">
+<div class="flex items-center justify-between gap-2">
+<span class="text-xs font-semibold uppercase tracking-wider text-[#455956]">Online</span>
+<span class="material-symbols-outlined text-[#0E3B3E] text-[18px]">language</span>
+</div>
+<div class="mt-3 text-2xl font-bold text-[#122220] tabular-nums whitespace-nowrap">₹50,000</div>
+<div class="mt-1 text-xs text-[#455956]">40.5% of total donations</div>
+</div>
+<!-- 5. Sponsor Exp -->
+<div class="bg-white rounded-lg border border-[#CED8D3] p-5 flex flex-col justify-between">
+<div class="flex items-center justify-between gap-2">
+<span class="text-xs font-semibold uppercase tracking-wider text-[#455956]">Sponsor Exp</span>
+<span class="material-symbols-outlined text-[#9B5306] text-[18px]">handshake</span>
+</div>
+<div class="mt-3 text-2xl font-bold text-[#122220] tabular-nums whitespace-nowrap">₹28,500</div>
+<div class="mt-1 text-xs text-[#455956]">Earmarked cow sponsorship</div>
+</div>
+<!-- 6. Day Expenses -->
+<div class="bg-white rounded-lg border border-[#CED8D3] p-5 flex flex-col justify-between">
+<div class="flex items-center justify-between gap-2">
+<span class="text-xs font-semibold uppercase tracking-wider text-[#455956]">Day Expenses</span>
+<span class="material-symbols-outlined text-[#9B5306] text-[18px]">receipt_long</span>
+</div>
+<div class="mt-3 text-2xl font-bold text-[#122220] tabular-nums whitespace-nowrap">₹64,200.75</div>
+<div class="mt-1 text-xs text-[#455956]">Fodder, medical &amp; upkeep</div>
+</div>
+<!-- 7. Labour Payroll -->
+<div class="bg-white rounded-lg border border-[#CED8D3] p-5 flex flex-col justify-between">
+<div class="flex items-center justify-between gap-2">
+<span class="text-xs font-semibold uppercase tracking-wider text-[#455956]">Labour Payroll</span>
+<span class="material-symbols-outlined text-[#9B5306] text-[18px]">engineering</span>
+</div>
+<div class="mt-3 text-2xl font-bold text-[#122220] tabular-nums whitespace-nowrap">₹73,250</div>
+<div class="mt-1 text-xs text-[#455956]">Caretakers &amp; dairy staff</div>
+</div>
+<!-- 8. All Expenses -->
+<div class="bg-white rounded-lg border border-[#CED8D3] p-5 flex flex-col justify-between">
+<div class="flex items-center justify-between gap-2">
+<span class="text-xs font-semibold uppercase tracking-wider text-[#455956]">All Expenses</span>
+<span class="material-symbols-outlined text-[#8B1E1E] text-[18px]">trending_down</span>
+</div>
+<div class="mt-3 text-2xl font-bold text-[#122220] tabular-nums whitespace-nowrap">₹1,65,950.75</div>
+<div class="mt-1 text-xs text-[#455956]">Combined period outflow</div>
+</div>
+<!-- 9. Sales -->
+<div class="bg-white rounded-lg border border-[#CED8D3] p-5 flex flex-col justify-between">
+<div class="flex items-center justify-between gap-2">
+<span class="text-xs font-semibold uppercase tracking-wider text-[#455956]">Sales</span>
+<span class="material-symbols-outlined text-[#0F4D39] text-[18px]">shopping_bag</span>
+</div>
+<div class="mt-3 text-2xl font-bold text-[#122220] tabular-nums whitespace-nowrap">₹38,400</div>
+<div class="mt-1 text-xs text-[#455956]">A2 ghee &amp; sanctuary products</div>
+</div>
+<!-- 10. Kind Value -->
+<div class="bg-white rounded-lg border border-[#CED8D3] p-5 flex flex-col justify-between">
+<div class="flex items-center justify-between gap-2">
+<span class="text-xs font-semibold uppercase tracking-wider text-[#455956]">Kind Value</span>
+<span class="material-symbols-outlined text-[#1B4965] text-[18px]">redeem</span>
+</div>
+<div class="mt-3 text-2xl font-bold text-[#122220] tabular-nums whitespace-nowrap">₹18,000</div>
+<div class="mt-1 text-xs text-[#455956]">Estimated non-cash goods</div>
+</div>
+<!-- 11. Highlighted Net Cash Flow Card -->
+<div class="bg-[#FCEAEA] rounded-lg border-2 border-[#8B1E1E]/35 p-5 flex flex-col justify-between sm:col-span-2 lg:col-span-1 xl:col-span-2">
+<div class="flex items-center justify-between gap-2">
+<span class="text-xs font-bold uppercase tracking-wider text-[#8B1E1E]">Net Cash Flow</span>
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-[#8B1E1E] text-white">Deficit</span>
+</div>
+<div class="mt-3 text-2xl sm:text-3xl font-bold text-[#8B1E1E] tabular-nums whitespace-nowrap">-₹42,500.75</div>
+<div class="mt-1 text-xs text-[#8B1E1E]/90 font-medium">Donations (₹1,23,450) minus All Expenses (₹1,65,950.75)</div>
+</div>
+</div>
+</section>
+<!-- Data Visualization Cards (Side by Side) -->
+<section aria-label="Financial Charts" class="mt-6 grid grid-cols-1 lg:grid-cols-2 gap-6">
+<!-- Left Card: Inflow vs Outflow Grouped Bar Chart -->
+<div class="bg-white rounded-lg border border-[#CED8D3] p-5 flex flex-col">
+<div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 pb-4 border-b border-[#EAEFED]">
+<div>
+<h2 class="font-display text-base font-bold text-[#122220]">Inflow vs Outflow</h2>
+<p class="text-xs text-[#455956]">Weekly cash movement (01 Nov – 23 Dec 2026)</p>
+</div>
+<!-- Legend -->
+<div class="flex items-center gap-4 text-xs font-medium text-[#122220]">
+<div class="flex items-center gap-1.5">
+<span class="w-3 h-3 rounded-sm bg-[#0E3B3E] inline-block"></span>
+<span>Inflow</span>
+</div>
+<div class="flex items-center gap-1.5">
+<span class="w-3 h-3 rounded-sm bg-[#9B5306] inline-block"></span>
+<span>Outflow</span>
+</div>
+</div>
+</div>
+<!-- Chart Container -->
+<div class="mt-5 flex-1 flex flex-col justify-end">
+<div class="flex">
+<!-- Y-Axis Labels -->
+<div class="flex flex-col justify-between text-right pr-3 text-[11px] text-[#455956] tabular-nums h-56 pb-6 select-none">
+<span>₹60,000</span>
+<span>₹40,000</span>
+<span>₹20,000</span>
+<span>₹0</span>
+</div>
+<!-- Plot Area -->
+<div class="flex-1 relative h-56 border-l border-b border-[#CED8D3]">
+<!-- Horizontal Gridlines -->
+<div class="absolute inset-x-0 top-0 border-t border-dashed border-[#EAEFED]"></div>
+<div class="absolute inset-x-0 top-1/3 border-t border-dashed border-[#EAEFED]"></div>
+<div class="absolute inset-x-0 top-2/3 border-t border-dashed border-[#EAEFED]"></div>
+<!-- Grouped Bars -->
+<div class="h-full grid grid-cols-7 gap-2 px-2 items-end pb-0">
+<!-- Nov W1 -->
+<div class="flex flex-col items-center h-full justify-end">
+<div class="w-full flex items-end justify-center gap-1 h-full">
+<div class="w-3 sm:w-4 bg-[#0E3B3E] rounded-t-sm" style="height: 36%;" title="Inflow: ₹21,600"></div>
+<div class="w-3 sm:w-4 bg-[#9B5306] rounded-t-sm" style="height: 41%;" title="Outflow: ₹24,600"></div>
+</div>
+</div>
+<!-- Nov W2 -->
+<div class="flex flex-col items-center h-full justify-end">
+<div class="w-full flex items-end justify-center gap-1 h-full">
+<div class="w-3 sm:w-4 bg-[#0E3B3E] rounded-t-sm" style="height: 45%;" title="Inflow: ₹27,000"></div>
+<div class="w-3 sm:w-4 bg-[#9B5306] rounded-t-sm" style="height: 38%;" title="Outflow: ₹22,800"></div>
+</div>
+</div>
+<!-- Nov W3 -->
+<div class="flex flex-col items-center h-full justify-end">
+<div class="w-full flex items-end justify-center gap-1 h-full">
+<div class="w-3 sm:w-4 bg-[#0E3B3E] rounded-t-sm" style="height: 29%;" title="Inflow: ₹17,400"></div>
+<div class="w-3 sm:w-4 bg-[#9B5306] rounded-t-sm" style="height: 44%;" title="Outflow: ₹26,400"></div>
+</div>
+</div>
+<!-- Nov W4 -->
+<div class="flex flex-col items-center h-full justify-end">
+<div class="w-full flex items-end justify-center gap-1 h-full">
+<div class="w-3 sm:w-4 bg-[#0E3B3E] rounded-t-sm" style="height: 33%;" title="Inflow: ₹19,800"></div>
+<div class="w-3 sm:w-4 bg-[#9B5306] rounded-t-sm" style="height: 48%;" title="Outflow: ₹28,800"></div>
+</div>
+</div>
+<!-- Dec W1 -->
+<div class="flex flex-col items-center h-full justify-end">
+<div class="w-full flex items-end justify-center gap-1 h-full">
+<div class="w-3 sm:w-4 bg-[#0E3B3E] rounded-t-sm" style="height: 31%;" title="Inflow: ₹18,600"></div>
+<div class="w-3 sm:w-4 bg-[#9B5306] rounded-t-sm" style="height: 35%;" title="Outflow: ₹21,000"></div>
+</div>
+</div>
+<!-- Dec W2 -->
+<div class="flex flex-col items-center h-full justify-end">
+<div class="w-full flex items-end justify-center gap-1 h-full">
+<div class="w-3 sm:w-4 bg-[#0E3B3E] rounded-t-sm" style="height: 22%;" title="Inflow: ₹13,200"></div>
+<div class="w-3 sm:w-4 bg-[#9B5306] rounded-t-sm" style="height: 42%;" title="Outflow: ₹25,200"></div>
+</div>
+</div>
+<!-- Dec W3 -->
+<div class="flex flex-col items-center h-full justify-end">
+<div class="w-full flex items-end justify-center gap-1 h-full">
+<div class="w-3 sm:w-4 bg-[#0E3B3E] rounded-t-sm" style="height: 40%;" title="Inflow: ₹24,000"></div>
+<div class="w-3 sm:w-4 bg-[#9B5306] rounded-t-sm" style="height: 29%;" title="Outflow: ₹17,150.75"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- X-Axis Labels -->
+<div class="flex mt-2">
+<div class="w-[52px] shrink-0"></div>
+<div class="flex-1 grid grid-cols-7 gap-2 px-2 text-center text-[11px] font-medium text-[#455956] tabular-nums">
+<span>Nov W1</span>
+<span>Nov W2</span>
+<span>Nov W3</span>
+<span>Nov W4</span>
+<span>Dec W1</span>
+<span>Dec W2</span>
+<span>Dec W3</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Card: Donation Channel Breakdown Horizontal Bar Chart -->
+<div class="bg-white rounded-lg border border-[#CED8D3] p-5 flex flex-col">
+<div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 pb-4 border-b border-[#EAEFED]">
+<div>
+<h2 class="font-display text-base font-bold text-[#122220]">Donation Channel Breakdown</h2>
+<p class="text-xs text-[#455956]">Total donations: <span class="font-semibold text-[#122220] tabular-nums">₹1,23,450</span></p>
+</div>
+<!-- Legend -->
+<div class="flex flex-wrap items-center gap-3 text-xs font-medium text-[#122220]">
+<div class="flex items-center gap-1.5">
+<span class="w-3 h-3 rounded-sm bg-[#0E3B3E] inline-block"></span>
+<span>Online</span>
+</div>
+<div class="flex items-center gap-1.5">
+<span class="w-3 h-3 rounded-sm bg-[#9B5306] inline-block"></span>
+<span>Cash</span>
+</div>
+<div class="flex items-center gap-1.5">
+<span class="w-3 h-3 rounded-sm bg-[#1B4965] inline-block"></span>
+<span>Bank</span>
+</div>
+</div>
+</div>
+<!-- Horizontal Bars -->
+<div class="mt-6 space-y-6 flex-1 flex flex-col justify-center">
+<!-- Online -->
+<div>
+<div class="flex items-center justify-between text-sm mb-1.5">
+<span class="font-semibold text-[#122220]">Online</span>
+<div class="tabular-nums">
+<span class="font-bold text-[#122220]">₹50,000</span>
+<span class="text-xs text-[#455956] ml-1.5">(40.5%)</span>
+</div>
+</div>
+<div class="w-full h-7 bg-[#EAEFED] rounded overflow-hidden">
+<div class="h-full bg-[#0E3B3E] rounded-l" style="width: 40.5%;"></div>
+</div>
+</div>
+<!-- Cash -->
+<div>
+<div class="flex items-center justify-between text-sm mb-1.5">
+<span class="font-semibold text-[#122220]">Cash</span>
+<div class="tabular-nums">
+<span class="font-bold text-[#122220]">₹42,000</span>
+<span class="text-xs text-[#455956] ml-1.5">(34.0%)</span>
+</div>
+</div>
+<div class="w-full h-7 bg-[#EAEFED] rounded overflow-hidden">
+<div class="h-full bg-[#9B5306] rounded-l" style="width: 34.0%;"></div>
+</div>
+</div>
+<!-- Bank -->
+<div>
+<div class="flex items-center justify-between text-sm mb-1.5">
+<span class="font-semibold text-[#122220]">Bank</span>
+<div class="tabular-nums">
+<span class="font-bold text-[#122220]">₹31,450</span>
+<span class="text-xs text-[#455956] ml-1.5">(25.5%)</span>
+</div>
+</div>
+<div class="w-full h-7 bg-[#EAEFED] rounded overflow-hidden">
+<div class="h-full bg-[#1B4965] rounded-l" style="width: 25.5%;"></div>
+</div>
+</div>
+</div>
+</div>
+</section>
+</div>
+</main>
+<!-- Mobile BottomNavBar (4-item quick bar) -->
+<nav aria-label="Mobile Quick Navigation" class="fixed bottom-0 left-0 w-full z-50 flex lg:hidden justify-around items-center px-2 py-1.5 bg-white border-t border-[#CED8D3]">
+<a class="flex flex-col items-center justify-center text-[#455956] px-3 py-1.5 rounded-lg hover:bg-[#EAEFED]" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="text-xs font-medium mt-0.5">Overview</span>
+</a>
+<a class="flex flex-col items-center justify-center text-[#455956] px-3 py-1.5 rounded-lg hover:bg-[#EAEFED]" href="#">
+<span class="material-symbols-outlined">pets</span>
+<span class="text-xs font-medium mt-0.5">Cows</span>
+</a>
+<a class="flex flex-col items-center justify-center text-[#455956] px-3 py-1.5 rounded-lg hover:bg-[#EAEFED]" href="#">
+<span class="material-symbols-outlined">payments</span>
+<span class="text-xs font-medium mt-0.5">Donations</span>
+</a>
+<button class="flex flex-col items-center justify-center bg-[#9B5306]/15 text-[#9B5306] rounded-lg px-3 py-1.5" id="mobile-more-btn" type="button">
+<span class="material-symbols-outlined">menu</span>
+<span class="text-xs font-medium mt-0.5">More</span>
+</button>
+</nav>
+<!-- Fixed Bottom-Right Overlay Toast -->
+<div class="hidden fixed bottom-20 lg:bottom-6 right-4 lg:right-6 z-50 bg-[#122220] text-white px-4 py-3 rounded-lg border border-[#CED8D3]/20 text-sm font-medium flex items-center gap-2.5" id="toast">
+<span class="material-symbols-outlined text-[#E4F3EC] text-[18px]">check_circle</span>
+<span id="toast-message">Date range applied.</span>
+</div>
+<script>
+    (function () {
+      const form = document.getElementById('date-range-form');
+      const exportBtn = document.getElementById('export-btn');
+      const toast = document.getElementById('toast');
+      const toastMsg = document.getElementById('toast-message');
+      let toastTimer = null;
+
+      function showToast(msg) {
+        toastMsg.textContent = msg;
+        toast.classList.remove('hidden');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toast.classList.add('hidden');
+        }, 2800);
+      }
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        const fromVal = document.getElementById('date-from').value;
+        const toVal = document.getElementById('date-to').value;
+        showToast('Applied range: ' + fromVal + ' to ' + toVal);
+      });
+
+      exportBtn.addEventListener('click', function () {
+        showToast('Preparing PDF/CSV export...');
+      });
+    })();
+  </script>
+</body></html>

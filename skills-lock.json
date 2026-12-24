@@ -72,12 +72,28 @@
       "source": "emilkowalski/skills",
       "sourceType": "github"
     },
+    "design-md": {
+      "commit": "5f0a59a4b58fd4e1eac60b95447bfb8005412902",
+      "computedHash": "3ef3ec56d64fc9eb34851b24f13bbbbef4413b8a02897b72af724215580aea3d",
+      "installMode": "copy",
+      "skillPath": "plugins/stitch-utilities/skills/design-md/SKILL.md",
+      "source": "google-labs-code/stitch-skills",
+      "sourceType": "github"
+    },
     "emil-design-eng": {
       "commit": "82d613b20ae1ef6e8c1951232d8f8edabf784f95",
       "computedHash": "04a0079d8c7ffa2223872da7ec4422608ceefa5e07b714355ed9b7000c028b3d",
       "installMode": "copy",
       "skillPath": "skills/emil-design-eng/SKILL.md",
       "source": "emilkowalski/skills",
+      "sourceType": "github"
+    },
+    "enhance-prompt": {
+      "commit": "5f0a59a4b58fd4e1eac60b95447bfb8005412902",
+      "computedHash": "db82ccce387dbe18310325d77e66d72f2d64948838dfb456103d558c58c62dbb",
+      "installMode": "copy",
+      "skillPath": "plugins/stitch-utilities/skills/enhance-prompt/SKILL.md",
+      "source": "google-labs-code/stitch-skills",
       "sourceType": "github"
     },
     "find-animation-opportunities": {
@@ -166,6 +182,46 @@
       "installMode": "copy",
       "skillPath": "skills/review-animations/SKILL.md",
       "source": "emilkowalski/skills",
+      "sourceType": "github"
+    },
+    "stitch::extract-design-md": {
+      "commit": "5f0a59a4b58fd4e1eac60b95447bfb8005412902",
+      "computedHash": "5b43a637f993ecf4bbe0193f07b5bca2caa2432e7d2aab67f68e8128e7d5dc42",
+      "installMode": "copy",
+      "skillPath": "plugins/stitch-design/skills/extract-design-md/SKILL.md",
+      "source": "google-labs-code/stitch-skills",
+      "sourceType": "github"
+    },
+    "stitch::generate-design": {
+      "commit": "5f0a59a4b58fd4e1eac60b95447bfb8005412902",
+      "computedHash": "e48dcf66c7ed002efcb4dcad21cbdabadf903b38e8b180764b358ab442fa1cb2",
+      "installMode": "copy",
+      "skillPath": "plugins/stitch-design/skills/generate-design/SKILL.md",
+      "source": "google-labs-code/stitch-skills",
+      "sourceType": "github"
+    },
+    "stitch::manage-design-system": {
+      "commit": "5f0a59a4b58fd4e1eac60b95447bfb8005412902",
+      "computedHash": "69d691b1c9b3d78e2cdc704e620e15586598ff7a31a400cbdbecc1592fc45ee1",
+      "installMode": "copy",
+      "skillPath": "plugins/stitch-design/skills/manage-design-system/SKILL.md",
+      "source": "google-labs-code/stitch-skills",
+      "sourceType": "github"
+    },
+    "stitch::upload-to-stitch": {
+      "commit": "5f0a59a4b58fd4e1eac60b95447bfb8005412902",
+      "computedHash": "6b5b6b49cffa6afab9413114a6781904b10ee66ef23a995c0a97a35d20a2598b",
+      "installMode": "copy",
+      "skillPath": "plugins/stitch-design/skills/upload-to-stitch/SKILL.md",
+      "source": "google-labs-code/stitch-skills",
+      "sourceType": "github"
+    },
+    "taste-design": {
+      "commit": "5f0a59a4b58fd4e1eac60b95447bfb8005412902",
+      "computedHash": "d101901322826f194c39909ebd8e6e1826ef454f0cbcd434578f03f32c71e5dd",
+      "installMode": "copy",
+      "skillPath": "plugins/stitch-utilities/skills/taste-design/SKILL.md",
+      "source": "google-labs-code/stitch-skills",
       "sourceType": "github"
     },
     "ui-research": {

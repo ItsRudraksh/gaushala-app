@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Cows · Gaushala Desk</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&amp;family=Public+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "primary": "#0E3B3E",
+            "background-light": "#f6f8f8",
+            "background-dark": "#131f1f",
+          },
+          fontFamily: {
+            "display": ["Public Sans"]
+          },
+          borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+        },
+      },
+    }
+  </script>
+<style>
+    body {
+      font-family: 'Public Sans', sans-serif;
+    }
+    .font-mono-id {
+      font-family: 'JetBrains Mono', monospace;
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20;
+    }
+  </style>
+</head>
+<body class="bg-background-light text-slate-900 antialiased">
+<!-- Desktop SideNavBar (248px / w-64 fixed left rail) -->
+<aside class="hidden lg:flex flex-col justify-between w-64 h-screen px-3 py-4 fixed left-0 top-0 bg-primary text-white z-40">
+<div class="flex flex-col min-h-0 flex-1">
+<!-- Brand Header -->
+<div class="px-2 pb-4 mb-2 flex items-center gap-3">
+<div class="w-9 h-9 rounded-lg bg-white/10 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-amber-400 text-xl">temple_hindu</span>
+</div>
+<div class="min-w-0">
+<div class="font-display text-lg font-bold text-white leading-tight truncate">Gaushala Desk</div>
+<div class="text-xs text-white/75 truncate">Vrindavan Dham</div>
+</div>
+</div>
+<!-- Tenant Desk <-> Platform Console Switcher -->
+<div class="px-2 mb-3">
+<button class="w-full flex items-center justify-between px-3 py-2 rounded-lg bg-white/10 hover:bg-white/15 text-xs font-semibold text-white" type="button">
+<span>Platform Console</span>
+<span class="material-symbols-outlined text-base">swap_horiz</span>
+</button>
+</div>
+<!-- Scrollable Navigation Rail -->
+<nav class="flex-1 overflow-y-auto space-y-0.5 pr-1 text-sm font-medium">
+<a class="flex items-center gap-3 px-3 py-2 rounded-r-lg text-white/80 hover:bg-white/10 hover:text-white" href="#">
+<span class="material-symbols-outlined text-[18px]">dashboard</span>
+<span>Overview</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-r-lg text-white/80 hover:bg-white/10 hover:text-white" href="#">
+<span class="material-symbols-outlined text-[18px]">temple_hindu</span>
+<span>Gaushalas</span>
+</a>
+<div class="pt-3 pb-1 px-3 text-[11px] font-semibold uppercase tracking-wider text-white/50">Operations</div>
+<a class="flex items-center gap-3 px-3 py-2 rounded-r-lg text-white font-semibold border-l-4 border-amber-500 bg-white/10" href="#">
+<span class="material-symbols-outlined text-[18px]">pets</span>
+<span>Cows</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-r-lg text-white/80 hover:bg-white/10 hover:text-white" href="#">
+<span class="material-symbols-outlined text-[18px]">inventory_2</span>
+<span>Products</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-r-lg text-white/80 hover:bg-white/10 hover:text-white" href="#">
+<span class="material-symbols-outlined text-[18px]">volunteer_activism</span>
+<span>Adoptions</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-r-lg text-white/80 hover:bg-white/10 hover:text-white" href="#">
+<span class="material-symbols-outlined text-[18px]">shopping_bag</span>
+<span>Orders</span>
+</a>
+<div class="pt-3 pb-1 px-3 text-[11px] font-semibold uppercase tracking-wider text-white/50">Finance</div>
+<a class="flex items-center gap-3 px-3 py-2 rounded-r-lg text-white/80 hover:bg-white/10 hover:text-white" href="#">
+<span class="material-symbols-outlined text-[18px]">payments</span>
+<span>Donations</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-r-lg text-white/80 hover:bg-white/10 hover:text-white" href="#">
+<span class="material-symbols-outlined text-[18px]">account_balance_wallet</span>
+<span>Cash batches</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-r-lg text-white/80 hover:bg-white/10 hover:text-white" href="#">
+<span class="material-symbols-outlined text-[18px]">redeem</span>
+<span>Kind donations</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-r-lg text-white/80 hover:bg-white/10 hover:text-white" href="#">
+<span class="material-symbols-outlined text-[18px]">receipt_long</span>
+<span>Day expenses</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-r-lg text-white/80 hover:bg-white/10 hover:text-white" href="#">
+<span class="material-symbols-outlined text-[18px]">handshake</span>
+<span>Sponsor expenses</span>
+</a>
+<div class="pt-3 pb-1 px-3 text-[11px] font-semibold uppercase tracking-wider text-white/50">Administration</div>
+<a class="flex items-center gap-3 px-3 py-2 rounded-r-lg text-white/80 hover:bg-white/10 hover:text-white" href="#">
+<span class="material-symbols-outlined text-[18px]">assessment</span>
+<span>Reports</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-r-lg text-white/80 hover:bg-white/10 hover:text-white" href="#">
+<span class="material-symbols-outlined text-[18px]">engineering</span>
+<span>Labour</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-r-lg text-white/80 hover:bg-white/10 hover:text-white" href="#">
+<span class="material-symbols-outlined text-[18px]">sms</span>
+<span>SMS log</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-r-lg text-white/80 hover:bg-white/10 hover:text-white" href="#">
+<span class="material-symbols-outlined text-[18px]">sync_alt</span>
+<span>Import / Export</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-r-lg text-white/80 hover:bg-white/10 hover:text-white" href="#">
+<span class="material-symbols-outlined text-[18px]">history</span>
+<span>Audit log</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-r-lg text-white/80 hover:bg-white/10 hover:text-white" href="#">
+<span class="material-symbols-outlined text-[18px]">group</span>
+<span>Users</span>
+</a>
+</nav>
+</div>
+<!-- Footer Links -->
+<div class="pt-3 mt-2 border-t border-white/15 space-y-1 text-xs">
+<div class="flex items-center gap-2.5 px-3 py-1.5 text-white/90">
+<span class="material-symbols-outlined text-[16px] text-amber-400">admin_panel_settings</span>
+<span class="truncate">SUPER_ADMIN · admin@gaushala.in</span>
+</div>
+<a class="flex items-center gap-2.5 px-3 py-1.5 rounded-lg text-white/75 hover:bg-white/10 hover:text-white" href="#">
+<span class="material-symbols-outlined text-[16px]">public</span>
+<span>Public web</span>
+</a>
+<a class="flex items-center gap-2.5 px-3 py-1.5 rounded-lg text-white/75 hover:bg-white/10 hover:text-white" href="#">
+<span class="material-symbols-outlined text-[16px]">logout</span>
+<span>Sign out</span>
+</a>
+</div>
+</aside>
+<!-- Mobile TopNavBar -->
+<header class="flex lg:hidden justify-between items-center w-full px-4 h-14 bg-primary text-white sticky top-0 z-40">
+<div class="flex items-center gap-2.5">
+<span class="material-symbols-outlined text-amber-400">temple_hindu</span>
+<span class="font-display text-base font-bold text-white">Gaushala Desk</span>
+</div>
+<div class="flex items-center gap-2">
+<button aria-label="Refresh" class="p-2 rounded-lg text-white/90 hover:bg-white/10" type="button">
+<span class="material-symbols-outlined text-xl">refresh</span>
+</button>
+<button aria-label="Menu" class="p-2 rounded-lg text-white/90 hover:bg-white/10" type="button">
+<span class="material-symbols-outlined text-xl">menu</span>
+</button>
+</div>
+</header>
+<!-- Main Workspace -->
+<main class="lg:ml-64 min-h-screen pb-20 lg:pb-8">
+<div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-5">
+<!-- Page Header -->
+<div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+<div>
+<h1 class="text-2xl font-bold text-slate-900 tracking-tight">Cows</h1>
+<p class="text-sm text-slate-600 mt-0.5">Sanctuary registry, health records, and daily care updates</p>
+</div>
+<button class="inline-flex items-center justify-center gap-2 px-4 py-2.5 min-h-[44px] rounded-lg bg-amber-700 hover:bg-amber-800 text-white text-sm font-semibold shadow-sm" onclick="openRegisterTab()" type="button">
+<span class="material-symbols-outlined text-lg">add</span>
+<span>+ Register cow</span>
+</button>
+</div>
+<!-- Filter Toolbar -->
+<div class="bg-white rounded-xl border border-slate-200 p-3.5 shadow-sm flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+<!-- Search Input -->
+<div class="relative flex-1 max-w-md">
+<span class="material-symbols-outlined text-slate-400 text-lg absolute left-3 top-1/2 -translate-y-1/2">search</span>
+<input class="w-full pl-9 pr-3 py-2 text-base sm:text-sm rounded-lg border border-slate-300 bg-white text-slate-900 placeholder:text-slate-400 focus:border-primary focus:ring-primary" id="cowSearch" placeholder="Search cows by name, ID, or breed..." type="text"/>
+</div>
+<div class="flex flex-wrap items-center gap-2.5">
+<!-- Status Chips -->
+<div aria-label="Filter by status" class="flex items-center gap-1.5" role="group">
+<button class="status-chip px-3 py-1.5 rounded-full text-xs font-semibold bg-primary text-white tabular-nums" data-status="all" type="button">All 15</button>
+<button class="status-chip px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 tabular-nums" data-status="Available" type="button">Available 9</button>
+<button class="status-chip px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 tabular-nums" data-status="Adopted" type="button">Adopted 6</button>
+</div>
+<!-- Gaushala Select -->
+<select class="text-base sm:text-sm rounded-lg border border-slate-300 bg-white text-slate-800 py-1.5 pl-3 pr-8 focus:border-primary focus:ring-primary" id="gaushalaFilter">
+<option value="all">All Gaushalas</option>
+<option value="Vrindavan Main">Vrindavan Main</option>
+<option value="Govardhan Kendra">Govardhan Kendra</option>
+<option value="Barsana Sanctuary">Barsana Sanctuary</option>
+</select>
+</div>
+</div>
+<!-- Two-Column Workspace (60% Left Table / 40% Right Tabbed Panel) -->
+<div class="grid grid-cols-1 gap-5 items-start">
+<!-- Left Column (60% -> 7 cols on xl) -->
+<section class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead class="bg-primary text-white text-xs uppercase tracking-wider sticky top-0 z-10">
+<tr>
+<th class="py-3 px-4 font-semibold">Cow</th>
+<th class="py-3 px-3 font-semibold">Breed</th>
+<th class="py-3 px-3 font-semibold">Age</th>
+<th class="py-3 px-3 font-semibold">Status</th>
+<th class="py-3 px-3 font-semibold">Gaushala</th>
+<th class="py-3 px-4 font-semibold text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-slate-200 text-sm" id="cowsTableBody">
+<!-- Row 1 -->
+<tr class="cow-row hover:bg-slate-50/80" data-breed="Gir" data-gaushala="Vrindavan Main" data-id="COW-0142" data-name="Ganga" data-status="Available">
+<td class="py-3 px-4">
+<div class="flex items-center gap-3">
+<img class="w-10 h-10 rounded-lg object-cover border border-slate-200 shrink-0 bg-slate-100" data-alt="A serene light-mode documentary photograph of a healthy Indian Gir cow named Ganga with curved horns and warm reddish-brown coat standing calmly in a clean sunlit Vrindavan sanctuary courtyard, soft natural daylight, crisp civic registry aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAAHL0sNeFhZYWg5010bE4OfRmlKfcQwy8LPEESo46YWCMoI5U5bvUq58ZvFZ4oA-a9L_jrx4gXhLOQeDatbQlkXwjmF7F5PnjHfLTU39w6jp3ov-zVvJ1pGqTK8uIsNfX0Q0i5FPdCXB9CFCY3M6Oowi-oPUh3IBGD2LIQ9YIGpweAsKvHwpU-Rg1sgISfswssNcAd4ab3x3mXDquyIAvr-NUv_ynU93jgFtVhs1UyCZ43jT76yxeK7_f7RwM0vg"/>
+<div>
+<div class="font-semibold text-slate-900">Ganga</div>
+<div class="font-mono-id text-xs text-slate-500 tabular-nums">COW-0142</div>
+</div>
+</div>
+</td>
+<td class="py-3 px-3 text-slate-700">Gir</td>
+<td class="py-3 px-3 text-slate-700 tabular-nums">5y</td>
+<td class="py-3 px-3">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200 whitespace-nowrap">
+<span>●</span> Available
+                    </span>
+</td>
+<td class="py-3 px-3 text-slate-700">Vrindavan Main</td>
+<td class="py-3 px-4 text-right whitespace-nowrap">
+<div class="inline-flex items-center gap-2 text-xs font-semibold">
+<button class="text-primary hover:underline" onclick="editCow('Ganga', 'COW-0142', 'Gir', '5', 'Available', 'Vrindavan Main')" type="button">Edit</button>
+<span class="text-slate-300">|</span>
+<button class="text-amber-700 hover:underline" onclick="selectForCare('Ganga (COW-0142)')" type="button">Care Log</button>
+<span class="text-slate-300">|</span>
+<button class="text-red-700 hover:underline" onclick="toggleDelete(this)" type="button">Delete</button>
+</div>
+</td>
+</tr>
+<!-- Row 2 (Inline 2-step delete active example) -->
+<tr class="cow-row hover:bg-slate-50/80 bg-red-50/30" data-breed="Sahiwal" data-gaushala="Govardhan Kendra" data-id="COW-0138" data-name="Nandini" data-status="Adopted">
+<td class="py-3 px-4">
+<div class="flex items-center gap-3">
+<img class="w-10 h-10 rounded-lg object-cover border border-slate-200 shrink-0 bg-slate-100" data-alt="A calm light-mode portrait of a Sahiwal cow named Nandini with deep ochre-brown coat resting beside a clean stone feeding trough in Govardhan Kendra sanctuary, soft morning light, clean documentary photography." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBme1FRb6-G6Dv0W66K63XnJWge5bedkuxek1GKy_uw89uReEhjRLPYwfUnDV8Lb6GAs6r5Y3O_Hrqq5g9BoIAY0LVQkGkFtIrkq-9LxyAG4YJcHAhjL372dk-Qy25-5CeCgdWTG4cmKewm4nwyHJ3jy6-0KJ9MpAjULnEnEjI0cs5ZiySyLbhsUCpU3MzouvY_rSEqrrzcATQqfaCoCLrB6zNBtgTFPZRmYmoQ3x9V8_dy8aBw55m6QLaROptBNQ"/>
+<div>
+<div class="font-semibold text-slate-900">Nandini</div>
+<div class="font-mono-id text-xs text-slate-500 tabular-nums">COW-0138</div>
+</div>
+</div>
+</td>
+<td class="py-3 px-3 text-slate-700">Sahiwal</td>
+<td class="py-3 px-3 text-slate-700 tabular-nums">7y</td>
+<td class="py-3 px-3">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-amber-50 text-amber-800 border border-amber-200 whitespace-nowrap">
+<span>◐</span> Adopted
+                    </span>
+</td>
+<td class="py-3 px-3 text-slate-700">Govardhan Kendra</td>
+<td class="py-3 px-4 text-right whitespace-nowrap">
+<div class="inline-flex items-center gap-2 text-xs font-semibold">
+<button class="text-primary hover:underline" onclick="editCow('Nandini', 'COW-0138', 'Sahiwal', '7', 'Adopted', 'Govardhan Kendra')" type="button">Edit</button>
+<span class="text-slate-300">|</span>
+<button class="text-amber-700 hover:underline" onclick="selectForCare('Nandini (COW-0138)')" type="button">Care Log</button>
+<span class="text-slate-300">|</span>
+<span class="inline-flex items-center gap-1 text-red-700">
+<span>Confirm?</span>
+<button class="underline font-bold" onclick="confirmDelete(this)" type="button">Yes</button>
+<span>/</span>
+<button class="underline text-slate-600" onclick="cancelDelete(this)" type="button">No</button>
+</span>
+</div>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="cow-row hover:bg-slate-50/80" data-breed="Tharparkar" data-gaushala="Vrindavan Main" data-id="COW-0135" data-name="Kamdhenu" data-status="Available">
+<td class="py-3 px-4">
+<div class="flex items-center gap-3">
+<img class="w-10 h-10 rounded-lg object-cover border border-slate-200 shrink-0 bg-slate-100" data-alt="A bright light-mode photograph of a white-grey Tharparkar cow named Kamdhenu standing in a shaded neem-tree enclosure at Vrindavan Main sanctuary, gentle expression, crisp civic registry style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCb9bihMkTwb9cDRgZn3ix02RHfhUDJfaV2QZJ19rqFwT00XkVYX1qjw8TBdR6y9DljX_3HqPB9495IjoFLpbe92OADDmiCzncBsO8E_869tZ9QSd-7k4Jhi9dxORYgsUZ5B5ZLyl1oa1zr1IN21aqcIbONbINJ53R904cQTFtfQC8Wk4qOnz086qUjqH1lVg3Jt-jnBz6M7yVSrbYHdKxghpCcrtZ77HgnlLgbY3RVFifz7tnEwKFJvs_4OHJ2kQ"/>
+<div>
+<div class="font-semibold text-slate-900">Kamdhenu</div>
+<div class="font-mono-id text-xs text-slate-500 tabular-nums">COW-0135</div>
+</div>
+</div>
+</td>
+<td class="py-3 px-3 text-slate-700">Tharparkar</td>
+<td class="py-3 px-3 text-slate-500 tabular-nums">—</td>
+<td class="py-3 px-3">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200 whitespace-nowrap">
+<span>●</span> Available
+                    </span>
+</td>
+<td class="py-3 px-3 text-slate-700">Vrindavan Main</td>
+<td class="py-3 px-4 text-right whitespace-nowrap">
+<div class="inline-flex items-center gap-2 text-xs font-semibold">
+<button class="text-primary hover:underline" onclick="editCow('Kamdhenu', 'COW-0135', 'Tharparkar', '', 'Available', 'Vrindavan Main')" type="button">Edit</button>
+<span class="text-slate-300">|</span>
+<button class="text-amber-700 hover:underline" onclick="selectForCare('Kamdhenu (COW-0135)')" type="button">Care Log</button>
+<span class="text-slate-300">|</span>
+<button class="text-red-700 hover:underline" onclick="toggleDelete(this)" type="button">Delete</button>
+</div>
+</td>
+</tr>
+<!-- Row 4 -->
+<tr class="cow-row hover:bg-slate-50/80" data-breed="Kankrej" data-gaushala="Barsana Sanctuary" data-id="COW-0129" data-name="Radha" data-status="Available">
+<td class="py-3 px-4">
+<div class="flex items-center gap-3">
+<img class="w-10 h-10 rounded-lg object-cover border border-slate-200 shrink-0 bg-slate-100" data-alt="A dignified light-mode photograph of a silver-grey Kankrej cow named Radha with lyre-shaped horns standing in a clean Barsana Sanctuary paddock, soft natural daylight." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDMLJfKdh_cXm_kgCFB5BWTzY2hTu9uKZ7BTMnWElLwalrCyLKT5ZqR0mY4bDnfgisSgUDu8-ms9Snq4qdj99AFSjfRDOCPzkHDteT85YlLQctF3LUeKjoh6kzlpjSIUlKIcFlLH09b4PYcVVXbA8f_pOumQAJfuyJsQtL1j1zMxrdovpskrSzInW2u7xRqYbCqgonId_RPi7F6_rgIYDsEDqKjnKHK_2V12OJM-uAfa7iEmShfRy0iuFvHGxnlNg"/>
+<div>
+<div class="font-semibold text-slate-900">Radha</div>
+<div class="font-mono-id text-xs text-slate-500 tabular-nums">COW-0129</div>
+</div>
+</div>
+</td>
+<td class="py-3 px-3 text-slate-700">Kankrej</td>
+<td class="py-3 px-3 text-slate-700 tabular-nums">4y</td>
+<td class="py-3 px-3">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200 whitespace-nowrap">
+<span>●</span> Available
+                    </span>
+</td>
+<td class="py-3 px-3 text-slate-700">Barsana Sanctuary</td>
+<td class="py-3 px-4 text-right whitespace-nowrap">
+<div class="inline-flex items-center gap-2 text-xs font-semibold">
+<button class="text-primary hover:underline" onclick="editCow('Radha', 'COW-0129', 'Kankrej', '4', 'Available', 'Barsana Sanctuary')" type="button">Edit</button>
+<span class="text-slate-300">|</span>
+<button class="text-amber-700 hover:underline" onclick="selectForCare('Radha (COW-0129)')" type="button">Care Log</button>
+<span class="text-slate-300">|</span>
+<button class="text-red-700 hover:underline" onclick="toggleDelete(this)" type="button">Delete</button>
+</div>
+</td>
+</tr>
+<!-- Row 5 -->
+<tr class="cow-row hover:bg-slate-50/80" data-breed="Red Sindhi" data-gaushala="Vrindavan Main" data-id="COW-0124" data-name="Surabhi" data-status="Adopted">
+<td class="py-3 px-4">
+<div class="flex items-center gap-3">
+<img class="w-10 h-10 rounded-lg object-cover border border-slate-200 shrink-0 bg-slate-100" data-alt="A warm light-mode photograph of a Red Sindhi cow named Surabhi with rich mahogany coat standing peacefully in a sunlit Vrindavan sanctuary yard, clean documentary style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBfkyRnfkn8dA97P3vIm3bKyPZzW6o93bcJZ98uyeZoN09wOgRcG9QkKSDPuEjRNVsw5MxKEmaYbb4Wkkn1VtXQ6v2dLuH3maZrQUo5I9dSdVKuQ7Rywz3X7R2HfaBQ6fSYZVsTpi6kNXiXedxYppiuXLecNfXRZ2irihbFpXp8xObsXFVmU31s8Z0mews8oIPDa1os3B5hCLpnpJqAE78bcPrsdO9Au8ckDqWFGQ3HmOW6mkvX-ZgFvPCmn9PlRw"/>
+<div>
+<div class="font-semibold text-slate-900">Surabhi</div>
+<div class="font-mono-id text-xs text-slate-500 tabular-nums">COW-0124</div>
+</div>
+</div>
+</td>
+<td class="py-3 px-3 text-slate-700">Red Sindhi</td>
+<td class="py-3 px-3 text-slate-700 tabular-nums">6y</td>
+<td class="py-3 px-3">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-amber-50 text-amber-800 border border-amber-200 whitespace-nowrap">
+<span>◐</span> Adopted
+                    </span>
+</td>
+<td class="py-3 px-3 text-slate-700">Vrindavan Main</td>
+<td class="py-3 px-4 text-right whitespace-nowrap">
+<div class="inline-flex items-center gap-2 text-xs font-semibold">
+<button class="text-primary hover:underline" onclick="editCow('Surabhi', 'COW-0124', 'Red Sindhi', '6', 'Adopted', 'Vrindavan Main')" type="button">Edit</button>
+<span class="text-slate-300">|</span>
+<button class="text-amber-700 hover:underline" onclick="selectForCare('Surabhi (COW-0124)')" type="button">Care Log</button>
+<span class="text-slate-300">|</span>
+<button class="text-red-700 hover:underline" onclick="toggleDelete(this)" type="button">Delete</button>
+</div>
+</td>
+</tr>
+<!-- Row 6 -->
+<tr class="cow-row hover:bg-slate-50/80" data-breed="Gir" data-gaushala="Govardhan Kendra" data-id="COW-0119" data-name="Tulsi" data-status="Available">
+<td class="py-3 px-4">
+<div class="flex items-center gap-3">
+<img class="w-10 h-10 rounded-lg object-cover border border-slate-200 shrink-0 bg-slate-100" data-alt="A gentle light-mode photograph of a young Gir cow named Tulsi with speckled white and chestnut coat in a clean Govardhan Kendra shelter, soft morning light." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC0h3_apfZqB42oXxvsmzU46GL0oCRBywgtsesujYrT_y4wv4VUDZfhfwsBMR5lcm_n-fzFvn-i-B-t0BGIfhVXvkesEqzMJBXB-4nOotLdnnPY_5SXJyhPYV6JJaDp9Sx-CUyYzD2hVDqFi2mR1HGUDhzLjfohu6mdd7Fr-H_qcEv9AiW_0nHIFzEwCxbz9nuHK50zz0IOZMb-7qGAXaWDUkd-zc42h8E-qxA3hk3WnPHCfiO4H3UHG9G13jAmOg"/>
+<div>
+<div class="font-semibold text-slate-900">Tulsi</div>
+<div class="font-mono-id text-xs text-slate-500 tabular-nums">COW-0119</div>
+</div>
+</div>
+</td>
+<td class="py-3 px-3 text-slate-700">Gir</td>
+<td class="py-3 px-3 text-slate-700 tabular-nums">3y</td>
+<td class="py-3 px-3">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200 whitespace-nowrap">
+<span>●</span> Available
+                    </span>
+</td>
+<td class="py-3 px-3 text-slate-700">Govardhan Kendra</td>
+<td class="py-3 px-4 text-right whitespace-nowrap">
+<div class="inline-flex items-center gap-2 text-xs font-semibold">
+<button class="text-primary hover:underline" onclick="editCow('Tulsi', 'COW-0119', 'Gir', '3', 'Available', 'Govardhan Kendra')" type="button">Edit</button>
+<span class="text-slate-300">|</span>
+<button class="text-amber-700 hover:underline" onclick="selectForCare('Tulsi (COW-0119)')" type="button">Care Log</button>
+<span class="text-slate-300">|</span>
+<button class="text-red-700 hover:underline" onclick="toggleDelete(this)" type="button">Delete</button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Pagination Footer -->
+<div class="px-4 py-3 bg-slate-50 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3 text-xs text-slate-600 tabular-nums">
+<div>Showing 1–6 of 15 cows</div>
+<div class="flex items-center gap-3">
+<select class="text-xs rounded-md border border-slate-300 bg-white text-slate-700 py-1 pl-2 pr-6 focus:border-primary focus:ring-primary">
+<option selected="">25 / page</option>
+<option>50 / page</option>
+</select>
+<div class="inline-flex items-center gap-1">
+<button class="px-2.5 py-1 rounded border border-slate-200 bg-white text-slate-400 cursor-not-allowed" disabled="" type="button">Prev</button>
+<button class="px-2.5 py-1 rounded border border-slate-300 bg-white text-slate-700 hover:bg-slate-100 font-medium" type="button">Next</button>
+</div>
+</div>
+</div>
+</section>
+<!-- Right Column (40% -> 5 cols on xl) -->
+<section class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+<!-- Tabs -->
+<div class="flex border-b border-slate-200 bg-slate-50/60">
+<button class="flex-1 py-3 px-4 text-sm font-semibold text-slate-600 hover:text-slate-900 border-b-2 border-transparent" id="tabRegister" onclick="switchTab('register')" type="button">
+              Register / Edit cow
+            </button>
+<button class="flex-1 py-3 px-4 text-sm font-semibold text-amber-800 border-b-2 border-amber-700 bg-white" id="tabCare" onclick="switchTab('care')" type="button">
+              Post care update
+            </button>
+</div>
+<!-- Panel 1: Post care update (Active by default) -->
+<form class="p-5 space-y-4" id="panelCare" onsubmit="handleCareSubmit(event)">
+<div>
+<label class="block text-xs font-semibold text-slate-700 mb-1.5" for="careCowSelect">Cow</label>
+<select class="w-full text-base sm:text-sm rounded-lg border border-slate-300 bg-white text-slate-900 py-2 px-3 focus:border-primary focus:ring-primary" id="careCowSelect">
+<option selected="" value="Ganga (COW-0142)">Ganga (COW-0142)</option>
+<option value="Nandini (COW-0138)">Nandini (COW-0138)</option>
+<option value="Kamdhenu (COW-0135)">Kamdhenu (COW-0135)</option>
+<option value="Radha (COW-0129)">Radha (COW-0129)</option>
+<option value="Surabhi (COW-0124)">Surabhi (COW-0124)</option>
+<option value="Tulsi (COW-0119)">Tulsi (COW-0119)</option>
+</select>
+</div>
+<div>
+<label class="block text-xs font-semibold text-slate-700 mb-1.5" for="careCategorySelect">Category</label>
+<select class="w-full text-base sm:text-sm rounded-lg border border-slate-300 bg-white text-slate-900 py-2 px-3 focus:border-primary focus:ring-primary" id="careCategorySelect">
+<option selected="" value="health">health</option>
+<option value="feeding">feeding</option>
+<option value="activity">activity</option>
+<option value="other">other</option>
+</select>
+</div>
+<div>
+<label class="block text-xs font-semibold text-slate-700 mb-1.5" for="careTitleInput">Title</label>
+<input class="w-full text-base sm:text-sm rounded-lg border border-slate-300 bg-white text-slate-900 placeholder:text-slate-400 py-2 px-3 focus:border-primary focus:ring-primary" id="careTitleInput" placeholder="e.g., Morning veterinary checkup completed" required="" type="text"/>
+</div>
+<div>
+<label class="block text-xs font-semibold text-slate-700 mb-1.5" for="careBodyTextarea">Body</label>
+<textarea class="w-full text-base sm:text-sm rounded-lg border border-slate-300 bg-white text-slate-900 placeholder:text-slate-400 py-2 px-3 focus:border-primary focus:ring-primary resize-none overflow-hidden" id="careBodyTextarea" oninput="this.style.height='auto';this.style.height=this.scrollHeight+'px';" placeholder="Record observations, diet adjustments, or medication notes..." required="" rows="4"></textarea>
+</div>
+<div class="pt-1 flex justify-end">
+<button class="inline-flex items-center justify-center gap-2 px-5 py-2.5 min-h-[44px] rounded-lg bg-amber-700 hover:bg-amber-800 text-white text-sm font-semibold shadow-sm" type="submit">
+<span class="material-symbols-outlined text-lg">post_add</span>
+<span>Post update</span>
+</button>
+</div>
+</form>
+<!-- Panel 2: Register / Edit cow (Hidden by default) -->
+<form class="p-5 space-y-4 hidden" id="panelRegister" onsubmit="handleRegisterSubmit(event)">
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+<div>
+<label class="block text-xs font-semibold text-slate-700 mb-1.5" for="cowNameInput">Cow name</label>
+<input class="w-full text-base sm:text-sm rounded-lg border border-slate-300 bg-white text-slate-900 py-2 px-3 focus:border-primary focus:ring-primary" id="cowNameInput" placeholder="e.g., Ganga" required="" type="text"/>
+</div>
+<div>
+<label class="block text-xs font-semibold text-slate-700 mb-1.5" for="cowIdInput">Tag ID</label>
+<input class="w-full font-mono-id text-base sm:text-sm rounded-lg border border-slate-300 bg-white text-slate-900 py-2 px-3 focus:border-primary focus:ring-primary" id="cowIdInput" placeholder="e.g., COW-0143" required="" type="text"/>
+</div>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+<div>
+<label class="block text-xs font-semibold text-slate-700 mb-1.5" for="cowBreedInput">Breed</label>
+<input class="w-full text-base sm:text-sm rounded-lg border border-slate-300 bg-white text-slate-900 py-2 px-3 focus:border-primary focus:ring-primary" id="cowBreedInput" placeholder="e.g., Gir" required="" type="text"/>
+</div>
+<div>
+<label class="block text-xs font-semibold text-slate-700 mb-1.5" for="cowAgeInput">Age (years)</label>
+<input class="w-full text-base sm:text-sm rounded-lg border border-slate-300 bg-white text-slate-900 py-2 px-3 focus:border-primary focus:ring-primary tabular-nums" id="cowAgeInput" min="0" placeholder="Leave blank if unknown" type="number"/>
+</div>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+<div>
+<label class="block text-xs font-semibold text-slate-700 mb-1.5" for="cowStatusSelect">Status</label>
+<select class="w-full text-base sm:text-sm rounded-lg border border-slate-300 bg-white text-slate-900 py-2 px-3 focus:border-primary focus:ring-primary" id="cowStatusSelect">
+<option value="Available">Available</option>
+<option value="Adopted">Adopted</option>
+</select>
+</div>
+<div>
+<label class="block text-xs font-semibold text-slate-700 mb-1.5" for="cowGaushalaSelect">Gaushala</label>
+<select class="w-full text-base sm:text-sm rounded-lg border border-slate-300 bg-white text-slate-900 py-2 px-3 focus:border-primary focus:ring-primary" id="cowGaushalaSelect">
+<option value="Vrindavan Main">Vrindavan Main</option>
+<option value="Govardhan Kendra">Govardhan Kendra</option>
+<option value="Barsana Sanctuary">Barsana Sanctuary</option>
+</select>
+</div>
+</div>
+<div class="pt-1 flex justify-end gap-2">
+<button class="px-4 py-2.5 min-h-[44px] rounded-lg border border-slate-300 bg-white text-slate-700 text-sm font-semibold hover:bg-slate-50" onclick="resetRegisterForm()" type="button">
+                Clear
+              </button>
+<button class="inline-flex items-center justify-center gap-2 px-5 py-2.5 min-h-[44px] rounded-lg bg-amber-700 hover:bg-amber-800 text-white text-sm font-semibold shadow-sm" type="submit">
+<span class="material-symbols-outlined text-lg">save</span>
+<span>Save cow</span>
+</button>
+</div>
+</form>
+</section>
+</div>
+</div>
+</main>
+<!-- Mobile BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex lg:hidden justify-around items-center px-2 py-1.5 bg-white border-t border-slate-200">
+<a class="flex flex-col items-center justify-center text-slate-600 px-3 py-1.5 text-xs font-medium" href="#">
+<span class="material-symbols-outlined text-xl">dashboard</span>
+<span>Overview</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-amber-50 text-amber-800 rounded-lg px-3 py-1.5 text-xs font-semibold" href="#">
+<span class="material-symbols-outlined text-xl">pets</span>
+<span>Cows</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-600 px-3 py-1.5 text-xs font-medium" href="#">
+<span class="material-symbols-outlined text-xl">payments</span>
+<span>Donations</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-600 px-3 py-1.5 text-xs font-medium" href="#">
+<span class="material-symbols-outlined text-xl">menu</span>
+<span>More</span>
+</a>
+</nav>
+<!-- Fixed Bottom-Right Overlay Toast -->
+<div class="fixed bottom-5 right-5 z-50 hidden items-center gap-2.5 px-4 py-3 rounded-lg bg-primary text-white text-sm font-medium shadow-lg" id="toast">
+<span class="material-symbols-outlined text-emerald-300 text-lg">check_circle</span>
+<span id="toastMessage">Care update posted.</span>
+</div>
+<script>
+    function switchTab(tab) {
+      const tabRegister = document.getElementById('tabRegister');
+      const tabCare = document.getElementById('tabCare');
+      const panelRegister = document.getElementById('panelRegister');
+      const panelCare = document.getElementById('panelCare');
+
+      if (tab === 'register') {
+        tabRegister.className = 'flex-1 py-3 px-4 text-sm font-semibold text-amber-800 border-b-2 border-amber-700 bg-white';
+        tabCare.className = 'flex-1 py-3 px-4 text-sm font-semibold text-slate-600 hover:text-slate-900 border-b-2 border-transparent';
+        panelRegister.classList.remove('hidden');
+        panelCare.classList.add('hidden');
+      } else {
+        tabCare.className = 'flex-1 py-3 px-4 text-sm font-semibold text-amber-800 border-b-2 border-amber-700 bg-white';
+        tabRegister.className = 'flex-1 py-3 px-4 text-sm font-semibold text-slate-600 hover:text-slate-900 border-b-2 border-transparent';
+        panelCare.classList.remove('hidden');
+        panelRegister.classList.add('hidden');
+      }
+    }
+
+    function openRegisterTab() {
+      resetRegisterForm();
+      switchTab('register');
+      document.getElementById('cowNameInput').focus();
+    }
+
+    function resetRegisterForm() {
+      document.getElementById('panelRegister').reset();
+    }
+
+    function editCow(name, id, breed, age, status, gaushala) {
+      switchTab('register');
+      document.getElementById('cowNameInput').value = name;
+      document.getElementById('cowIdInput').value = id;
+      document.getElementById('cowBreedInput').value = breed;
+      document.getElementById('cowAgeInput').value = age;
+      document.getElementById('cowStatusSelect').value = status;
+      document.getElementById('cowGaushalaSelect').value = gaushala;
+    }
+
+    function selectForCare(cowLabel) {
+      switchTab('care');
+      document.getElementById('careCowSelect').value = cowLabel;
+      document.getElementById('careTitleInput').focus();
+    }
+
+    function toggleDelete(btn) {
+      const container = btn.parentElement;
+      const confirmSpan = document.createElement('span');
+      confirmSpan.className = 'inline-flex items-center gap-1 text-red-700';
+      confirmSpan.innerHTML = '<span>Confirm?</span> <button type="button" onclick="confirmDelete(this)" class="underline font-bold">Yes</button> <span>/</span> <button type="button" onclick="cancelDelete(this)" class="underline text-slate-600">No</button>';
+      container.replaceChild(confirmSpan, btn);
+    }
+
+    function cancelDelete(btn) {
+      const confirmSpan = btn.parentElement;
+      const container = confirmSpan.parentElement;
+      const deleteBtn = document.createElement('button');
+      deleteBtn.type = 'button';
+      deleteBtn.className = 'text-red-700 hover:underline';
+      deleteBtn.textContent = 'Delete';
+      deleteBtn.onclick = function() { toggleDelete(this); };
+      container.replaceChild(deleteBtn, confirmSpan);
+    }
+
+    function confirmDelete(btn) {
+      const row = btn.closest('tr');
+      const name = row.getAttribute('data-name');
+      row.remove();
+      showToast(name + ' removed from registry.');
+    }
+
+    function handleCareSubmit(e) {
+      e.preventDefault();
+      const cow = document.getElementById('careCowSelect').value;
+      showToast('Care update posted for ' + cow + '.');
+      document.getElementById('careTitleInput').value = '';
+      document.getElementById('careBodyTextarea').value = '';
+      document.getElementById('careBodyTextarea').style.height = 'auto';
+    }
+
+    function handleRegisterSubmit(e) {
+      e.preventDefault();
+      const name = document.getElementById('cowNameInput').value;
+      showToast('Saved cow record: ' + name + '.');
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toastMessage').textContent = msg;
+      toast.classList.remove('hidden');
+      toast.classList.add('flex');
+      setTimeout(() => {
+        toast.classList.add('hidden');
+        toast.classList.remove('flex');
+      }, 3000);
+    }
+
+    // Filter logic
+    let activeStatus = 'all';
+    const searchInput = document.getElementById('cowSearch');
+    const gaushalaFilter = document.getElementById('gaushalaFilter');
+    const statusChips = document.querySelectorAll('.status-chip');
+
+    function applyFilters() {
+      const q = searchInput.value.trim().toLowerCase();
+      const g = gaushalaFilter.value;
+      document.querySelectorAll('.cow-row').forEach(row => {
+        const name = row.dataset.name.toLowerCase();
+        const id = row.dataset.id.toLowerCase();
+        const breed = row.dataset.breed.toLowerCase();
+        const status = row.dataset.status;
+        const gaushala = row.dataset.gaushala;
+
+        const matchesSearch = !q || name.includes(q) || id.includes(q) || breed.includes(q);
+        const matchesStatus = activeStatus === 'all' || status === activeStatus;
+        const matchesGaushala = g === 'all' || gaushala === g;
+
+        row.style.display = (matchesSearch && matchesStatus && matchesGaushala) ? '' : 'none';
+      });
+    }
+
+    searchInput.addEventListener('input', applyFilters);
+    gaushalaFilter.addEventListener('change', applyFilters);
+
+    statusChips.forEach(chip => {
+      chip.addEventListener('click', () => {
+        activeStatus = chip.dataset.status;
+        statusChips.forEach(c => {
+          c.className = 'status-chip px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 tabular-nums';
+        });
+        chip.className = 'status-chip px-3 py-1.5 rounded-full text-xs font-semibold bg-primary text-white tabular-nums';
+        applyFilters();
+      });
+    });
+  </script>
+</body></html>

@@ -1,0 +1,656 @@
+﻿{
+  "$schema": "https://www.designtokens.org/schemas/2025.10/format.json",
+  "$description": "Single-theme light-mode design system uniting a high-trust multi-Gaushala public seva/adoption/shop portal (Persuade) with a sunlit, daylight-legible multi-tenant operator desk and platform console (Operate). English only. WCAG 2.1 AA verified.",
+  "color": {
+    "$type": "color",
+    "primary": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.055,
+          0.231,
+          0.243
+        ],
+        "hex": "#0e3b3e"
+      }
+    },
+    "primary-hover": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.039,
+          0.173,
+          0.18
+        ],
+        "hex": "#0a2c2e"
+      }
+    },
+    "primary-container": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.118,
+          0.357,
+          0.275
+        ],
+        "hex": "#1e5b46"
+      }
+    },
+    "on-primary": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          1,
+          1,
+          1
+        ],
+        "hex": "#ffffff"
+      }
+    },
+    "on-primary-muted": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.796,
+          0.878,
+          0.863
+        ],
+        "hex": "#cbe0dc"
+      }
+    },
+    "accent": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.608,
+          0.325,
+          0.024
+        ],
+        "hex": "#9b5306"
+      }
+    },
+    "accent-hover": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.494,
+          0.259,
+          0.016
+        ],
+        "hex": "#7e4204"
+      }
+    },
+    "accent-text": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.557,
+          0.294,
+          0.02
+        ],
+        "hex": "#8e4b05"
+      }
+    },
+    "accent-surface": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.992,
+          0.953,
+          0.902
+        ],
+        "hex": "#fdf3e6"
+      }
+    },
+    "accent-on-surface": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.435,
+          0.227,
+          0.012
+        ],
+        "hex": "#6f3a03"
+      }
+    },
+    "on-accent": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          1,
+          1,
+          1
+        ],
+        "hex": "#ffffff"
+      }
+    },
+    "surface": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.957,
+          0.969,
+          0.961
+        ],
+        "hex": "#f4f7f5"
+      }
+    },
+    "surface-card": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          1,
+          1,
+          1
+        ],
+        "hex": "#ffffff"
+      }
+    },
+    "surface-subtle": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.918,
+          0.937,
+          0.929
+        ],
+        "hex": "#eaefed"
+      }
+    },
+    "surface-header-dark": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.102,
+          0.2,
+          0.2
+        ],
+        "hex": "#1a3333"
+      }
+    },
+    "on-surface": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.071,
+          0.133,
+          0.125
+        ],
+        "hex": "#122220"
+      }
+    },
+    "on-surface-muted": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.271,
+          0.349,
+          0.337
+        ],
+        "hex": "#455956"
+      }
+    },
+    "border": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.808,
+          0.847,
+          0.827
+        ],
+        "hex": "#ced8d3"
+      }
+    },
+    "border-strong": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.624,
+          0.698,
+          0.667
+        ],
+        "hex": "#9fb2aa"
+      }
+    },
+    "status-ok": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.059,
+          0.302,
+          0.224
+        ],
+        "hex": "#0f4d39"
+      }
+    },
+    "status-ok-bg": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.894,
+          0.953,
+          0.925
+        ],
+        "hex": "#e4f3ec"
+      }
+    },
+    "status-warn": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.478,
+          0.278,
+          0
+        ],
+        "hex": "#7a4700"
+      }
+    },
+    "status-warn-bg": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.992,
+          0.945,
+          0.863
+        ],
+        "hex": "#fdf1dc"
+      }
+    },
+    "status-danger": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.545,
+          0.118,
+          0.118
+        ],
+        "hex": "#8b1e1e"
+      }
+    },
+    "status-danger-solid": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.62,
+          0.133,
+          0.133
+        ],
+        "hex": "#9e2222"
+      }
+    },
+    "status-danger-bg": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.988,
+          0.918,
+          0.918
+        ],
+        "hex": "#fceaea"
+      }
+    },
+    "status-info": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.106,
+          0.286,
+          0.396
+        ],
+        "hex": "#1b4965"
+      }
+    },
+    "status-info-bg": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.902,
+          0.941,
+          0.965
+        ],
+        "hex": "#e6f0f6"
+      }
+    },
+    "on-danger": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          1,
+          1,
+          1
+        ],
+        "hex": "#ffffff"
+      }
+    },
+    "shadow-tint": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.055,
+          0.231,
+          0.243
+        ],
+        "hex": "#0e3b3e",
+        "alpha": 0.08
+      }
+    }
+  },
+  "spacing": {
+    "$type": "dimension",
+    "xs": {
+      "$value": {
+        "value": 4,
+        "unit": "px"
+      }
+    },
+    "sm": {
+      "$value": {
+        "value": 8,
+        "unit": "px"
+      }
+    },
+    "md": {
+      "$value": {
+        "value": 12,
+        "unit": "px"
+      }
+    },
+    "lg": {
+      "$value": {
+        "value": 16,
+        "unit": "px"
+      }
+    },
+    "xl": {
+      "$value": {
+        "value": 24,
+        "unit": "px"
+      }
+    },
+    "2xl": {
+      "$value": {
+        "value": 32,
+        "unit": "px"
+      }
+    },
+    "3xl": {
+      "$value": {
+        "value": 48,
+        "unit": "px"
+      }
+    },
+    "4xl": {
+      "$value": {
+        "value": 64,
+        "unit": "px"
+      }
+    },
+    "sidebar-width": {
+      "$value": {
+        "value": 248,
+        "unit": "px"
+      }
+    },
+    "touch-target-min": {
+      "$value": {
+        "value": 44,
+        "unit": "px"
+      }
+    },
+    "content-max": {
+      "$value": {
+        "value": 1280,
+        "unit": "px"
+      }
+    }
+  },
+  "rounded": {
+    "$type": "dimension",
+    "none": {
+      "$value": {
+        "value": 0,
+        "unit": "px"
+      }
+    },
+    "xs": {
+      "$value": {
+        "value": 4,
+        "unit": "px"
+      }
+    },
+    "sm": {
+      "$value": {
+        "value": 6,
+        "unit": "px"
+      }
+    },
+    "md": {
+      "$value": {
+        "value": 10,
+        "unit": "px"
+      }
+    },
+    "lg": {
+      "$value": {
+        "value": 14,
+        "unit": "px"
+      }
+    },
+    "full": {
+      "$value": {
+        "value": 999,
+        "unit": "px"
+      }
+    }
+  },
+  "typography": {
+    "display-hero": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "Bricolage Grotesque",
+        "fontSize": {
+          "value": 52,
+          "unit": "px"
+        },
+        "fontWeight": 700,
+        "letterSpacing": {
+          "value": -0.025,
+          "unit": "em"
+        },
+        "lineHeight": 1.06
+      }
+    },
+    "display-hero-mobile": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "Bricolage Grotesque",
+        "fontSize": {
+          "value": 34,
+          "unit": "px"
+        },
+        "fontWeight": 700,
+        "letterSpacing": {
+          "value": -0.02,
+          "unit": "em"
+        },
+        "lineHeight": 1.1
+      }
+    },
+    "display-section": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "Bricolage Grotesque",
+        "fontSize": {
+          "value": 30,
+          "unit": "px"
+        },
+        "fontWeight": 600,
+        "letterSpacing": {
+          "value": -0.015,
+          "unit": "em"
+        },
+        "lineHeight": 1.18
+      }
+    },
+    "app-title": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "Public Sans",
+        "fontSize": {
+          "value": 24,
+          "unit": "px"
+        },
+        "fontWeight": 700,
+        "letterSpacing": {
+          "value": -0.01,
+          "unit": "em"
+        },
+        "lineHeight": 1.25
+      }
+    },
+    "panel-title": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "Public Sans",
+        "fontSize": {
+          "value": 16,
+          "unit": "px"
+        },
+        "fontWeight": 600,
+        "letterSpacing": {
+          "value": 0,
+          "unit": "px"
+        },
+        "lineHeight": 1.35
+      }
+    },
+    "kpi-value": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "Public Sans",
+        "fontSize": {
+          "value": 28,
+          "unit": "px"
+        },
+        "fontWeight": 700,
+        "letterSpacing": {
+          "value": -0.015,
+          "unit": "em"
+        },
+        "lineHeight": 1.15
+      }
+    },
+    "body-lg": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "Public Sans",
+        "fontSize": {
+          "value": 16,
+          "unit": "px"
+        },
+        "fontWeight": 400,
+        "letterSpacing": {
+          "value": 0,
+          "unit": "px"
+        },
+        "lineHeight": 1.6
+      }
+    },
+    "body-md": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "Public Sans",
+        "fontSize": {
+          "value": 14,
+          "unit": "px"
+        },
+        "fontWeight": 400,
+        "letterSpacing": {
+          "value": 0,
+          "unit": "px"
+        },
+        "lineHeight": 1.5
+      }
+    },
+    "body-sm": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "Public Sans",
+        "fontSize": {
+          "value": 13,
+          "unit": "px"
+        },
+        "fontWeight": 400,
+        "letterSpacing": {
+          "value": 0,
+          "unit": "px"
+        },
+        "lineHeight": 1.45
+      }
+    },
+    "label": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "Public Sans",
+        "fontSize": {
+          "value": 13,
+          "unit": "px"
+        },
+        "fontWeight": 600,
+        "letterSpacing": {
+          "value": 0,
+          "unit": "px"
+        },
+        "lineHeight": 1.3
+      }
+    },
+    "table-header": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "Public Sans",
+        "fontSize": {
+          "value": 12,
+          "unit": "px"
+        },
+        "fontWeight": 600,
+        "letterSpacing": {
+          "value": 0.04,
+          "unit": "em"
+        },
+        "lineHeight": 1.3
+      }
+    },
+    "input-text": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "Public Sans",
+        "fontSize": {
+          "value": 16,
+          "unit": "px"
+        },
+        "fontWeight": 400,
+        "letterSpacing": {
+          "value": 0,
+          "unit": "px"
+        },
+        "lineHeight": 1.4
+      }
+    },
+    "code-id": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "JetBrains Mono",
+        "fontSize": {
+          "value": 13,
+          "unit": "px"
+        },
+        "fontWeight": 500,
+        "letterSpacing": {
+          "value": 0,
+          "unit": "px"
+        },
+        "lineHeight": 1.45
+      }
+    }
+  }
+}

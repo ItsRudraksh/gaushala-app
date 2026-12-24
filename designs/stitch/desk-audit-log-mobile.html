@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Audit log — Gaushala Desk</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&amp;family=Public+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "primary": "#0E3B3E",
+            "background-light": "#f6f8f8",
+            "background-dark": "#131f1f",
+          },
+          fontFamily: {
+            "display": ["Public Sans"]
+          },
+          borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+        },
+      },
+    }
+  </script>
+<style>
+    :root {
+      --canvas: #F4F7F5;
+      --card: #FFFFFF;
+      --plaster: #EAEFED;
+      --ink: #122220;
+      --muted: #455956;
+      --border: #CED8D3;
+      --accent: #9B5306;
+      --status-ok-text: #0F4D39;
+      --status-ok-bg: #E4F3EC;
+      --status-info-text: #1B4965;
+      --status-info-bg: #E6F0F6;
+      --status-danger-text: #8B1E1E;
+      --status-danger-bg: #FCEAEA;
+      --status-teal-text: #0E3B3E;
+      --status-teal-bg: #E2EEED;
+    }
+    body {
+      font-family: "Public Sans", sans-serif;
+      background-color: var(--canvas);
+      color: var(--ink);
+      -webkit-font-smoothing: antialiased;
+    }
+    .font-mono-id {
+      font-family: "JetBrains Mono", monospace;
+      font-variant-numeric: tabular-nums;
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="font-display min-h-screen overflow-x-hidden">
+<div class="mx-auto w-full max-w-[390px] min-h-screen flex flex-col bg-background-light relative shadow-sm">
+<!-- TopNavBar (56px compact mobile) -->
+<header class="sticky top-0 z-40 flex lg:hidden justify-between items-center w-full px-2 h-14 bg-primary text-white shadow-sm">
+<div class="flex items-center gap-1">
+<button aria-label="Open menu" class="flex items-center justify-center w-11 h-11 rounded-lg hover:bg-white/10 active:bg-white/15" type="button">
+<span class="material-symbols-outlined text-[22px]">menu</span>
+</button>
+<h1 class="text-base font-bold tracking-tight text-white">Audit log</h1>
+</div>
+<div class="flex items-center gap-1">
+<button aria-label="Filter audit logs" class="flex items-center justify-center w-11 h-11 rounded-lg hover:bg-white/10 active:bg-white/15" type="button">
+<span class="material-symbols-outlined text-[22px]">filter_list</span>
+</button>
+</div>
+</header>
+<!-- Main Content -->
+<main class="flex-1 px-3 pt-3 pb-24 space-y-3">
+<!-- Search & Meta -->
+<section class="space-y-2">
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-[20px] pointer-events-none" style="color: var(--muted);">search</span>
+<input class="w-full h-11 pl-10 pr-3 rounded-lg bg-white text-base border border-[#CED8D3] focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary" placeholder="Search actor, entity, ID, or detail..." style="color: var(--ink);" type="search"/>
+</div>
+<div class="flex items-center justify-between px-0.5 text-xs font-medium tabular-nums" style="color: var(--muted);">
+<span>Showing 1–50 of 1,000</span>
+<span class="font-mono-id text-[11px]">UTC+05:30</span>
+</div>
+</section>
+<!-- Stacked Audit Log Cards -->
+<section aria-label="Audit log entries" class="space-y-2.5">
+<!-- Card 1: UPDATE -->
+<article class="bg-white rounded-lg border border-[#CED8D3] p-3.5 space-y-2.5">
+<div class="flex items-center justify-between gap-2">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold tracking-wide" style="background-color: var(--status-teal-bg); color: var(--status-teal-text);">
+              UPDATE
+            </span>
+<time class="text-xs font-medium tabular-nums" style="color: var(--muted);">2025-05-14 14:32:18</time>
+</div>
+<div class="space-y-1.5 text-[13px] leading-snug">
+<div class="flex items-start gap-2">
+<span class="w-12 shrink-0 font-semibold text-xs pt-0.5" style="color: var(--muted);">Actor</span>
+<span class="min-w-0 flex-1 break-all font-medium" style="color: var(--ink);">gauvansevadham@gmail.com</span>
+</div>
+<div class="flex items-start gap-2">
+<span class="w-12 shrink-0 font-semibold text-xs pt-0.5" style="color: var(--muted);">Entity</span>
+<span class="min-w-0 flex-1 break-words font-medium" style="color: var(--ink);">
+                User · <span class="font-mono-id text-xs px-1.5 py-0.5 rounded bg-[#EAEFED]">usr_9f8a21c4</span>
+</span>
+</div>
+<div class="flex items-start gap-2">
+<span class="w-12 shrink-0 font-semibold text-xs pt-0.5" style="color: var(--muted);">Detail</span>
+<p class="min-w-0 flex-1 break-words" style="color: var(--ink);">Updated donor contact email to <span class="break-all">bartholomew.fitzgerald@northwind-industries-holdings.example.com</span> and verified SMS receipt preference.</p>
+</div>
+</div>
+</article>
+<!-- Card 2: CREATE -->
+<article class="bg-white rounded-lg border border-[#CED8D3] p-3.5 space-y-2.5">
+<div class="flex items-center justify-between gap-2">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold tracking-wide" style="background-color: var(--status-ok-bg); color: var(--status-ok-text);">
+              CREATE
+            </span>
+<time class="text-xs font-medium tabular-nums" style="color: var(--muted);">2025-05-14 13:45:02</time>
+</div>
+<div class="space-y-1.5 text-[13px] leading-snug">
+<div class="flex items-start gap-2">
+<span class="w-12 shrink-0 font-semibold text-xs pt-0.5" style="color: var(--muted);">Actor</span>
+<span class="min-w-0 flex-1 break-all font-medium" style="color: var(--ink);">radha.sharma@gaushala.in</span>
+</div>
+<div class="flex items-start gap-2">
+<span class="w-12 shrink-0 font-semibold text-xs pt-0.5" style="color: var(--muted);">Entity</span>
+<span class="min-w-0 flex-1 break-words font-medium" style="color: var(--ink);">
+                Cow · <span class="font-mono-id text-xs px-1.5 py-0.5 rounded bg-[#EAEFED]">COW #14</span>
+</span>
+</div>
+<div class="flex items-start gap-2">
+<span class="w-12 shrink-0 font-semibold text-xs pt-0.5" style="color: var(--muted);">Detail</span>
+<p class="min-w-0 flex-1 break-words" style="color: var(--ink);">
+                Registered rescued Gir cow "Gauri" (Ear tag IN-UP-8821) to Shed B-4; initial veterinary checkup marked healthy.
+              </p>
+</div>
+</div>
+</article>
+<!-- Card 3: EXPORT -->
+<article class="bg-white rounded-lg border border-[#CED8D3] p-3.5 space-y-2.5">
+<div class="flex items-center justify-between gap-2">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold tracking-wide" style="background-color: var(--status-info-bg); color: var(--status-info-text);">
+              EXPORT
+            </span>
+<time class="text-xs font-medium tabular-nums" style="color: var(--muted);">2025-05-14 11:05:19</time>
+</div>
+<div class="space-y-1.5 text-[13px] leading-snug">
+<div class="flex items-start gap-2">
+<span class="w-12 shrink-0 font-semibold text-xs pt-0.5" style="color: var(--muted);">Actor</span>
+<span class="min-w-0 flex-1 break-all font-medium" style="color: var(--ink);">admin@gaushala.in</span>
+</div>
+<div class="flex items-start gap-2">
+<span class="w-12 shrink-0 font-semibold text-xs pt-0.5" style="color: var(--muted);">Entity</span>
+<span class="min-w-0 flex-1 break-words font-medium" style="color: var(--ink);">
+                Report · <span class="font-mono-id text-xs px-1.5 py-0.5 rounded bg-[#EAEFED]">rpt_fy25_q1_csv</span>
+</span>
+</div>
+<div class="flex items-start gap-2">
+<span class="w-12 shrink-0 font-semibold text-xs pt-0.5" style="color: var(--muted);">Detail</span>
+<p class="min-w-0 flex-1 break-words" style="color: var(--ink);">Exported Q1 FY25-26 Donation Ledger CSV (1,420 rows) for internal trust review.</p>
+</div>
+</div>
+</article>
+<!-- Card 4: DELETE -->
+<article class="bg-white rounded-lg border border-[#CED8D3] p-3.5 space-y-2.5">
+<div class="flex items-center justify-between gap-2">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold tracking-wide" style="background-color: var(--status-danger-bg); color: var(--status-danger-text);">
+              DELETE
+            </span>
+<time class="text-xs font-medium tabular-nums" style="color: var(--muted);">2025-05-13 18:14:30</time>
+</div>
+<div class="space-y-1.5 text-[13px] leading-snug">
+<div class="flex items-start gap-2">
+<span class="w-12 shrink-0 font-semibold text-xs pt-0.5" style="color: var(--muted);">Actor</span>
+<span class="min-w-0 flex-1 break-all font-medium" style="color: var(--ink);">admin@gaushala.in</span>
+</div>
+<div class="flex items-start gap-2">
+<span class="w-12 shrink-0 font-semibold text-xs pt-0.5" style="color: var(--muted);">Entity</span>
+<span class="min-w-0 flex-1 break-words font-medium" style="color: var(--ink);">
+                Product · <span class="font-mono-id text-xs px-1.5 py-0.5 rounded bg-[#EAEFED]">prd_dhoop_old9</span>
+</span>
+</div>
+<div class="flex items-start gap-2">
+<span class="w-12 shrink-0 font-semibold text-xs pt-0.5" style="color: var(--muted);">Detail</span>
+<p class="min-w-0 flex-1 break-words" style="color: var(--ink);">
+                Archived discontinued SKU "Sambrani Dhoop Cup (Pack of 12)" after zero-stock verification.
+              </p>
+</div>
+</div>
+</article>
+</section>
+<!-- Compact 44px Pagination Bar -->
+<nav aria-label="Pagination" class="h-11 bg-white rounded-lg border border-[#CED8D3] px-3 flex items-center justify-between text-xs font-semibold tabular-nums">
+<button class="min-h-[44px] px-2 flex items-center gap-1 opacity-40 cursor-not-allowed" disabled="" style="color: var(--muted);" type="button">
+          ← Prev
+        </button>
+<span style="color: var(--ink);">Page 1 / 20</span>
+<button class="min-h-[44px] px-2 flex items-center gap-1 text-primary hover:underline" type="button">
+          Next →
+        </button>
+</nav>
+</main>
+<!-- BottomNavBar (4-item mobile quick-bar) -->
+<nav aria-label="Mobile navigation" class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[390px] z-50 flex lg:hidden justify-around items-center px-2 py-1.5 bg-white shadow-[0_-2px_10px_rgba(14,59,62,0.08)]">
+<a class="flex flex-col items-center justify-center px-3 py-1.5 min-h-[44px]" href="#" style="color: var(--muted);">
+<span class="material-symbols-outlined text-[20px]">dashboard</span>
+<span class="text-xs font-medium mt-0.5">Overview</span>
+</a>
+<a class="flex flex-col items-center justify-center px-3 py-1.5 min-h-[44px]" href="#" style="color: var(--muted);">
+<span class="material-symbols-outlined text-[20px]">pets</span>
+<span class="text-xs font-medium mt-0.5">Cows</span>
+</a>
+<a class="flex flex-col items-center justify-center px-3 py-1.5 min-h-[44px]" href="#" style="color: var(--muted);">
+<span class="material-symbols-outlined text-[20px]">payments</span>
+<span class="text-xs font-medium mt-0.5">Donations</span>
+</a>
+<a aria-current="page" class="flex flex-col items-center justify-center rounded-lg px-3 py-1.5 min-h-[44px]" href="#" style="background-color: rgba(155, 83, 6, 0.14); color: var(--accent);">
+<span class="material-symbols-outlined text-[20px]">menu</span>
+<span class="text-xs font-semibold mt-0.5">More</span>
+</a>
+</nav>
+</div>
+</body></html>

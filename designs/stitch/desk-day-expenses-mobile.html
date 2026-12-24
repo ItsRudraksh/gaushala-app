@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport"/>
+<title>Day expenses — Gaushala Operate</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&amp;family=Public+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "primary": "#0E3B3E",
+            "background-light": "#f6f8f8",
+            "background-dark": "#131f1f",
+          },
+          fontFamily: {
+            "display": ["Public Sans"],
+            "mono": ["JetBrains Mono", "monospace"]
+          },
+          borderRadius: {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+        },
+      },
+    }
+  </script>
+<style>
+    body {
+      font-family: 'Public Sans', sans-serif;
+      background-color: #F4F7F5;
+      color: #122220;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light text-[#122220] min-h-screen overflow-x-hidden pb-24">
+<!-- Top App Bar (56px / h-14, #0E3B3E) -->
+<header class="sticky top-0 z-40 h-14 bg-primary text-white flex items-center justify-between px-2">
+<div class="flex items-center gap-1">
+<button aria-label="Open navigation menu" class="min-h-[44px] min-w-[44px] flex items-center justify-center rounded-lg hover:bg-white/10 focus:outline-none focus:ring-2 focus:ring-white/40" id="menuBtn" type="button">
+<span class="material-symbols-outlined text-[24px]">menu</span>
+</button>
+<h1 class="font-display text-lg font-bold tracking-tight text-white">Day expenses</h1>
+</div>
+<button aria-label="Refresh expenses" class="min-h-[44px] min-w-[44px] flex items-center justify-center rounded-lg hover:bg-white/10 focus:outline-none focus:ring-2 focus:ring-white/40" id="refreshBtn" type="button">
+<span class="material-symbols-outlined text-[22px]">refresh</span>
+</button>
+</header>
+<!-- Off-Canvas Navigation Drawer -->
+<div aria-hidden="true" class="fixed inset-0 z-50 bg-[#122220]/50 hidden" id="drawerBackdrop"></div>
+<aside aria-label="Sanctuary Navigation" class="fixed top-0 left-0 z-50 h-full w-72 bg-primary text-white transform -translate-x-full flex flex-col justify-between p-4" id="mobileDrawer">
+<div>
+<div class="flex items-center justify-between pb-4 border-b border-white/15">
+<div>
+<p class="font-display text-base font-bold text-white">Gaushala Desk</p>
+<p class="text-xs text-white/75">Vrindavan Dham</p>
+</div>
+<button aria-label="Close navigation menu" class="min-h-[44px] min-w-[44px] flex items-center justify-center rounded-lg hover:bg-white/10" id="closeDrawerBtn" type="button">
+<span class="material-symbols-outlined text-[22px]">close</span>
+</button>
+</div>
+<!-- SUPER_ADMIN Switcher -->
+<div class="mt-4 p-2.5 rounded-lg bg-white/10 flex items-center justify-between">
+<span class="text-xs font-medium text-white/90">Tenant Desk</span>
+<button class="px-2.5 py-1 rounded text-xs font-semibold bg-[#9B5306] text-white" type="button">
+          Platform Console
+        </button>
+</div>
+<nav class="mt-4 space-y-1 text-sm">
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-white/80 hover:bg-white/10" href="#">
+<span class="material-symbols-outlined text-[20px]">dashboard</span>
+<span>Overview</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-white/80 hover:bg-white/10" href="#">
+<span class="material-symbols-outlined text-[20px]">pets</span>
+<span>Cows</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg bg-white/15 text-white font-semibold border-l-4 border-[#9B5306]" href="#">
+<span class="material-symbols-outlined text-[20px]">receipt_long</span>
+<span>Day expenses</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-white/80 hover:bg-white/10" href="#">
+<span class="material-symbols-outlined text-[20px]">payments</span>
+<span>Donations</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-white/80 hover:bg-white/10" href="#">
+<span class="material-symbols-outlined text-[20px]">assessment</span>
+<span>Reports</span>
+</a>
+</nav>
+</div>
+<div class="pt-4 border-t border-white/15 text-xs text-white/75 flex items-center justify-between">
+<span>SUPER_ADMIN · admin@gaushala.in</span>
+<span class="material-symbols-outlined text-[18px]">logout</span>
+</div>
+</aside>
+<!-- Main Content Container (390px mobile-first, zero horizontal overflow) -->
+<main class="max-w-md mx-auto px-3 pt-3 space-y-3">
+<!-- 2. Category Chip Grid (2-3 columns, >=44px height, rounded-lg) -->
+<section aria-label="Expense categories">
+<div class="grid grid-cols-3 gap-2" id="categoryGrid">
+<button class="category-chip min-h-[44px] px-2.5 py-2 rounded-lg text-sm font-medium bg-white text-[#122220] border border-[#CED8D3] flex items-center justify-center text-center focus:outline-none focus:ring-2 focus:ring-primary" data-category="All" type="button">
+          All
+        </button>
+<button class="category-chip min-h-[44px] px-2.5 py-2 rounded-lg text-sm font-medium bg-[#E4F3EC] text-[#0F4D39] border border-[#CED8D3] flex items-center justify-center text-center focus:outline-none focus:ring-2 focus:ring-[#0F4D39]" data-category="Fodder" type="button">
+          Fodder
+        </button>
+<button class="category-chip min-h-[44px] px-2.5 py-2 rounded-lg text-sm font-medium bg-[#E6F0F6] text-[#1B4965] border border-[#CED8D3] flex items-center justify-center text-center focus:outline-none focus:ring-2 focus:ring-[#1B4965]" data-category="Vet" type="button">
+          Vet
+        </button>
+<button class="category-chip min-h-[44px] px-2.5 py-2 rounded-lg text-sm font-medium bg-[#FDF1DC] text-[#7A4700] border border-[#CED8D3] flex items-center justify-center text-center focus:outline-none focus:ring-2 focus:ring-[#7A4700]" data-category="Transport" type="button">
+          Transport
+        </button>
+<button aria-pressed="true" class="category-chip min-h-[44px] px-2.5 py-2 rounded-lg text-sm font-semibold bg-[#EAEFED] text-primary border-2 border-primary ring-2 ring-[#9B5306]/40 flex items-center justify-center text-center focus:outline-none" data-category="Labour cash" type="button">
+          Labour cash
+        </button>
+<button class="category-chip min-h-[44px] px-2.5 py-2 rounded-lg text-sm font-medium bg-[#111111] text-white border border-[#111111] flex items-center justify-center text-center focus:outline-none focus:ring-2 focus:ring-[#9B5306]" data-category="Night Watch" type="button">
+          Night Watch
+        </button>
+</div>
+</section>
+<!-- 3. Summary Bar -->
+<section aria-label="Category summary" class="bg-[#EAEFED] border border-[#CED8D3] rounded-lg px-3.5 py-2.5 flex items-center justify-between">
+<div class="text-sm font-semibold text-[#122220] tabular-nums" id="summaryText">
+        Labour cash · Total ₹14,250
+      </div>
+<span class="text-xs font-medium px-2.5 py-0.5 rounded-full bg-white text-[#455956] border border-[#CED8D3] tabular-nums" id="entryCountBadge">
+        3 entries
+      </span>
+</section>
+<!-- 4. Add Expense Card -->
+<section aria-label="Add expense form" class="bg-white border border-[#CED8D3] rounded-xl p-3.5">
+<form class="space-y-3" id="addExpenseForm" novalidate="">
+<div>
+<label class="block text-xs font-semibold text-[#455956] mb-1" for="labourerSelect">
+            Active labourer
+          </label>
+<select class="w-full min-h-[44px] text-base rounded-lg border-[#CED8D3] bg-white text-[#122220] focus:border-primary focus:ring-primary" id="labourerSelect" name="labourer">
+<option value="Ramesh Kumar">Ramesh Kumar</option>
+<option value="Suresh Yadav">Suresh Yadav</option>
+<option value="Mahesh Patel">Mahesh Patel</option>
+<option value="Dinesh Verma">Dinesh Verma</option>
+</select>
+</div>
+<div class="grid grid-cols-2 gap-2.5">
+<div>
+<label class="block text-xs font-semibold text-[#455956] mb-1" for="expenseDate">
+              Date
+            </label>
+<input class="w-full min-h-[44px] text-base tabular-nums rounded-lg border-[#CED8D3] bg-white text-[#122220] focus:border-primary focus:ring-primary" id="expenseDate" name="date" required="" type="date" value="2025-05-18"/>
+</div>
+<div>
+<label class="block text-xs font-semibold text-[#455956] mb-1" for="expenseAmount">
+              Amount
+            </label>
+<div class="relative">
+<span class="absolute inset-y-0 left-3 flex items-center text-base font-semibold text-[#455956] pointer-events-none">
+                ₹
+              </span>
+<input class="w-full min-h-[44px] pl-7 pr-3 text-base tabular-nums rounded-lg border-[#CED8D3] bg-white text-[#122220] focus:border-primary focus:ring-primary" id="expenseAmount" inputmode="decimal" min="1" name="amount" placeholder="0" required="" step="1" type="number"/>
+</div>
+</div>
+</div>
+<div>
+<label class="block text-xs font-semibold text-[#455956] mb-1" for="expenseItem">
+            Item
+          </label>
+<input class="w-full min-h-[44px] text-base rounded-lg border-[#CED8D3] bg-white text-[#122220] focus:border-primary focus:ring-primary" id="expenseItem" name="item" placeholder="Morning shed cleaning &amp; fodder prep" required="" type="text"/>
+</div>
+<button class="w-full h-12 rounded-lg bg-[#A35200] hover:bg-[#8A4500] text-white font-semibold text-base flex items-center justify-center gap-2 focus:outline-none focus:ring-2 focus:ring-[#A35200]/50" type="submit">
+<span class="material-symbols-outlined text-[20px]">add</span>
+<span>Add expense</span>
+</button>
+</form>
+</section>
+<!-- 5. Stacked Expense Cards (no wide table) -->
+<section aria-label="Recent expenses" class="space-y-2.5" id="expenseList">
+<!-- Card 1 -->
+<article class="expense-card bg-white border border-[#CED8D3] rounded-xl p-3.5 flex items-start justify-between gap-3" data-amount="4500" data-category="Labour cash">
+<div class="min-w-0 flex-1 space-y-1">
+<div class="flex items-center gap-2 text-xs text-[#455956] tabular-nums">
+<span>18 May 2025</span>
+<span>·</span>
+<span class="font-semibold text-[#122220] truncate">Ramesh Kumar</span>
+</div>
+<p class="text-sm text-[#122220] leading-snug">
+            Morning shed cleaning &amp; fodder prep
+          </p>
+</div>
+<div class="flex items-center gap-1.5 shrink-0">
+<span class="text-base font-bold text-[#122220] tabular-nums">₹4,500</span>
+<button aria-label="Delete expense" class="delete-btn min-h-[44px] min-w-[44px] flex items-center justify-center rounded-lg text-[#8B1E1E] hover:bg-[#FCEAEA] focus:outline-none focus:ring-2 focus:ring-[#8B1E1E]/40" type="button">
+<span class="material-symbols-outlined text-[20px]">delete</span>
+</button>
+</div>
+</article>
+<!-- Card 2 -->
+<article class="expense-card bg-white border border-[#CED8D3] rounded-xl p-3.5 flex items-start justify-between gap-3" data-amount="5250" data-category="Labour cash">
+<div class="min-w-0 flex-1 space-y-1">
+<div class="flex items-center gap-2 text-xs text-[#455956] tabular-nums">
+<span>18 May 2025</span>
+<span>·</span>
+<span class="font-semibold text-[#122220] truncate">Suresh Yadav</span>
+</div>
+<p class="text-sm text-[#122220] leading-snug">
+            Chaff cutter operation &amp; water trough scrub
+          </p>
+</div>
+<div class="flex items-center gap-1.5 shrink-0">
+<span class="text-base font-bold text-[#122220] tabular-nums">₹5,250</span>
+<button aria-label="Delete expense" class="delete-btn min-h-[44px] min-w-[44px] flex items-center justify-center rounded-lg text-[#8B1E1E] hover:bg-[#FCEAEA] focus:outline-none focus:ring-2 focus:ring-[#8B1E1E]/40" type="button">
+<span class="material-symbols-outlined text-[20px]">delete</span>
+</button>
+</div>
+</article>
+<!-- Card 3 -->
+<article class="expense-card bg-white border border-[#CED8D3] rounded-xl p-3.5 flex items-start justify-between gap-3" data-amount="4500" data-category="Labour cash">
+<div class="min-w-0 flex-1 space-y-1">
+<div class="flex items-center gap-2 text-xs text-[#455956] tabular-nums">
+<span>18 May 2025</span>
+<span>·</span>
+<span class="font-semibold text-[#122220] truncate">Mahesh Patel</span>
+</div>
+<p class="text-sm text-[#122220] leading-snug">
+            Evening milking assistance &amp; calf feeding
+          </p>
+</div>
+<div class="flex items-center gap-1.5 shrink-0">
+<span class="text-base font-bold text-[#122220] tabular-nums">₹4,500</span>
+<button aria-label="Delete expense" class="delete-btn min-h-[44px] min-w-[44px] flex items-center justify-center rounded-lg text-[#8B1E1E] hover:bg-[#FCEAEA] focus:outline-none focus:ring-2 focus:ring-[#8B1E1E]/40" type="button">
+<span class="material-symbols-outlined text-[20px]">delete</span>
+</button>
+</div>
+</article>
+</section>
+</main>
+<!-- Fixed Bottom-Right Overlay Toast (never in-flow) -->
+<div aria-live="polite" class="fixed bottom-20 right-3 z-50 pointer-events-none space-y-2" id="toastContainer"></div>
+<!-- 6. Bottom Quick-Bar (Fixed 4-item bottom navigation bar) -->
+<nav aria-label="Bottom quick navigation" class="fixed bottom-0 left-0 w-full z-40 bg-white border-t border-[#CED8D3] flex justify-around items-center px-2 py-1.5">
+<a aria-current="page" class="min-h-[44px] flex flex-col items-center justify-center bg-[#9B5306]/15 text-[#9B5306] rounded-lg px-3 py-1" href="#">
+<span class="material-symbols-outlined text-[22px]" style="font-variation-settings: 'FILL' 1;">receipt_long</span>
+<span class="text-xs font-semibold">Expenses</span>
+</a>
+<a class="min-h-[44px] flex flex-col items-center justify-center text-[#455956] hover:bg-[#EAEFED] rounded-lg px-3 py-1" href="#">
+<span class="material-symbols-outlined text-[22px]">how_to_reg</span>
+<span class="text-xs font-medium">Attendance</span>
+</a>
+<a class="min-h-[44px] flex flex-col items-center justify-center text-[#455956] hover:bg-[#EAEFED] rounded-lg px-3 py-1" href="#">
+<span class="material-symbols-outlined text-[22px]">account_balance_wallet</span>
+<span class="text-xs font-medium">Cash Close</span>
+</a>
+<a class="min-h-[44px] flex flex-col items-center justify-center text-[#455956] hover:bg-[#EAEFED] rounded-lg px-3 py-1" href="#">
+<span class="material-symbols-outlined text-[22px]">pets</span>
+<span class="text-xs font-medium">Cows</span>
+</a>
+</nav>
+<script>
+    (function () {
+      const menuBtn = document.getElementById('menuBtn');
+      const closeDrawerBtn = document.getElementById('closeDrawerBtn');
+      const mobileDrawer = document.getElementById('mobileDrawer');
+      const drawerBackdrop = document.getElementById('drawerBackdrop');
+      const refreshBtn = document.getElementById('refreshBtn');
+
+      const categoryChips = document.querySelectorAll('.category-chip');
+      const summaryText = document.getElementById('summaryText');
+      const entryCountBadge = document.getElementById('entryCountBadge');
+      const addExpenseForm = document.getElementById('addExpenseForm');
+      const expenseList = document.getElementById('expenseList');
+      const toastContainer = document.getElementById('toastContainer');
+
+      let activeCategory = 'Labour cash';
+
+      function openDrawer() {
+        mobileDrawer.classList.remove('-translate-x-full');
+        drawerBackdrop.classList.remove('hidden');
+      }
+
+      function closeDrawer() {
+        mobileDrawer.classList.add('-translate-x-full');
+        drawerBackdrop.classList.add('hidden');
+      }
+
+      menuBtn.addEventListener('click', openDrawer);
+      closeDrawerBtn.addEventListener('click', closeDrawer);
+      drawerBackdrop.addEventListener('click', closeDrawer);
+
+      function showToast(message) {
+        const toast = document.createElement('div');
+        toast.className = 'bg-[#122220] text-white text-xs font-medium px-3.5 py-2.5 rounded-lg shadow-lg pointer-events-auto';
+        toast.textContent = message;
+        toastContainer.appendChild(toast);
+        setTimeout(() => {
+          toast.remove();
+        }, 2400);
+      }
+
+      refreshBtn.addEventListener('click', () => {
+        showToast('Day expenses synced');
+      });
+
+      function formatINR(num) {
+        return '₹' + Number(num).toLocaleString('en-IN');
+      }
+
+      function formatDisplayDate(isoDate) {
+        if (!isoDate) return '18 May 2025';
+        const d = new Date(isoDate + 'T00:00:00');
+        return d.toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
+      }
+
+      function updateSummary() {
+        const cards = expenseList.querySelectorAll('.expense-card');
+        let total = 0;
+        let count = 0;
+        cards.forEach((card) => {
+          const cat = card.dataset.category;
+          if (activeCategory === 'All' || cat === activeCategory) {
+            card.classList.remove('hidden');
+            total += Number(card.dataset.amount || 0);
+            count += 1;
+          } else {
+            card.classList.add('hidden');
+          }
+        });
+        summaryText.textContent = `${activeCategory} · Total ${formatINR(total)}`;
+        entryCountBadge.textContent = `${count} ${count === 1 ? 'entry' : 'entries'}`;
+      }
+
+      categoryChips.forEach((chip) => {
+        chip.addEventListener('click', () => {
+          categoryChips.forEach((c) => {
+            c.setAttribute('aria-pressed', 'false');
+            c.classList.remove('ring-2', 'ring-[#9B5306]/40', 'border-2', 'border-primary', 'font-semibold');
+          });
+          chip.setAttribute('aria-pressed', 'true');
+          chip.classList.add('ring-2', 'ring-[#9B5306]/40', 'border-2', 'border-primary', 'font-semibold');
+          activeCategory = chip.dataset.category;
+          updateSummary();
+        });
+      });
+
+      // Inline 2-step Delete confirm (no window.confirm)
+      expenseList.addEventListener('click', (e) => {
+        const btn = e.target.closest('.delete-btn');
+        if (!btn) return;
+
+        if (btn.dataset.confirm === 'true') {
+          const card = btn.closest('.expense-card');
+          card.remove();
+          updateSummary();
+          showToast('Expense removed');
+        } else {
+          btn.dataset.confirm = 'true';
+          btn.classList.add('bg-[#8B1E1E]', 'text-white', 'px-2.5');
+          btn.innerHTML = '<span class="text-xs font-semibold">Confirm</span>';
+          setTimeout(() => {
+            if (document.body.contains(btn) && btn.dataset.confirm === 'true') {
+              btn.dataset.confirm = 'false';
+              btn.classList.remove('bg-[#8B1E1E]', 'text-white', 'px-2.5');
+              btn.innerHTML = '<span class="material-symbols-outlined text-[20px]">delete</span>';
+            }
+          }, 3000);
+        }
+      });
+
+      addExpenseForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const labourer = document.getElementById('labourerSelect').value;
+        const dateVal = document.getElementById('expenseDate').value;
+        const amountVal = Number(document.getElementById('expenseAmount').value);
+        const itemVal = document.getElementById('expenseItem').value.trim();
+
+        if (!amountVal || amountVal <= 0 || !itemVal) {
+          showToast('Enter amount and item description');
+          return;
+        }
+
+        const cardCategory = activeCategory === 'All' ? 'Labour cash' : activeCategory;
+        const article = document.createElement('article');
+        article.className = 'expense-card bg-white border border-[#CED8D3] rounded-xl p-3.5 flex items-start justify-between gap-3';
+        article.dataset.amount = String(amountVal);
+        article.dataset.category = cardCategory;
+
+        article.innerHTML = `
+          <div class="min-w-0 flex-1 space-y-1">
+            <div class="flex items-center gap-2 text-xs text-[#455956] tabular-nums">
+              <span>${formatDisplayDate(dateVal)}</span>
+              <span>·</span>
+              <span class="font-semibold text-[#122220] truncate"></span>
+            </div>
+            <p class="text-sm text-[#122220] leading-snug"></p>
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <span class="text-base font-bold text-[#122220] tabular-nums">${formatINR(amountVal)}</span>
+            <button
+              type="button"
+              aria-label="Delete expense"
+              class="delete-btn min-h-[44px] min-w-[44px] flex items-center justify-center rounded-lg text-[#8B1E1E] hover:bg-[#FCEAEA] focus:outline-none focus:ring-2 focus:ring-[#8B1E1E]/40"
+            >
+              <span class="material-symbols-outlined text-[20px]">delete</span>
+            </button>
+          </div>
+        `;
+        article.querySelector('.truncate').textContent = labourer;
+        article.querySelector('p').textContent = itemVal;
+
+        expenseList.prepend(article);
+        document.getElementById('expenseAmount').value = '';
+        document.getElementById('expenseItem').value = '';
+        updateSummary();
+        showToast('Expense added');
+      });
+    })();
+  </script>
+</body></html>

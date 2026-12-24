@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Gaushala · Operator Desk — Navigation Drawer</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&amp;family=Public+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "primary": "#0E3B3E",
+            "background-light": "#f6f8f8",
+            "background-dark": "#131f1f",
+          },
+          fontFamily: {
+            "display": ["Public Sans"]
+          },
+          borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+        },
+      },
+    }
+  </script>
+<style>
+    body {
+      font-family: 'Public Sans', sans-serif;
+    }
+    .font-mono-code {
+      font-family: 'JetBrains Mono', monospace;
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+    .drawer-scroll::-webkit-scrollbar {
+      width: 4px;
+    }
+    .drawer-scroll::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .drawer-scroll::-webkit-scrollbar-thumb {
+      background: rgba(203, 224, 220, 0.25);
+      border-radius: 9999px;
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-dark/10 min-h-screen flex items-center justify-center p-0 sm:p-4 font-display antialiased text-[#122220]">
+<!-- 390px Mobile Viewport Container -->
+<div class="relative w-full max-w-[390px] min-h-screen sm:min-h-[844px] sm:h-[844px] bg-background-light overflow-hidden sm:rounded-xl sm:shadow-2xl border border-[#CED8D3]">
+<!-- Background: Dimmed Overview Screen -->
+<div class="flex flex-col h-full w-full">
+<!-- Top Bar -->
+<header class="h-14 bg-primary text-white flex items-center justify-between px-3 shrink-0">
+<div class="flex items-center gap-2 min-w-0">
+<button aria-label="Open navigation menu" class="w-11 h-11 flex items-center justify-center rounded-lg hover:bg-white/10 shrink-0" id="openDrawerBtn" type="button">
+<span class="material-symbols-outlined text-[22px]">menu</span>
+</button>
+<h1 class="text-base font-bold tracking-tight truncate">Overview · Vrindavan Dham</h1>
+</div>
+<button aria-label="Refresh overview" class="w-11 h-11 flex items-center justify-center rounded-lg hover:bg-white/10 shrink-0" type="button">
+<span class="material-symbols-outlined text-[20px]">refresh</span>
+</button>
+</header>
+<!-- Overview Main Content (visible behind scrim) -->
+<main class="flex-1 p-4 space-y-4 overflow-y-auto bg-[#F4F7F5]">
+<!-- Cash Batch Alert -->
+<div class="bg-[#FDF1DC] border border-[#7A4700]/20 rounded-lg p-3.5 flex items-start gap-3">
+<span class="material-symbols-outlined text-[#7A4700] text-[20px] shrink-0 mt-0.5">account_balance_wallet</span>
+<div class="min-w-0 flex-1">
+<p class="text-sm font-semibold text-[#7A4700]">2 Cash batches awaiting deposit</p>
+<p class="text-xs text-[#7A4700]/90 mt-0.5 tabular-nums">Total unbanked: ₹34,850.00 · Last batch #CB-409</p>
+</div>
+</div>
+<!-- KPI Bento Grid -->
+<div class="grid grid-cols-2 gap-3">
+<div class="bg-white border border-[#CED8D3] rounded-lg p-3.5">
+<p class="text-xs font-medium text-[#455956]">Active Cows</p>
+<p class="text-xl font-bold text-[#122220] mt-1 tabular-nums">1,284</p>
+<span class="inline-flex items-center mt-2 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-[#E4F3EC] text-[#0F4D39]">+14 this month</span>
+</div>
+<div class="bg-white border border-[#CED8D3] rounded-lg p-3.5">
+<p class="text-xs font-medium text-[#455956]">Monthly Donations</p>
+<p class="text-xl font-bold text-[#122220] mt-1 tabular-nums">₹4,82,500</p>
+<span class="inline-flex items-center mt-2 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-[#E6F0F6] text-[#1B4965]">142 receipts</span>
+</div>
+<div class="bg-white border border-[#CED8D3] rounded-lg p-3.5">
+<p class="text-xs font-medium text-[#455956]">Adoptions</p>
+<p class="text-xl font-bold text-[#122220] mt-1 tabular-nums">318</p>
+<span class="inline-flex items-center mt-2 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-[#E4F3EC] text-[#0F4D39]">96% renewed</span>
+</div>
+<div class="bg-white border border-[#CED8D3] rounded-lg p-3.5">
+<p class="text-xs font-medium text-[#455956]">Day Expenses</p>
+<p class="text-xl font-bold text-[#122220] mt-1 tabular-nums">₹18,420</p>
+<span class="inline-flex items-center mt-2 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-[#FCEAEA] text-[#8B1E1E]">Fodder &amp; care</span>
+</div>
+</div>
+<!-- Secondary Summary Card -->
+<div class="bg-white border border-[#CED8D3] rounded-lg p-4 space-y-2">
+<div class="flex items-center justify-between">
+<h2 class="text-sm font-bold text-[#122220]">Sanctuary Registry Status</h2>
+<span class="text-xs font-mono-code text-[#455956]">VRD-01</span>
+</div>
+<p class="text-xs text-[#455956] leading-relaxed">Daily morning fodder distribution and veterinary rounds logged across 4 sheds.</p>
+</div>
+</main>
+</div>
+<!-- Dark Translucent Scrim Overlay -->
+<div class="absolute inset-0 bg-[#122220]/65 z-30" id="drawerScrim"></div>
+<!-- Open 18rem (288px) Left Navigation Drawer -->
+<aside aria-label="Operator Desk Navigation" class="absolute top-0 left-0 bottom-0 w-[288px] max-w-[288px] bg-primary text-white z-40 flex flex-col justify-between overflow-hidden shadow-2xl" id="navDrawer">
+<!-- Drawer Top Header -->
+<div class="h-14 px-3 flex items-center justify-between border-b border-white/15 shrink-0">
+<div class="flex items-center gap-2.5 min-w-0">
+<div class="w-8 h-8 rounded-lg bg-white/10 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[20px] text-white">temple_hindu</span>
+</div>
+<span class="text-sm font-bold tracking-tight text-white truncate">Gaushala · Operator Desk</span>
+</div>
+<button aria-label="Close navigation drawer" class="w-11 h-11 flex items-center justify-center rounded-lg text-white hover:bg-white/10 shrink-0" id="closeDrawerBtn" type="button">
+<span class="material-symbols-outlined text-[22px]">close</span>
+</button>
+</div>
+<!-- Scrollable Navigation Views (All 17 views in accordion groups) -->
+<nav class="flex-1 overflow-y-auto drawer-scroll px-3 py-3 space-y-4">
+<!-- CORE -->
+<div>
+<p class="px-3 mb-1.5 text-[11px] font-bold tracking-wider text-white/70 uppercase">CORE</p>
+<a class="min-h-[44px] flex items-center gap-3 px-3 rounded-lg text-sm font-semibold text-white bg-[#9B5306]/30 border-l-4 border-[#9B5306]" href="#overview">
+<span class="material-symbols-outlined text-[20px] text-white">dashboard</span>
+<span class="truncate">Overview</span>
+</a>
+</div>
+<!-- OPERATIONS (Accordion Group) -->
+<div class="accordion-group">
+<button aria-expanded="true" class="accordion-trigger w-full min-h-[44px] px-3 flex items-center justify-between text-[11px] font-bold tracking-wider text-white hover:bg-white/5 rounded-lg" type="button">
+<span>OPERATIONS</span>
+<span class="material-symbols-outlined text-[18px] text-[#CBE0DC] accordion-chevron">expand_less</span>
+</button>
+<div class="accordion-panel mt-1 space-y-0.5">
+<a class="min-h-[44px] flex items-center gap-3 px-3 rounded-lg text-sm font-medium text-[#CBE0DC] hover:bg-white/10 hover:text-white" href="#gaushalas">
+<span class="material-symbols-outlined text-[20px]">temple_hindu</span>
+<span class="truncate">Gaushalas</span>
+</a>
+<a class="min-h-[44px] flex items-center gap-3 px-3 rounded-lg text-sm font-medium text-[#CBE0DC] hover:bg-white/10 hover:text-white" href="#cows">
+<span class="material-symbols-outlined text-[20px]">pets</span>
+<span class="truncate">Cows</span>
+</a>
+<a class="min-h-[44px] flex items-center gap-3 px-3 rounded-lg text-sm font-medium text-[#CBE0DC] hover:bg-white/10 hover:text-white" href="#products">
+<span class="material-symbols-outlined text-[20px]">inventory_2</span>
+<span class="truncate">Products</span>
+</a>
+<a class="min-h-[44px] flex items-center gap-3 px-3 rounded-lg text-sm font-medium text-[#CBE0DC] hover:bg-white/10 hover:text-white" href="#adoptions">
+<span class="material-symbols-outlined text-[20px]">volunteer_activism</span>
+<span class="truncate">Adoptions</span>
+</a>
+<a class="min-h-[44px] flex items-center gap-3 px-3 rounded-lg text-sm font-medium text-[#CBE0DC] hover:bg-white/10 hover:text-white" href="#orders">
+<span class="material-symbols-outlined text-[20px]">shopping_bag</span>
+<span class="truncate">Orders</span>
+</a>
+</div>
+</div>
+<!-- FINANCE (Accordion Group) -->
+<div class="accordion-group">
+<button aria-expanded="true" class="accordion-trigger w-full min-h-[44px] px-3 flex items-center justify-between text-[11px] font-bold tracking-wider text-white hover:bg-white/5 rounded-lg" type="button">
+<span>FINANCE</span>
+<span class="material-symbols-outlined text-[18px] text-[#CBE0DC] accordion-chevron">expand_less</span>
+</button>
+<div class="accordion-panel mt-1 space-y-0.5">
+<a class="min-h-[44px] flex items-center gap-3 px-3 rounded-lg text-sm font-medium text-[#CBE0DC] hover:bg-white/10 hover:text-white" href="#donations">
+<span class="material-symbols-outlined text-[20px]">payments</span>
+<span class="truncate">Donations</span>
+</a>
+<a class="min-h-[44px] flex items-center gap-3 px-3 rounded-lg text-sm font-medium text-[#CBE0DC] hover:bg-white/10 hover:text-white" href="#cash-batches">
+<span class="material-symbols-outlined text-[20px]">account_balance_wallet</span>
+<span class="truncate">Cash batches</span>
+</a>
+<a class="min-h-[44px] flex items-center gap-3 px-3 rounded-lg text-sm font-medium text-[#CBE0DC] hover:bg-white/10 hover:text-white" href="#kind-donations">
+<span class="material-symbols-outlined text-[20px]">redeem</span>
+<span class="truncate">Kind donations</span>
+</a>
+<a class="min-h-[44px] flex items-center gap-3 px-3 rounded-lg text-sm font-medium text-[#CBE0DC] hover:bg-white/10 hover:text-white" href="#day-expenses">
+<span class="material-symbols-outlined text-[20px]">receipt_long</span>
+<span class="truncate">Day expenses</span>
+</a>
+<a class="min-h-[44px] flex items-center gap-3 px-3 rounded-lg text-sm font-medium text-[#CBE0DC] hover:bg-white/10 hover:text-white" href="#sponsor-expenses">
+<span class="material-symbols-outlined text-[20px]">handshake</span>
+<span class="truncate">Sponsor expenses</span>
+</a>
+<a class="min-h-[44px] flex items-center gap-3 px-3 rounded-lg text-sm font-medium text-[#CBE0DC] hover:bg-white/10 hover:text-white" href="#reports">
+<span class="material-symbols-outlined text-[20px]">assessment</span>
+<span class="truncate">Reports</span>
+</a>
+</div>
+</div>
+<!-- PEOPLE (Accordion Group) -->
+<div class="accordion-group">
+<button aria-expanded="true" class="accordion-trigger w-full min-h-[44px] px-3 flex items-center justify-between text-[11px] font-bold tracking-wider text-white hover:bg-white/5 rounded-lg" type="button">
+<span>PEOPLE</span>
+<span class="material-symbols-outlined text-[18px] text-[#CBE0DC] accordion-chevron">expand_less</span>
+</button>
+<div class="accordion-panel mt-1 space-y-0.5">
+<a class="min-h-[44px] flex items-center gap-3 px-3 rounded-lg text-sm font-medium text-[#CBE0DC] hover:bg-white/10 hover:text-white" href="#labour">
+<span class="material-symbols-outlined text-[20px]">engineering</span>
+<span class="truncate">Labour</span>
+</a>
+</div>
+</div>
+<!-- SYSTEM (Accordion Group) -->
+<div class="accordion-group">
+<button aria-expanded="true" class="accordion-trigger w-full min-h-[44px] px-3 flex items-center justify-between text-[11px] font-bold tracking-wider text-white hover:bg-white/5 rounded-lg" type="button">
+<span>SYSTEM</span>
+<span class="material-symbols-outlined text-[18px] text-[#CBE0DC] accordion-chevron">expand_less</span>
+</button>
+<div class="accordion-panel mt-1 space-y-0.5">
+<a class="min-h-[44px] flex items-center gap-3 px-3 rounded-lg text-sm font-medium text-[#CBE0DC] hover:bg-white/10 hover:text-white" href="#sms-log">
+<span class="material-symbols-outlined text-[20px]">sms</span>
+<span class="truncate">SMS log</span>
+</a>
+<a class="min-h-[44px] flex items-center gap-3 px-3 rounded-lg text-sm font-medium text-[#CBE0DC] hover:bg-white/10 hover:text-white" href="#import-export">
+<span class="material-symbols-outlined text-[20px]">sync_alt</span>
+<span class="truncate">Import / Export</span>
+</a>
+<a class="min-h-[44px] flex items-center gap-3 px-3 rounded-lg text-sm font-medium text-[#CBE0DC] hover:bg-white/10 hover:text-white" href="#audit-log">
+<span class="material-symbols-outlined text-[20px]">history</span>
+<span class="truncate">Audit log</span>
+</a>
+<a class="min-h-[44px] flex items-center gap-3 px-3 rounded-lg text-sm font-medium text-[#CBE0DC] hover:bg-white/10 hover:text-white" href="#users">
+<span class="material-symbols-outlined text-[20px]">group</span>
+<span class="truncate">Users</span>
+</a>
+</div>
+</div>
+</nav>
+<!-- Pinned Drawer Footer -->
+<div class="border-t border-white/15 px-4 py-3 space-y-1.5 bg-primary shrink-0">
+<div class="flex items-center gap-2 py-1">
+<span class="material-symbols-outlined text-[18px] text-[#CBE0DC] shrink-0">admin_panel_settings</span>
+<p class="text-xs font-medium text-[#CBE0DC] truncate">Platform Super Admin · SUPER_ADMIN</p>
+</div>
+<a class="min-h-[44px] flex items-center justify-between px-2 -mx-2 rounded-lg text-sm font-semibold text-white hover:bg-white/10" href="#platform-console">
+<span>Platform Console →</span>
+</a>
+<a class="min-h-[44px] flex items-center gap-2.5 px-2 -mx-2 rounded-lg text-sm font-medium text-[#CBE0DC] hover:bg-white/10 hover:text-white" href="#public-web">
+<span class="material-symbols-outlined text-[18px]">public</span>
+<span>Public web</span>
+</a>
+<button class="w-full min-h-[44px] mt-1 border border-white/30 rounded-lg text-sm font-semibold text-white hover:bg-white/10 flex items-center justify-center gap-2" type="button">
+<span class="material-symbols-outlined text-[18px]">logout</span>
+<span>Sign out</span>
+</button>
+</div>
+</aside>
+</div>
+<script>
+    const navDrawer = document.getElementById('navDrawer');
+    const drawerScrim = document.getElementById('drawerScrim');
+    const closeDrawerBtn = document.getElementById('closeDrawerBtn');
+    const openDrawerBtn = document.getElementById('openDrawerBtn');
+
+    function closeDrawer() {
+      navDrawer.classList.add('hidden');
+      drawerScrim.classList.add('hidden');
+    }
+
+    function openDrawer() {
+      navDrawer.classList.remove('hidden');
+      drawerScrim.classList.remove('hidden');
+    }
+
+    closeDrawerBtn.addEventListener('click', closeDrawer);
+    drawerScrim.addEventListener('click', closeDrawer);
+    openDrawerBtn.addEventListener('click', openDrawer);
+
+    document.querySelectorAll('.accordion-trigger').forEach((trigger) => {
+      trigger.addEventListener('click', () => {
+        const panel = trigger.nextElementSibling;
+        const chevron = trigger.querySelector('.accordion-chevron');
+        const isExpanded = trigger.getAttribute('aria-expanded') === 'true';
+
+        trigger.setAttribute('aria-expanded', String(!isExpanded));
+        panel.classList.toggle('hidden', isExpanded);
+        chevron.textContent = isExpanded ? 'expand_more' : 'expand_less';
+      });
+    });
+  </script>
+</body></html>

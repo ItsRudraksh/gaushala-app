@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Day Expenses — Gaushala Desk</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&amp;family=Public+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "primary": "#0E3B3E",
+            "background-light": "#f6f8f8",
+            "background-dark": "#131f1f",
+          },
+          fontFamily: {
+            "display": ["Public Sans"]
+          },
+          borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+        },
+      },
+    }
+  </script>
+<style>
+    body {
+      font-family: 'Public Sans', sans-serif;
+      background-color: #F4F7F5;
+      color: #122220;
+    }
+    .font-mono-code {
+      font-family: 'JetBrains Mono', monospace;
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20;
+    }
+  </style>
+</head>
+<body class="bg-[#F4F7F5] text-[#122220] antialiased overflow-x-hidden">
+<!-- Mobile TopNavBar -->
+<header class="flex lg:hidden justify-between items-center w-full px-4 h-14 bg-primary text-white sticky top-0 z-40">
+<div class="flex items-center gap-2.5">
+<span class="material-symbols-outlined text-[22px]">temple_hindu</span>
+<span class="font-display text-base font-bold tracking-tight text-white">Gaushala Desk</span>
+</div>
+<div class="flex items-center gap-1">
+<button aria-label="Refresh" class="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-lg hover:bg-white/10 text-white" onclick="triggerRefresh()" type="button">
+<span class="material-symbols-outlined text-[20px]">refresh</span>
+</button>
+<button aria-label="Menu" class="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-lg hover:bg-white/10 text-white" onclick="toggleMobileDrawer()" type="button">
+<span class="material-symbols-outlined text-[22px]">menu</span>
+</button>
+</div>
+</header>
+<!-- Mobile Off-Canvas Drawer -->
+<div class="fixed inset-0 z-50 hidden lg:hidden" id="mobile-drawer">
+<div class="fixed inset-0 bg-[#122220]/50" onclick="toggleMobileDrawer()"></div>
+<aside class="fixed left-0 top-0 bottom-0 w-72 bg-primary text-white flex flex-col justify-between p-4 overflow-y-auto">
+<div>
+<div class="flex items-center justify-between pb-4 mb-3 border-b border-white/15">
+<div>
+<div class="font-display text-lg font-bold text-white">Gaushala Desk</div>
+<span class="inline-block mt-1 px-2 py-0.5 text-xs font-medium bg-white/15 text-white rounded-full">Vrindavan Dham</span>
+</div>
+<button class="min-w-[44px] min-h-[44px] flex items-center justify-center text-white/80 hover:text-white" onclick="toggleMobileDrawer()" type="button">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+<nav class="space-y-1 text-sm">
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-white/80 hover:bg-white/10 hover:text-white" href="#">
+<span class="material-symbols-outlined text-[18px]">dashboard</span><span>Overview</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-white/80 hover:bg-white/10 hover:text-white" href="#">
+<span class="material-symbols-outlined text-[18px]">temple_hindu</span><span>Gaushalas</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-white/80 hover:bg-white/10 hover:text-white" href="#">
+<span class="material-symbols-outlined text-[18px]">pets</span><span>Cows</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-white/80 hover:bg-white/10 hover:text-white" href="#">
+<span class="material-symbols-outlined text-[18px]">payments</span><span>Donations</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-white font-semibold border-l-4 border-[#9B5306] bg-white/10" href="#">
+<span class="material-symbols-outlined text-[18px]">receipt_long</span><span>Day expenses</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-white/80 hover:bg-white/10 hover:text-white" href="#">
+<span class="material-symbols-outlined text-[18px]">assessment</span><span>Reports</span>
+</a>
+</nav>
+</div>
+<div class="pt-4 border-t border-white/15 space-y-2">
+<a class="flex items-center justify-between px-3 py-2 rounded-lg bg-[#9B5306] text-white text-sm font-semibold" href="#">
+<span>Platform Console</span>
+<span>→</span>
+</a>
+<div class="px-3 py-1.5 text-xs text-white/80 font-mono-code">SUPER_ADMIN · admin@gaushala.in</div>
+</div>
+</aside>
+</div>
+<!-- Desktop Fixed Left SideNavBar (248px / w-[248px]) -->
+<aside class="hidden lg:flex flex-col justify-between fixed left-0 top-0 h-screen w-[248px] bg-primary text-white border-r border-[#CED8D3]/20 px-3 py-4 z-30">
+<!-- Top Brand -->
+<div class="flex flex-col min-h-0 flex-1">
+<div class="px-2 pb-3 mb-2 border-b border-white/15 shrink-0">
+<div class="flex items-center gap-2.5">
+<div class="w-8 h-8 rounded-lg bg-white/10 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[20px] text-white">temple_hindu</span>
+</div>
+<div>
+<div class="font-display text-base font-bold leading-tight text-white">Gaushala Desk</div>
+<span class="inline-block mt-0.5 px-2 py-0.5 text-[11px] font-medium bg-white/15 text-white rounded-full">Vrindavan Dham</span>
+</div>
+</div>
+</div>
+<!-- Scrollable Nav Groups -->
+<nav class="flex-1 overflow-y-auto pr-1 space-y-4 text-[13px] font-medium">
+<!-- Sanctuary Group -->
+<div>
+<div class="px-2.5 mb-1 text-[10px] font-semibold tracking-wider uppercase text-white/50">Sanctuary</div>
+<div class="space-y-0.5">
+<a class="flex items-center gap-2.5 px-2.5 py-1.5 rounded text-white/80 hover:bg-white/10 hover:text-white" href="#">
+<span class="material-symbols-outlined text-[18px]">dashboard</span><span>Overview</span>
+</a>
+<a class="flex items-center gap-2.5 px-2.5 py-1.5 rounded text-white/80 hover:bg-white/10 hover:text-white" href="#">
+<span class="material-symbols-outlined text-[18px]">temple_hindu</span><span>Gaushalas</span>
+</a>
+<a class="flex items-center gap-2.5 px-2.5 py-1.5 rounded text-white/80 hover:bg-white/10 hover:text-white" href="#">
+<span class="material-symbols-outlined text-[18px]">pets</span><span>Cows</span>
+</a>
+<a class="flex items-center gap-2.5 px-2.5 py-1.5 rounded text-white/80 hover:bg-white/10 hover:text-white" href="#">
+<span class="material-symbols-outlined text-[18px]">inventory_2</span><span>Products</span>
+</a>
+<a class="flex items-center gap-2.5 px-2.5 py-1.5 rounded text-white/80 hover:bg-white/10 hover:text-white" href="#">
+<span class="material-symbols-outlined text-[18px]">volunteer_activism</span><span>Adoptions</span>
+</a>
+<a class="flex items-center gap-2.5 px-2.5 py-1.5 rounded text-white/80 hover:bg-white/10 hover:text-white" href="#">
+<span class="material-symbols-outlined text-[18px]">shopping_bag</span><span>Orders</span>
+</a>
+</div>
+</div>
+<!-- Finance Group -->
+<div>
+<div class="px-2.5 mb-1 text-[10px] font-semibold tracking-wider uppercase text-white/50">Finance</div>
+<div class="space-y-0.5">
+<a class="flex items-center gap-2.5 px-2.5 py-1.5 rounded text-white/80 hover:bg-white/10 hover:text-white" href="#">
+<span class="material-symbols-outlined text-[18px]">payments</span><span>Donations</span>
+</a>
+<a class="flex items-center gap-2.5 px-2.5 py-1.5 rounded text-white/80 hover:bg-white/10 hover:text-white" href="#">
+<span class="material-symbols-outlined text-[18px]">account_balance_wallet</span><span>Cash batches</span>
+</a>
+<a class="flex items-center gap-2.5 px-2.5 py-1.5 rounded text-white/80 hover:bg-white/10 hover:text-white" href="#">
+<span class="material-symbols-outlined text-[18px]">redeem</span><span>Kind donations</span>
+</a>
+<a aria-current="page" class="flex items-center gap-2.5 px-2.5 py-1.5 rounded text-white font-semibold border-l-4 border-[#9B5306] bg-white/10" href="#">
+<span class="material-symbols-outlined text-[18px]">receipt_long</span><span>Day expenses</span>
+</a>
+<a class="flex items-center gap-2.5 px-2.5 py-1.5 rounded text-white/80 hover:bg-white/10 hover:text-white" href="#">
+<span class="material-symbols-outlined text-[18px]">handshake</span><span>Sponsor expenses</span>
+</a>
+<a class="flex items-center gap-2.5 px-2.5 py-1.5 rounded text-white/80 hover:bg-white/10 hover:text-white" href="#">
+<span class="material-symbols-outlined text-[18px]">assessment</span><span>Reports</span>
+</a>
+</div>
+</div>
+<!-- Operations Group -->
+<div>
+<div class="px-2.5 mb-1 text-[10px] font-semibold tracking-wider uppercase text-white/50">Operations</div>
+<div class="space-y-0.5">
+<a class="flex items-center gap-2.5 px-2.5 py-1.5 rounded text-white/80 hover:bg-white/10 hover:text-white" href="#">
+<span class="material-symbols-outlined text-[18px]">engineering</span><span>Labour</span>
+</a>
+<a class="flex items-center gap-2.5 px-2.5 py-1.5 rounded text-white/80 hover:bg-white/10 hover:text-white" href="#">
+<span class="material-symbols-outlined text-[18px]">sms</span><span>SMS log</span>
+</a>
+<a class="flex items-center gap-2.5 px-2.5 py-1.5 rounded text-white/80 hover:bg-white/10 hover:text-white" href="#">
+<span class="material-symbols-outlined text-[18px]">sync_alt</span><span>Import / Export</span>
+</a>
+<a class="flex items-center gap-2.5 px-2.5 py-1.5 rounded text-white/80 hover:bg-white/10 hover:text-white" href="#">
+<span class="material-symbols-outlined text-[18px]">history</span><span>Audit log</span>
+</a>
+<a class="flex items-center gap-2.5 px-2.5 py-1.5 rounded text-white/80 hover:bg-white/10 hover:text-white" href="#">
+<span class="material-symbols-outlined text-[18px]">group</span><span>Users</span>
+</a>
+</div>
+</div>
+</nav>
+</div>
+<!-- Bottom Switcher & User Info -->
+<div class="pt-3 mt-2 border-t border-white/15 space-y-2 shrink-0">
+<a class="flex items-center justify-between px-3 py-2 rounded-lg bg-[#9B5306] hover:bg-[#824405] text-white text-xs font-semibold" href="#">
+<span>Platform Console</span>
+<span>→</span>
+</a>
+<div class="space-y-0.5 text-xs">
+<div class="flex items-center gap-2 px-2 py-1 text-white/90">
+<span class="material-symbols-outlined text-[16px] shrink-0">admin_panel_settings</span>
+<span class="truncate">SUPER_ADMIN · admin@gaushala.in</span>
+</div>
+<div class="flex items-center justify-between px-2 pt-1">
+<a class="flex items-center gap-1.5 text-white/75 hover:text-white" href="#">
+<span class="material-symbols-outlined text-[16px]">public</span>
+<span>Public web</span>
+</a>
+<a class="flex items-center gap-1.5 text-white/75 hover:text-white" href="#">
+<span class="material-symbols-outlined text-[16px]">logout</span>
+<span>Sign out</span>
+</a>
+</div>
+</div>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="lg:ml-[248px] min-h-screen pb-24 lg:pb-10">
+<div class="max-w-[1360px] mx-auto px-4 sm:px-6 py-5">
+<!-- 1. Page Header -->
+<div class="flex items-center justify-between gap-4 mb-5">
+<div>
+<h1 class="font-display text-2xl font-bold text-[#122220] tracking-tight">Day Expenses</h1>
+</div>
+<button class="inline-flex items-center gap-2 min-h-[44px] px-4 py-2 rounded-lg bg-white border border-[#CED8D3] text-sm font-medium text-[#122220] hover:bg-[#EAEFED]" onclick="triggerRefresh()" type="button">
+<span class="material-symbols-outlined text-[18px] text-[#455956]">refresh</span>
+<span>Refresh</span>
+</button>
+</div>
+<!-- 2. POS-Style Split Layout -->
+<div class="flex flex-col lg:flex-row gap-5 items-start">
+<!-- Left Category Rail (180px wide on desktop) -->
+<aside class="w-full lg:w-[180px] shrink-0">
+<div class="flex flex-row lg:flex-col gap-1.5 overflow-x-auto lg:overflow-x-visible pb-2 lg:pb-0">
+<button class="category-chip shrink-0 min-h-[44px] w-auto lg:w-full flex items-center gap-2.5 px-3 py-2 rounded-lg bg-white border border-[#CED8D3] text-left text-sm font-medium text-[#122220] hover:bg-[#EAEFED]" onclick="selectCategory(this, 'All')" type="button">
+<span class="w-2.5 h-2.5 rounded-full bg-[#455956] shrink-0"></span>
+<span class="truncate">All</span>
+</button>
+<button class="category-chip shrink-0 min-h-[44px] w-auto lg:w-full flex items-center gap-2.5 px-3 py-2 rounded-lg bg-white border border-[#CED8D3] text-left text-sm font-medium text-[#122220] hover:bg-[#EAEFED]" onclick="selectCategory(this, 'Fodder')" type="button">
+<span class="w-2.5 h-2.5 rounded-full bg-[#0F4D39] shrink-0"></span>
+<span class="truncate">Fodder</span>
+</button>
+<button class="category-chip shrink-0 min-h-[44px] w-auto lg:w-full flex items-center gap-2.5 px-3 py-2 rounded-lg bg-white border border-[#CED8D3] text-left text-sm font-medium text-[#122220] hover:bg-[#EAEFED]" onclick="selectCategory(this, 'Vet / medicine')" type="button">
+<span class="w-2.5 h-2.5 rounded-full bg-[#1B4965] shrink-0"></span>
+<span class="truncate">Vet / medicine</span>
+</button>
+<button class="category-chip shrink-0 min-h-[44px] w-auto lg:w-full flex items-center gap-2.5 px-3 py-2 rounded-lg bg-white border border-[#CED8D3] text-left text-sm font-medium text-[#122220] hover:bg-[#EAEFED]" onclick="selectCategory(this, 'Transport')" type="button">
+<span class="w-2.5 h-2.5 rounded-full bg-[#7A4700] shrink-0"></span>
+<span class="truncate">Transport</span>
+</button>
+<button class="category-chip shrink-0 min-h-[44px] w-auto lg:w-full flex items-center gap-2.5 px-3 py-2 rounded-lg bg-white border border-[#CED8D3] text-left text-sm font-medium text-[#122220] hover:bg-[#EAEFED]" onclick="selectCategory(this, 'Utilities')" type="button">
+<span class="w-2.5 h-2.5 rounded-full bg-[#0E3B3E] shrink-0"></span>
+<span class="truncate">Utilities</span>
+</button>
+<!-- ACTIVE Category: Labour cash -->
+<button class="category-chip shrink-0 min-h-[44px] w-auto lg:w-full flex items-center gap-2.5 px-3 py-2 rounded-lg bg-white border-2 border-[#9B5306] ring-2 ring-[#9B5306]/20 text-left text-sm font-semibold text-[#122220]" onclick="selectCategory(this, 'Labour cash')" type="button">
+<span class="w-2.5 h-2.5 rounded-full bg-[#9B5306] shrink-0"></span>
+<span class="truncate">Labour cash</span>
+</button>
+<button class="category-chip shrink-0 min-h-[44px] w-auto lg:w-full flex items-center gap-2.5 px-3 py-2 rounded-lg bg-white border border-[#CED8D3] text-left text-sm font-medium text-[#122220] hover:bg-[#EAEFED]" onclick="selectCategory(this, 'Repairs')" type="button">
+<span class="w-2.5 h-2.5 rounded-full bg-[#8B1E1E] shrink-0"></span>
+<span class="truncate">Repairs</span>
+</button>
+<button class="category-chip shrink-0 min-h-[44px] w-auto lg:w-full flex items-center gap-2.5 px-3 py-2 rounded-lg bg-white border border-[#CED8D3] text-left text-sm font-medium text-[#122220] hover:bg-[#EAEFED]" onclick="selectCategory(this, 'Misc')" type="button">
+<span class="w-2.5 h-2.5 rounded-full bg-[#5C6B68] shrink-0"></span>
+<span class="truncate">Misc</span>
+</button>
+<button class="category-chip shrink-0 min-h-[44px] w-auto lg:w-full flex items-center gap-2.5 px-3 py-2 rounded-lg bg-white border border-[#CED8D3] text-left text-sm font-medium text-[#122220] hover:bg-[#EAEFED]" onclick="selectCategory(this, 'Feed')" type="button">
+<span class="w-2.5 h-2.5 rounded-full bg-[#2E6F40] shrink-0"></span>
+<span class="truncate">Feed</span>
+</button>
+<!-- Custom Dark Chip: Night Watch -->
+<button class="category-chip shrink-0 min-h-[44px] w-auto lg:w-full flex items-center gap-2.5 px-3 py-2 rounded-lg bg-[#111111] border border-[#111111] text-left text-sm font-medium text-[#FFFFFF] hover:bg-[#222222]" onclick="selectCategory(this, 'Night Watch')" type="button">
+<span class="w-2.5 h-2.5 rounded-full bg-[#FFFFFF] shrink-0"></span>
+<span class="truncate">Night Watch</span>
+</button>
+<!-- + New category inline button -->
+<button class="shrink-0 min-h-[44px] w-auto lg:w-full flex items-center gap-2 px-3 py-2 rounded-lg border border-dashed border-[#CED8D3] text-left text-sm font-medium text-[#455956] hover:bg-[#EAEFED] hover:text-[#122220]" onclick="showToast('New category modal ready')" type="button">
+<span class="material-symbols-outlined text-[18px]">add</span>
+<span class="truncate">New category</span>
+</button>
+</div>
+</aside>
+<!-- Right Workspace -->
+<div class="flex-1 min-w-0 w-full flex flex-col gap-5">
+<!-- Top White Card Panel: Category Ledger Table -->
+<section class="bg-white border border-[#CED8D3] rounded-xl overflow-hidden">
+<!-- Header Row -->
+<div class="px-5 py-4 border-b border-[#CED8D3] flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+<div>
+<h2 class="font-display text-lg font-bold text-[#122220]" id="active-category-title">Labour cash</h2>
+<p class="text-sm text-[#455956]">Mapped directly to an active worker.</p>
+</div>
+<div class="sm:text-right">
+<div class="text-xs font-medium text-[#455956] uppercase tracking-wider">Category Total</div>
+<div class="font-display text-2xl font-bold text-[#122220] tabular-nums">₹14,250</div>
+</div>
+</div>
+<!-- Desktop Table (Sticky #1A3333 Header) -->
+<div class="hidden md:block overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead class="bg-[#1A3333] text-white text-xs font-semibold uppercase tracking-wider sticky top-0">
+<tr>
+<th class="px-5 py-3">Date</th>
+<th class="px-5 py-3">Labourer</th>
+<th class="px-5 py-3">Item</th>
+<th class="px-5 py-3 text-right">Amount</th>
+<th class="px-5 py-3 text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-[#CED8D3] text-sm">
+<tr class="hover:bg-[#F4F7F5]">
+<td class="px-5 py-3.5 tabular-nums text-[#455956]">12 May 2025</td>
+<td class="px-5 py-3.5 font-medium text-[#122220]">Ramesh Kumar</td>
+<td class="px-5 py-3.5 text-[#122220]">Daily shed cleaning &amp; fodder</td>
+<td class="px-5 py-3.5 text-right font-semibold tabular-nums text-[#122220]">₹500.00</td>
+<td class="px-5 py-3.5 text-right">
+<button class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-medium text-[#8B1E1E] hover:bg-[#FCEAEA]" onclick="startDelete(this)" type="button">
+<span class="material-symbols-outlined text-[16px]">delete</span>
+<span>Delete</span>
+</button>
+</td>
+</tr>
+<!-- Row with Inline 2-step Delete Confirmation -->
+<tr class="bg-[#FCEAEA]/40">
+<td class="px-5 py-3.5 tabular-nums text-[#455956]">12 May 2025</td>
+<td class="px-5 py-3.5 font-medium text-[#122220]">Suresh Yadav</td>
+<td class="px-5 py-3.5 text-[#122220]">Milking &amp; calf care</td>
+<td class="px-5 py-3.5 text-right font-semibold tabular-nums text-[#122220]">₹550.00</td>
+<td class="px-5 py-3.5 text-right">
+<div class="inline-flex items-center gap-1.5">
+<span class="text-xs font-semibold text-[#8B1E1E]">Confirm?</span>
+<button class="px-2.5 py-1 rounded bg-[#8B1E1E] text-white text-xs font-semibold hover:bg-[#701616]" onclick="confirmDelete(this)" type="button">Yes</button>
+<button class="px-2.5 py-1 rounded bg-white border border-[#CED8D3] text-[#122220] text-xs font-medium hover:bg-[#EAEFED]" onclick="cancelDelete(this)" type="button">No</button>
+</div>
+</td>
+</tr>
+<tr class="hover:bg-[#F4F7F5]">
+<td class="px-5 py-3.5 tabular-nums text-[#455956]">11 May 2025</td>
+<td class="px-5 py-3.5 font-medium text-[#122220]">Mahesh Tiwari</td>
+<td class="px-5 py-3.5 text-[#122220]">Night watchman shift</td>
+<td class="px-5 py-3.5 text-right font-semibold tabular-nums text-[#122220]">₹600.00</td>
+<td class="px-5 py-3.5 text-right">
+<button class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-medium text-[#8B1E1E] hover:bg-[#FCEAEA]" onclick="startDelete(this)" type="button">
+<span class="material-symbols-outlined text-[16px]">delete</span>
+<span>Delete</span>
+</button>
+</td>
+</tr>
+<tr class="hover:bg-[#F4F7F5]">
+<td class="px-5 py-3.5 tabular-nums text-[#455956]">10 May 2025</td>
+<td class="px-5 py-3.5 font-medium text-[#122220]">Dinesh Verma</td>
+<td class="px-5 py-3.5 text-[#122220]">Chaff cutter operation (2 days)</td>
+<td class="px-5 py-3.5 text-right font-semibold tabular-nums text-[#122220]">₹1,100.00</td>
+<td class="px-5 py-3.5 text-right">
+<button class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-medium text-[#8B1E1E] hover:bg-[#FCEAEA]" onclick="startDelete(this)" type="button">
+<span class="material-symbols-outlined text-[16px]">delete</span>
+<span>Delete</span>
+</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Mobile Stacked Labeled Cards -->
+<div class="md:hidden divide-y divide-[#CED8D3]">
+<div class="p-4 space-y-2">
+<div class="flex items-center justify-between">
+<span class="text-xs font-medium text-[#455956] tabular-nums">12 May 2025</span>
+<span class="text-sm font-bold text-[#122220] tabular-nums">₹500.00</span>
+</div>
+<div class="text-sm font-semibold text-[#122220]">Ramesh Kumar</div>
+<div class="text-sm text-[#455956]">Daily shed cleaning &amp; fodder</div>
+</div>
+<div class="p-4 space-y-2 bg-[#FCEAEA]/40">
+<div class="flex items-center justify-between">
+<span class="text-xs font-medium text-[#455956] tabular-nums">12 May 2025</span>
+<span class="text-sm font-bold text-[#122220] tabular-nums">₹550.00</span>
+</div>
+<div class="text-sm font-semibold text-[#122220]">Suresh Yadav</div>
+<div class="text-sm text-[#455956]">Milking &amp; calf care</div>
+<div class="pt-1 flex items-center gap-2">
+<span class="text-xs font-semibold text-[#8B1E1E]">Confirm?</span>
+<button class="min-h-[36px] px-3 rounded bg-[#8B1E1E] text-white text-xs font-semibold" type="button">Yes</button>
+<button class="min-h-[36px] px-3 rounded bg-white border border-[#CED8D3] text-[#122220] text-xs font-medium" type="button">No</button>
+</div>
+</div>
+</div>
+</section>
+<!-- Bottom Stable 'Add expense' Card -->
+<section class="bg-white border border-[#CED8D3] rounded-xl p-5">
+<div class="flex items-center justify-between mb-4">
+<h3 class="font-display text-base font-bold text-[#122220]">Add expense</h3>
+<span class="text-xs font-medium text-[#455956]">Category: <strong class="text-[#122220]" id="form-category-label">Labour cash</strong></span>
+</div>
+<form class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4" onsubmit="handleAddExpense(event)">
+<!-- Active Labourer -->
+<div class="sm:col-span-2">
+<label class="block text-xs font-semibold text-[#455956] mb-1.5" for="labourer">Active labourer</label>
+<select class="w-full min-h-[44px] rounded-lg border-[#CED8D3] bg-white text-base text-[#122220] focus:border-[#0E3B3E] focus:ring-[#0E3B3E]" id="labourer">
+<option>Ramesh Kumar · ₹500/day</option>
+<option>Suresh Yadav · ₹550/day</option>
+<option>Mahesh Tiwari · ₹600/day</option>
+<option>Dinesh Verma · ₹550/day</option>
+</select>
+</div>
+<!-- Date -->
+<div>
+<label class="block text-xs font-semibold text-[#455956] mb-1.5" for="expense-date">Date</label>
+<input class="w-full min-h-[44px] rounded-lg border-[#CED8D3] bg-white text-base text-[#122220] tabular-nums focus:border-[#0E3B3E] focus:ring-[#0E3B3E]" id="expense-date" type="date" value="2025-05-12"/>
+</div>
+<!-- Voucher -->
+<div>
+<label class="block text-xs font-semibold text-[#455956] mb-1.5" for="voucher">Voucher</label>
+<input class="w-full min-h-[44px] rounded-lg border-[#CED8D3] bg-white text-base font-mono-code text-[#122220] focus:border-[#0E3B3E] focus:ring-[#0E3B3E]" id="voucher" type="text" value="VCH-2025-084"/>
+</div>
+<!-- Item -->
+<div class="sm:col-span-2">
+<label class="block text-xs font-semibold text-[#455956] mb-1.5" for="item">Item</label>
+<input class="w-full min-h-[44px] rounded-lg border-[#CED8D3] bg-white text-base text-[#122220] placeholder-[#455956]/60 focus:border-[#0E3B3E] focus:ring-[#0E3B3E]" id="item" placeholder="e.g. Daily shed cleaning &amp; fodder" type="text"/>
+</div>
+<!-- Qty -->
+<div>
+<label class="block text-xs font-semibold text-[#455956] mb-1.5" for="qty">Qty</label>
+<input class="w-full min-h-[44px] rounded-lg border-[#CED8D3] bg-white text-base text-[#122220] tabular-nums focus:border-[#0E3B3E] focus:ring-[#0E3B3E]" id="qty" min="1" type="number" value="1"/>
+</div>
+<!-- Amount (₹) >=16px font size, tabular-nums -->
+<div>
+<label class="block text-xs font-semibold text-[#455956] mb-1.5" for="amount">Amount (₹)</label>
+<input class="w-full min-h-[44px] rounded-lg border-[#CED8D3] bg-white text-base font-semibold text-[#122220] tabular-nums focus:border-[#0E3B3E] focus:ring-[#0E3B3E]" id="amount" step="0.01" type="number" value="500"/>
+</div>
+<!-- Note -->
+<div class="sm:col-span-2 lg:col-span-3">
+<label class="block text-xs font-semibold text-[#455956] mb-1.5" for="note">Note</label>
+<input class="w-full min-h-[44px] rounded-lg border-[#CED8D3] bg-white text-base text-[#122220] placeholder-[#455956]/60 focus:border-[#0E3B3E] focus:ring-[#0E3B3E]" id="note" placeholder="Optional remarks or shift details" type="text"/>
+</div>
+<!-- Submit Button -->
+<div class="flex items-end">
+<button class="w-full min-h-[44px] px-5 py-2.5 rounded-lg bg-[#9B5306] hover:bg-[#B45309] text-white text-sm font-semibold" type="submit">
+                  Add expense
+                </button>
+</div>
+</form>
+</section>
+</div>
+</div>
+</div>
+</main>
+<!-- Mobile BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-40 flex lg:hidden justify-around items-center px-2 py-1.5 bg-white border-t border-[#CED8D3]">
+<a class="flex flex-col items-center justify-center text-[#455956] px-3 py-1.5 min-h-[44px]" href="#">
+<span class="material-symbols-outlined text-[20px]">dashboard</span>
+<span class="text-xs font-medium">Overview</span>
+</a>
+<a class="flex flex-col items-center justify-center text-[#455956] px-3 py-1.5 min-h-[44px]" href="#">
+<span class="material-symbols-outlined text-[20px]">pets</span>
+<span class="text-xs font-medium">Cows</span>
+</a>
+<a class="flex flex-col items-center justify-center text-[#455956] px-3 py-1.5 min-h-[44px]" href="#">
+<span class="material-symbols-outlined text-[20px]">payments</span>
+<span class="text-xs font-medium">Donations</span>
+</a>
+<button class="flex flex-col items-center justify-center bg-[#9B5306]/15 text-[#9B5306] rounded-lg px-3 py-1.5 min-h-[44px]" onclick="toggleMobileDrawer()" type="button">
+<span class="material-symbols-outlined text-[20px]">menu</span>
+<span class="text-xs font-medium">More</span>
+</button>
+</nav>
+<!-- 3. Fixed Bottom-Right Green Toast Notification -->
+<div aria-live="polite" class="fixed bottom-20 lg:bottom-5 right-5 z-50 flex items-center gap-2.5 px-4 py-3 rounded-lg bg-[#E4F3EC] border border-[#0F4D39]/25 text-[#0F4D39] shadow-sm" id="toast-notification" role="status">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span class="text-sm font-semibold" id="toast-message">Expense saved</span>
+</div>
+<script>
+    function toggleMobileDrawer() {
+      const drawer = document.getElementById('mobile-drawer');
+      drawer.classList.toggle('hidden');
+    }
+
+    function selectCategory(btn, name) {
+      document.querySelectorAll('.category-chip').forEach(el => {
+        el.classList.remove('border-2', 'border-[#9B5306]', 'ring-2', 'ring-[#9B5306]/20', 'font-semibold');
+        if (!el.classList.contains('bg-[#111111]')) {
+          el.classList.add('border', 'border-[#CED8D3]', 'font-medium');
+        }
+      });
+      btn.classList.remove('border-[#CED8D3]', 'font-medium');
+      btn.classList.add('border-2', 'border-[#9B5306]', 'ring-2', 'ring-[#9B5306]/20', 'font-semibold');
+      document.getElementById('active-category-title').textContent = name;
+      document.getElementById('form-category-label').textContent = name;
+    }
+
+    function startDelete(btn) {
+      const td = btn.closest('td');
+      const tr = btn.closest('tr');
+      tr.classList.add('bg-[#FCEAEA]/40');
+      td.innerHTML = `
+        <div class="inline-flex items-center gap-1.5">
+          <span class="text-xs font-semibold text-[#8B1E1E]">Confirm?</span>
+          <button type="button" onclick="confirmDelete(this)" class="px-2.5 py-1 rounded bg-[#8B1E1E] text-white text-xs font-semibold hover:bg-[#701616]">Yes</button>
+          <button type="button" onclick="cancelDelete(this)" class="px-2.5 py-1 rounded bg-white border border-[#CED8D3] text-[#122220] text-xs font-medium hover:bg-[#EAEFED]">No</button>
+        </div>
+      `;
+    }
+
+    function confirmDelete(btn) {
+      const tr = btn.closest('tr');
+      tr.remove();
+      showToast('Expense removed');
+    }
+
+    function cancelDelete(btn) {
+      const td = btn.closest('td');
+      const tr = btn.closest('tr');
+      tr.classList.remove('bg-[#FCEAEA]/40');
+      td.innerHTML = `
+        <button type="button" onclick="startDelete(this)" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-medium text-[#8B1E1E] hover:bg-[#FCEAEA]">
+          <span class="material-symbols-outlined text-[16px]">delete</span>
+          <span>Delete</span>
+        </button>
+      `;
+    }
+
+    function handleAddExpense(e) {
+      e.preventDefault();
+      showToast('Expense saved');
+    }
+
+    function triggerRefresh() {
+      showToast('Ledger refreshed');
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast-notification');
+      document.getElementById('toast-message').textContent = msg;
+      toast.classList.remove('hidden');
+    }
+  </script>
+</body></html>

@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>403 · Access Denied — Gaushala Operate</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&amp;family=Public+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "primary": "#0E3B3E",
+            "background-light": "#f6f8f8",
+            "background-dark": "#131f1f",
+          },
+          fontFamily: {
+            "display": ["Public Sans"]
+          },
+          borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+        },
+      },
+    }
+  </script>
+<style>
+    body {
+      font-family: 'Public Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #F4F7F5;
+      color: #122220;
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+    .font-mono-code {
+      font-family: 'JetBrains Mono', monospace;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-background-light text-[#122220] antialiased selection:bg-primary/10 selection:text-primary">
+<!-- Top Brand Header -->
+<header class="w-full bg-white/80 backdrop-blur-sm">
+<div class="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
+<a class="flex items-center gap-3 group focus:outline-none" href="#">
+<!-- Deep-teal arch mark logo -->
+<div class="w-9 h-9 rounded-lg bg-primary flex items-center justify-center shrink-0">
+<svg aria-hidden="true" fill="none" height="20" viewbox="0 0 24 24" width="20">
+<path d="M5 20V11C5 7.13401 8.13401 4 12 4C15.866 4 19 7.13401 19 11V20" stroke="#FFFFFF" stroke-linecap="round" stroke-width="2.2"></path>
+<path d="M9 20V12.5C9 10.8431 10.3431 9.5 12 9.5C13.6569 9.5 15 10.8431 15 12.5V20" stroke="#FDF1DC" stroke-linecap="round" stroke-width="1.8"></path>
+</svg>
+</div>
+<div class="flex flex-col">
+<span class="font-display text-base font-extrabold tracking-tight text-primary leading-tight">Gaushala Operate</span>
+<span class="text-xs font-medium text-[#455956] leading-tight">Civic Sanctuary Registry</span>
+</div>
+</a>
+</div>
+</header>
+<!-- Main Centered Architectural State Card -->
+<main class="flex-1 flex items-center justify-center px-6 py-16">
+<section aria-labelledby="error-heading" class="w-full max-w-[540px] bg-white border border-[#CED8D3] rounded-xl p-8 sm:p-10 shadow-sm">
+<!-- Shield-lock icon inside warm amber/ochre accent container -->
+<div class="mb-6">
+<div class="w-14 h-14 rounded-lg bg-[#FDF1DC] border border-[#9B5306]/20 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary text-[28px]" data-icon="shield_lock">shield_lock</span>
+</div>
+</div>
+<!-- Status eyebrow / code -->
+<p class="text-xs font-bold tracking-wider text-primary tabular-nums mb-2">
+        403 · ACCESS DENIED
+      </p>
+<!-- Main heading -->
+<h1 class="font-display text-2xl sm:text-[26px] font-bold tracking-tight text-[#122220] leading-snug mb-3" id="error-heading">
+        Platform console requires Super Admin access
+      </h1>
+<!-- Explanatory text -->
+<p class="text-[15px] leading-relaxed text-[#455956] mb-6">
+        Your current session does not have permission to open the platform administration console.
+      </p>
+<!-- Current account pill badge -->
+<div class="mb-8">
+<div class="inline-flex items-center gap-2.5 px-3.5 py-2 rounded-full bg-[#EAEFED] border border-[#CED8D3]">
+<span aria-hidden="true" class="w-2 h-2 rounded-full bg-[#9B5306]"></span>
+<span class="text-xs font-semibold text-primary">Platform Admin</span>
+<span aria-hidden="true" class="text-xs text-[#455956]">·</span>
+<span class="text-xs font-mono-code font-medium text-[#455956]">ADMIN</span>
+</div>
+</div>
+<!-- Recovery actions row (>=48px height tap targets) -->
+<div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-2 border-t border-[#EAEFED]">
+<a class="inline-flex items-center justify-center min-h-[48px] px-5 rounded-lg bg-[#9B5306] hover:bg-[#824404] text-white text-sm font-semibold transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-[#9B5306] focus:ring-offset-2" href="#">
+          Return to Operator Desk
+        </a>
+<button class="inline-flex items-center justify-center min-h-[48px] px-5 rounded-lg border border-primary text-primary hover:bg-primary/5 text-sm font-semibold transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2" type="button">
+          Sign out
+        </button>
+</div>
+</section>
+</main>
+<!-- Minimal Footer -->
+<footer class="bg-transparent border-t border-outline-variant dark:border-outline-variant docked full-width bottom-0">
+<div class="flex justify-between items-center w-full px-6 py-4 max-w-7xl mx-auto">
+<span class="font-body text-sm font-medium text-primary dark:text-primary">Gaushala Operate</span>
+<nav aria-label="Footer navigation" class="flex items-center gap-6">
+<a class="font-body text-sm font-medium text-on-surface-variant dark:text-on-surface-variant hover:text-on-surface dark:hover:text-on-surface transition-colors duration-150" href="#">Public web</a>
+<a class="font-body text-sm font-medium text-on-surface-variant dark:text-on-surface-variant hover:text-on-surface dark:hover:text-on-surface transition-colors duration-150" href="#">Management register</a>
+</nav>
+</div>
+</footer>
+</body></html>

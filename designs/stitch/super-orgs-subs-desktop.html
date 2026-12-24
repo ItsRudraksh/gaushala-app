@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Organizations &amp; Subscriptions — Platform Console</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&amp;family=Public+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "primary": "#0E3B3E",
+            "background-light": "#f6f8f8",
+            "background-dark": "#131f1f",
+          },
+          fontFamily: {
+            "display": ["Public Sans"]
+          },
+          borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+        },
+      },
+    }
+  </script>
+<style>
+    body {
+      font-family: 'Public Sans', sans-serif;
+      background-color: #F4F7F5;
+      color: #122220;
+    }
+    .font-mono-code {
+      font-family: 'JetBrains Mono', monospace;
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20;
+    }
+  </style>
+</head>
+<body class="bg-background-light text-[#122220] antialiased min-h-screen flex flex-col md:flex-row">
+<!-- Desktop Fixed Left Sidebar (248px / w-64) -->
+<aside class="hidden md:flex fixed left-0 top-0 h-screen w-64 bg-primary text-white flex-col justify-between px-3 py-4 border-r border-[#09282A] z-30">
+<div>
+<!-- Sidebar Header -->
+<div class="px-3 py-3 mb-4">
+<div class="flex items-center gap-2.5">
+<div class="w-8 h-8 rounded bg-white/10 flex items-center justify-center text-white">
+<span class="material-symbols-outlined text-[20px]">account_balance</span>
+</div>
+<div>
+<div class="font-display text-lg font-bold leading-tight text-white">Platform Console</div>
+<div class="text-xs text-white/70 font-medium">Super Admin</div>
+</div>
+</div>
+</div>
+<!-- Primary Navigation -->
+<nav aria-label="Primary Navigation" class="space-y-1">
+<a class="flex items-center gap-3 py-2.5 text-sm font-medium text-white/80 pl-4 rounded-r hover:bg-white/10 hover:text-white transition-none" href="#tenants">
+<span class="material-symbols-outlined text-[20px]">domain</span>
+<span>Tenants</span>
+</a>
+<a aria-current="page" class="flex items-center gap-3 py-2.5 text-sm text-white font-bold border-l-4 border-[#9B5306] pl-3 bg-white/10 rounded-r transition-none" href="#organizations">
+<span class="material-symbols-outlined text-[20px]">corporate_fare</span>
+<span>Organizations</span>
+</a>
+<a class="flex items-center gap-3 py-2.5 text-sm font-medium text-white/80 pl-4 rounded-r hover:bg-white/10 hover:text-white transition-none" href="#subscriptions">
+<span class="material-symbols-outlined text-[20px]">card_membership</span>
+<span>Subscriptions</span>
+</a>
+</nav>
+</div>
+<!-- Bottom Utility Section -->
+<div class="pt-4 border-t border-white/15 space-y-1">
+<a class="flex items-center justify-between px-3 py-2.5 text-sm font-medium text-white/85 hover:bg-white/10 hover:text-white rounded transition-none" href="#tenant-desk">
+<span class="flex items-center gap-3">
+<span class="material-symbols-outlined text-[20px]">swap_horiz</span>
+<span>Tenant Operator Desk</span>
+</span>
+<span class="text-xs text-white/70">→</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-sm font-medium text-white/85 hover:bg-white/10 hover:text-white rounded transition-none" href="#public-web">
+<span class="material-symbols-outlined text-[20px]">public</span>
+<span>Public web</span>
+</a>
+<form action="/logout" class="pt-1" method="POST">
+<button class="w-full flex items-center justify-between px-3 py-2.5 text-sm font-medium text-white/85 hover:bg-white/10 hover:text-white rounded transition-none text-left" onclick="showToast('Signed out (POST /logout)', 'info')" type="button">
+<span class="flex items-center gap-3">
+<span class="material-symbols-outlined text-[20px]">logout</span>
+<span>Sign out</span>
+</span>
+<span class="font-mono-code text-[11px] text-white/55">POST /logout</span>
+</button>
+</form>
+</div>
+</aside>
+<!-- Mobile Compact Top Bar (56px) -->
+<header class="md:hidden sticky top-0 z-30 h-14 bg-primary text-white flex items-center justify-between px-4">
+<div class="flex items-center gap-2.5">
+<button aria-label="Open navigation menu" class="w-11 h-11 -ml-2 flex items-center justify-center text-white hover:bg-white/10 rounded" onclick="toggleMobileDrawer()" type="button">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<div>
+<div class="font-display text-base font-bold leading-tight">Platform Console</div>
+<div class="text-[11px] text-white/70 leading-tight">Super Admin</div>
+</div>
+</div>
+<a class="text-xs font-medium text-white/90 bg-white/10 px-2.5 py-1.5 rounded" href="#tenant-desk">
+      Tenant Desk →
+    </a>
+</header>
+<!-- Mobile Off-Canvas Drawer -->
+<div class="fixed inset-0 bg-black/40 z-40 hidden md:hidden" id="mobile-drawer-backdrop" onclick="toggleMobileDrawer()"></div>
+<aside class="fixed left-0 top-0 h-screen w-72 bg-primary text-white z-50 transform -translate-x-full md:hidden flex flex-col justify-between px-3 py-4" id="mobile-drawer">
+<div>
+<div class="flex items-center justify-between px-3 py-2 mb-4">
+<div>
+<div class="font-display text-lg font-bold text-white">Platform Console</div>
+<div class="text-xs text-white/70">Super Admin</div>
+</div>
+<button aria-label="Close navigation menu" class="w-11 h-11 flex items-center justify-center text-white/80 hover:text-white rounded" onclick="toggleMobileDrawer()" type="button">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+<nav class="space-y-1">
+<a class="flex items-center gap-3 py-2.5 text-sm font-medium text-white/80 pl-4 rounded-r" href="#tenants">
+<span class="material-symbols-outlined text-[20px]">domain</span>
+<span>Tenants</span>
+</a>
+<a class="flex items-center gap-3 py-2.5 text-sm text-white font-bold border-l-4 border-[#9B5306] pl-3 bg-white/10 rounded-r" href="#organizations">
+<span class="material-symbols-outlined text-[20px]">corporate_fare</span>
+<span>Organizations</span>
+</a>
+<a class="flex items-center gap-3 py-2.5 text-sm font-medium text-white/80 pl-4 rounded-r" href="#subscriptions">
+<span class="material-symbols-outlined text-[20px]">card_membership</span>
+<span>Subscriptions</span>
+</a>
+</nav>
+</div>
+<div class="pt-4 border-t border-white/15 space-y-1">
+<a class="flex items-center justify-between px-3 py-2.5 text-sm font-medium text-white/85 rounded" href="#tenant-desk">
+<span class="flex items-center gap-3">
+<span class="material-symbols-outlined text-[20px]">swap_horiz</span>
+<span>Tenant Operator Desk</span>
+</span>
+<span class="text-xs text-white/70">→</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-sm font-medium text-white/85 rounded" href="#public-web">
+<span class="material-symbols-outlined text-[20px]">public</span>
+<span>Public web</span>
+</a>
+<button class="w-full flex items-center justify-between px-3 py-2.5 text-sm font-medium text-white/85 rounded text-left" onclick="showToast('Signed out (POST /logout)', 'info')" type="button">
+<span class="flex items-center gap-3">
+<span class="material-symbols-outlined text-[20px]">logout</span>
+<span>Sign out</span>
+</span>
+<span class="font-mono-code text-[11px] text-white/55">POST /logout</span>
+</button>
+</div>
+</aside>
+<!-- Main Workspace -->
+<div class="flex-1 md:ml-64 flex flex-col min-h-screen pb-20 md:pb-10">
+<!-- Top Header & Tab Switcher (No border-b per Shell Border Ban; subtle tonal shift) -->
+<header class="bg-white/90 px-4 sm:px-6 lg:px-8 py-4">
+<div class="max-w-7xl mx-auto flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+<div>
+<h1 class="font-display text-xl sm:text-2xl font-extrabold tracking-tight text-[#122220]">
+            Organizations &amp; Subscriptions
+          </h1>
+<p class="text-sm text-[#455956] mt-0.5">
+            Civic Sanctuary Registry · Organization directory and tenant subscription periods
+          </p>
+</div>
+<!-- Segmented Tab Switcher -->
+<div aria-label="Console sections" class="inline-flex items-center bg-[#EAEFED] p-1 rounded-lg border border-[#CED8D3] self-start sm:self-auto" role="tablist">
+<button aria-selected="true" class="px-4 py-2 text-sm font-semibold rounded bg-white text-primary border border-[#CED8D3] transition-none" id="tab-organizations" onclick="switchTab('organizations')" role="tab" type="button">
+            Organizations
+          </button>
+<button aria-selected="false" class="px-4 py-2 text-sm font-medium rounded text-[#455956] hover:text-[#122220] transition-none" id="tab-subscriptions" onclick="switchTab('subscriptions')" role="tab" type="button">
+            Subscriptions
+          </button>
+</div>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-1 px-4 sm:px-6 lg:px-8 py-6 max-w-7xl w-full mx-auto space-y-6">
+<!-- Top Asymmetric Grid: New Organization Form Card + Empty-State Preview Card -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start" id="section-organizations">
+<!-- New Organization Form Card (7 cols) -->
+<section class="lg:col-span-7 bg-white border border-[#CED8D3] rounded-lg p-5 sm:p-6">
+<div class="flex items-center justify-between mb-4">
+<h2 class="font-display text-base font-bold text-[#122220]">New organization</h2>
+<span class="text-xs font-medium text-[#455956] bg-[#EAEFED] px-2.5 py-1 rounded-full">Registry Entry</span>
+</div>
+<form class="space-y-4" id="new-org-form" onsubmit="handleCreateOrg(event)">
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+<div>
+<label class="block text-sm font-semibold text-[#122220] mb-1.5" for="org-name">Organization Name</label>
+<input class="w-full min-h-[44px] px-3 py-2 text-base bg-white border border-[#CED8D3] rounded-lg text-[#122220] placeholder-[#455956]/60 focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary" id="org-name" placeholder="e.g., Vrindavan Seva Sansthan" required="" type="text"/>
+</div>
+<div>
+<label class="block text-sm font-semibold text-[#122220] mb-1.5" for="org-slug">Slug</label>
+<input class="w-full min-h-[44px] px-3 py-2 text-base font-mono-code bg-white border border-[#CED8D3] rounded-lg text-[#122220] placeholder-[#455956]/60 focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary" id="org-slug" placeholder="vrindavan-seva" required="" type="text"/>
+</div>
+</div>
+<div class="flex flex-col sm:flex-row sm:items-end gap-4">
+<div class="flex-1">
+<label class="block text-sm font-semibold text-[#122220] mb-1.5" for="org-email">Contact Email</label>
+<input class="w-full min-h-[44px] px-3 py-2 text-base bg-white border border-[#CED8D3] rounded-lg text-[#122220] placeholder-[#455956]/60 focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary" id="org-email" placeholder="admin@vrindavanseva.org" required="" type="email"/>
+</div>
+<button class="min-h-[44px] px-5 py-2.5 bg-[#9B5306] hover:bg-[#824505] text-white text-sm font-semibold rounded-lg transition-none whitespace-nowrap" type="submit">
+                Create organization
+              </button>
+</div>
+</form>
+</section>
+<!-- Subtle Empty-State Preview Card (5 cols) -->
+<section class="lg:col-span-5 bg-[#EAEFED]/60 border border-dashed border-[#CED8D3] rounded-lg p-5 sm:p-6 flex flex-col justify-between h-full">
+<div>
+<div class="flex items-center justify-between mb-3">
+<span class="text-xs font-semibold uppercase tracking-wider text-[#455956]">Empty-State Preview</span>
+<span class="material-symbols-outlined text-[18px] text-[#455956]">preview</span>
+</div>
+<div class="bg-white border border-[#CED8D3] rounded-lg p-5 text-center">
+<div class="w-10 h-10 rounded-full bg-[#EAEFED] text-[#455956] flex items-center justify-center mx-auto mb-3">
+<span class="material-symbols-outlined text-[20px]">corporate_fare</span>
+</div>
+<p class="text-sm font-semibold text-[#122220]">Create an organization first.</p>
+<p class="text-xs text-[#455956] mt-1 mb-4">Tenants and subscription periods require an active parent organization in the registry.</p>
+<button class="min-h-[44px] px-4 py-2 text-sm font-semibold text-primary bg-[#EAEFED] hover:bg-[#CED8D3]/60 border border-[#CED8D3] rounded-lg transition-none" onclick="document.getElementById('org-name').focus()" type="button">
+                New organization
+              </button>
+</div>
+</div>
+</section>
+</div>
+<!-- Organizations Ledger Table -->
+<section class="bg-white border border-[#CED8D3] rounded-lg overflow-hidden" id="organizations-ledger">
+<div class="px-5 py-4 border-b border-[#CED8D3] flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+<div>
+<h2 class="font-display text-base font-bold text-[#122220]">Organizations Ledger</h2>
+<p class="text-xs text-[#455956]">Showing <span class="tabular-nums font-semibold" id="org-count">5</span> registered organizations</p>
+</div>
+<div class="text-xs text-[#455956] tabular-nums">Page 1 of 1 · 25 rows/page</div>
+</div>
+<!-- Desktop Table -->
+<div class="hidden md:block overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead class="bg-[#1A3333] text-white sticky top-0">
+<tr>
+<th class="px-5 py-3 text-xs font-semibold uppercase tracking-wider">Organization</th>
+<th class="px-5 py-3 text-xs font-semibold uppercase tracking-wider">Slug</th>
+<th class="px-5 py-3 text-xs font-semibold uppercase tracking-wider text-right">Tenants</th>
+<th class="px-5 py-3 text-xs font-semibold uppercase tracking-wider">Created</th>
+<th class="px-5 py-3 text-xs font-semibold uppercase tracking-wider text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-[#CED8D3] text-sm" id="org-table-body">
+<tr class="hover:bg-[#F4F7F5]">
+<td class="px-5 py-3.5 font-semibold text-[#122220]">Shri Krishna Trust</td>
+<td class="px-5 py-3.5 font-mono-code text-xs text-[#455956]">shri-krishna-trust</td>
+<td class="px-5 py-3.5 tabular-nums text-right font-medium">4</td>
+<td class="px-5 py-3.5 tabular-nums text-[#455956]">2025-11-12</td>
+<td class="px-5 py-3.5 text-right">
+<button class="text-xs font-semibold text-[#8B1E1E] hover:underline px-2 py-1" onclick="confirmDeleteRow(this)" type="button">Delete</button>
+</td>
+</tr>
+<tr class="hover:bg-[#F4F7F5]">
+<td class="px-5 py-3.5 font-semibold text-[#122220]">Nandigram Foundation</td>
+<td class="px-5 py-3.5 font-mono-code text-xs text-[#455956]">nandigram-foundation</td>
+<td class="px-5 py-3.5 tabular-nums text-right font-medium">2</td>
+<td class="px-5 py-3.5 tabular-nums text-[#455956]">2025-12-03</td>
+<td class="px-5 py-3.5 text-right">
+<button class="text-xs font-semibold text-[#8B1E1E] hover:underline px-2 py-1" onclick="confirmDeleteRow(this)" type="button">Delete</button>
+</td>
+</tr>
+<tr class="hover:bg-[#F4F7F5]">
+<td class="px-5 py-3.5 font-semibold text-[#122220]">Gokul Charitable Society</td>
+<td class="px-5 py-3.5 font-mono-code text-xs text-[#455956]">gokul-charitable</td>
+<td class="px-5 py-3.5 tabular-nums text-right font-medium">3</td>
+<td class="px-5 py-3.5 tabular-nums text-[#455956]">2026-01-08</td>
+<td class="px-5 py-3.5 text-right">
+<button class="text-xs font-semibold text-[#8B1E1E] hover:underline px-2 py-1" onclick="confirmDeleteRow(this)" type="button">Delete</button>
+</td>
+</tr>
+<tr class="hover:bg-[#F4F7F5]">
+<td class="px-5 py-3.5 font-semibold text-[#122220]">Braj Seva Mandal</td>
+<td class="px-5 py-3.5 font-mono-code text-xs text-[#455956]">braj-seva-mandal</td>
+<td class="px-5 py-3.5 tabular-nums text-right font-medium">1</td>
+<td class="px-5 py-3.5 tabular-nums text-[#455956]">2026-01-24</td>
+<td class="px-5 py-3.5 text-right">
+<button class="text-xs font-semibold text-[#8B1E1E] hover:underline px-2 py-1" onclick="confirmDeleteRow(this)" type="button">Delete</button>
+</td>
+</tr>
+<tr class="hover:bg-[#F4F7F5]">
+<td class="px-5 py-3.5 font-semibold text-[#122220]">Kamdhenu Welfare Trust</td>
+<td class="px-5 py-3.5 font-mono-code text-xs text-[#455956]">kamdhenu-welfare</td>
+<td class="px-5 py-3.5 tabular-nums text-right font-medium">2</td>
+<td class="px-5 py-3.5 tabular-nums text-[#455956]">2026-02-14</td>
+<td class="px-5 py-3.5 text-right">
+<button class="text-xs font-semibold text-[#8B1E1E] hover:underline px-2 py-1" onclick="confirmDeleteRow(this)" type="button">Delete</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Mobile Stacked Cards -->
+<div class="md:hidden divide-y divide-[#CED8D3]">
+<div class="p-4 space-y-2">
+<div class="flex items-center justify-between">
+<span class="font-semibold text-[#122220]">Shri Krishna Trust</span>
+<span class="tabular-nums text-xs font-semibold bg-[#EAEFED] px-2 py-0.5 rounded-full">4 Tenants</span>
+</div>
+<div class="font-mono-code text-xs text-[#455956]">shri-krishna-trust</div>
+<div class="flex items-center justify-between text-xs text-[#455956] pt-1">
+<span class="tabular-nums">Created: 2025-11-12</span>
+<button class="text-[#8B1E1E] font-semibold" type="button">Delete</button>
+</div>
+</div>
+<div class="p-4 space-y-2">
+<div class="flex items-center justify-between">
+<span class="font-semibold text-[#122220]">Nandigram Foundation</span>
+<span class="tabular-nums text-xs font-semibold bg-[#EAEFED] px-2 py-0.5 rounded-full">2 Tenants</span>
+</div>
+<div class="font-mono-code text-xs text-[#455956]">nandigram-foundation</div>
+<div class="flex items-center justify-between text-xs text-[#455956] pt-1">
+<span class="tabular-nums">Created: 2025-12-03</span>
+<button class="text-[#8B1E1E] font-semibold" type="button">Delete</button>
+</div>
+</div>
+</div>
+</section>
+<!-- Subscriptions Period History Table -->
+<section class="bg-white border border-[#CED8D3] rounded-lg overflow-hidden" id="section-subscriptions">
+<div class="px-5 py-4 border-b border-[#CED8D3] flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+<div>
+<h2 class="font-display text-base font-bold text-[#122220]">Subscriptions Period History</h2>
+<p class="text-xs text-[#455956]">Active, expiring, and historical subscription windows across all tenants</p>
+</div>
+<div class="text-xs text-[#455956] tabular-nums">4 records</div>
+</div>
+<div class="hidden md:block overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead class="bg-[#1A3333] text-white sticky top-0">
+<tr>
+<th class="px-5 py-3 text-xs font-semibold uppercase tracking-wider">Tenant</th>
+<th class="px-5 py-3 text-xs font-semibold uppercase tracking-wider">Organization</th>
+<th class="px-5 py-3 text-xs font-semibold uppercase tracking-wider">Period</th>
+<th class="px-5 py-3 text-xs font-semibold uppercase tracking-wider">Status</th>
+<th class="px-5 py-3 text-xs font-semibold uppercase tracking-wider">Notes</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-[#CED8D3] text-sm">
+<tr class="hover:bg-[#F4F7F5]">
+<td class="px-5 py-3.5 font-semibold text-[#122220]">Mathura Gaushala</td>
+<td class="px-5 py-3.5 text-[#455956]">Shri Krishna Trust</td>
+<td class="px-5 py-3.5 tabular-nums whitespace-nowrap text-[#122220]">2026-01-01 → 2026-12-31</td>
+<td class="px-5 py-3.5 whitespace-nowrap">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[#E4F3EC] text-[#0F4D39]">● ACTIVE</span>
+</td>
+<td class="px-5 py-3.5 text-[#455956]">Annual civic sanctuary plan</td>
+</tr>
+<tr class="hover:bg-[#F4F7F5]">
+<td class="px-5 py-3.5 font-semibold text-[#122220]">Barsana Sanctuary</td>
+<td class="px-5 py-3.5 text-[#455956]">Nandigram Foundation</td>
+<td class="px-5 py-3.5 tabular-nums whitespace-nowrap text-[#122220]">2025-04-01 → 2026-03-31</td>
+<td class="px-5 py-3.5 whitespace-nowrap">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[#FDF1DC] text-[#7A4700]">◐ EXPIRING (&lt;=14d)</span>
+</td>
+<td class="px-5 py-3.5 text-[#455956]">Renewal invoice sent</td>
+</tr>
+<tr class="hover:bg-[#F4F7F5]">
+<td class="px-5 py-3.5 font-semibold text-[#122220]">Govardhan Ashram</td>
+<td class="px-5 py-3.5 text-[#455956]">Gokul Charitable Society</td>
+<td class="px-5 py-3.5 tabular-nums whitespace-nowrap text-[#122220]">2025-01-01 → 2025-12-31</td>
+<td class="px-5 py-3.5 whitespace-nowrap">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[#FCEAEA] text-[#8B1E1E]">✕ EXPIRED</span>
+</td>
+<td class="px-5 py-3.5 text-[#455956]">Awaiting trustee sign-off</td>
+</tr>
+<tr class="hover:bg-[#F4F7F5]">
+<td class="px-5 py-3.5 font-semibold text-[#122220]">Radhakund Desk</td>
+<td class="px-5 py-3.5 text-[#455956]">Braj Seva Mandal</td>
+<td class="px-5 py-3.5 tabular-nums whitespace-nowrap text-[#455956]">—</td>
+<td class="px-5 py-3.5 whitespace-nowrap">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[#EAEFED] text-[#455956]">— NONE</span>
+</td>
+<td class="px-5 py-3.5 text-[#455956]">Pending initial provisioning</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Mobile Stacked Cards -->
+<div class="md:hidden divide-y divide-[#CED8D3]">
+<div class="p-4 space-y-1.5">
+<div class="flex items-center justify-between">
+<span class="font-semibold text-[#122220]">Mathura Gaushala</span>
+<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-[#E4F3EC] text-[#0F4D39]">● ACTIVE</span>
+</div>
+<div class="text-xs text-[#455956]">Shri Krishna Trust</div>
+<div class="text-xs tabular-nums text-[#122220]">2026-01-01 → 2026-12-31</div>
+</div>
+<div class="p-4 space-y-1.5">
+<div class="flex items-center justify-between">
+<span class="font-semibold text-[#122220]">Barsana Sanctuary</span>
+<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-[#FDF1DC] text-[#7A4700]">◐ EXPIRING (&lt;=14d)</span>
+</div>
+<div class="text-xs text-[#455956]">Nandigram Foundation</div>
+<div class="text-xs tabular-nums text-[#122220]">2025-04-01 → 2026-03-31</div>
+</div>
+</div>
+</section>
+</main>
+</div>
+<!-- Mobile Bottom Quick-Bar (4 items) -->
+<nav aria-label="Mobile Quick Navigation" class="md:hidden fixed bottom-0 left-0 right-0 bg-white border-t border-[#CED8D3] flex items-center justify-around h-16 z-30">
+<a class="flex flex-col items-center justify-center min-w-[44px] min-h-[44px] text-[#455956]" href="#tenants">
+<span class="material-symbols-outlined text-[20px]">domain</span>
+<span class="text-[11px] font-medium mt-0.5">Tenants</span>
+</a>
+<a class="flex flex-col items-center justify-center min-w-[44px] min-h-[44px] text-primary font-bold" href="#organizations">
+<span class="material-symbols-outlined text-[20px]">corporate_fare</span>
+<span class="text-[11px] mt-0.5">Organizations</span>
+</a>
+<a class="flex flex-col items-center justify-center min-w-[44px] min-h-[44px] text-[#455956]" href="#subscriptions">
+<span class="material-symbols-outlined text-[20px]">card_membership</span>
+<span class="text-[11px] font-medium mt-0.5">Subscriptions</span>
+</a>
+<a class="flex flex-col items-center justify-center min-w-[44px] min-h-[44px] text-[#455956]" href="#tenant-desk">
+<span class="material-symbols-outlined text-[20px]">swap_horiz</span>
+<span class="text-[11px] font-medium mt-0.5">Desk</span>
+</a>
+</nav>
+<!-- Fixed Bottom-Right Toast Container -->
+<div class="fixed bottom-20 md:bottom-6 right-4 md:right-6 z-50 space-y-2" id="toast-container"></div>
+<script>
+    function toggleMobileDrawer() {
+      const drawer = document.getElementById('mobile-drawer');
+      const backdrop = document.getElementById('mobile-drawer-backdrop');
+      const isClosed = drawer.classList.contains('-translate-x-full');
+      if (isClosed) {
+        drawer.classList.remove('-translate-x-full');
+        backdrop.classList.remove('hidden');
+      } else {
+        drawer.classList.add('-translate-x-full');
+        backdrop.classList.add('hidden');
+      }
+    }
+
+    function switchTab(tab) {
+      const orgTab = document.getElementById('tab-organizations');
+      const subTab = document.getElementById('tab-subscriptions');
+      if (tab === 'organizations') {
+        orgTab.className = 'px-4 py-2 text-sm font-semibold rounded bg-white text-primary border border-[#CED8D3] transition-none';
+        orgTab.setAttribute('aria-selected', 'true');
+        subTab.className = 'px-4 py-2 text-sm font-medium rounded text-[#455956] hover:text-[#122220] transition-none';
+        subTab.setAttribute('aria-selected', 'false');
+        document.getElementById('section-organizations').scrollIntoView({ behavior: 'auto', block: 'start' });
+      } else {
+        subTab.className = 'px-4 py-2 text-sm font-semibold rounded bg-white text-primary border border-[#CED8D3] transition-none';
+        subTab.setAttribute('aria-selected', 'true');
+        orgTab.className = 'px-4 py-2 text-sm font-medium rounded text-[#455956] hover:text-[#122220] transition-none';
+        orgTab.setAttribute('aria-selected', 'false');
+        document.getElementById('section-subscriptions').scrollIntoView({ behavior: 'auto', block: 'start' });
+      }
+    }
+
+    function handleCreateOrg(e) {
+      e.preventDefault();
+      const nameInput = document.getElementById('org-name');
+      const slugInput = document.getElementById('org-slug');
+      const emailInput = document.getElementById('org-email');
+
+      const name = nameInput.value.trim();
+      const slug = slugInput.value.trim();
+      if (!name || !slug) return;
+
+      const tbody = document.getElementById('org-table-body');
+      const today = new Date().toISOString().slice(0, 10);
+      const tr = document.createElement('tr');
+      tr.className = 'hover:bg-[#F4F7F5]';
+      tr.innerHTML = `
+        <td class="px-5 py-3.5 font-semibold text-[#122220]"></td>
+        <td class="px-5 py-3.5 font-mono-code text-xs text-[#455956]"></td>
+        <td class="px-5 py-3.5 tabular-nums text-right font-medium">0</td>
+        <td class="px-5 py-3.5 tabular-nums text-[#455956]">${today}</td>
+        <td class="px-5 py-3.5 text-right">
+          <button type="button" onclick="confirmDeleteRow(this)" class="text-xs font-semibold text-[#8B1E1E] hover:underline px-2 py-1">Delete</button>
+        </td>
+      `;
+      tr.children[0].textContent = name;
+      tr.children[1].textContent = slug;
+      tbody.prepend(tr);
+
+      const countEl = document.getElementById('org-count');
+      countEl.textContent = String(tbody.children.length);
+
+      nameInput.value = '';
+      slugInput.value = '';
+      emailInput.value = '';
+      showToast(`Created organization "${name}"`, 'ok');
+    }
+
+    function confirmDeleteRow(btn) {
+      const td = btn.parentElement;
+      td.innerHTML = `
+        <span class="inline-flex items-center gap-2">
+          <button type="button" onclick="deleteRow(this)" class="text-xs font-semibold bg-[#8B1E1E] text-white px-2.5 py-1 rounded">Confirm</button>
+          <button type="button" onclick="cancelDeleteRow(this)" class="text-xs font-medium text-[#455956] hover:text-[#122220] px-1.5 py-1">Cancel</button>
+        </span>
+      `;
+    }
+
+    function cancelDeleteRow(btn) {
+      const td = btn.closest('td');
+      td.innerHTML = `<button type="button" onclick="confirmDeleteRow(this)" class="text-xs font-semibold text-[#8B1E1E] hover:underline px-2 py-1">Delete</button>`;
+    }
+
+    function deleteRow(btn) {
+      const tr = btn.closest('tr');
+      const name = tr.children[0].textContent;
+      tr.remove();
+      const tbody = document.getElementById('org-table-body');
+      document.getElementById('org-count').textContent = String(tbody.children.length);
+      showToast(`Removed "${name}"`, 'info');
+    }
+
+    function showToast(message, type) {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      const colors = type === 'ok'
+        ? 'bg-[#E4F3EC] text-[#0F4D39] border-[#0F4D39]/25'
+        : 'bg-[#E6F0F6] text-[#1B4965] border-[#1B4965]/25';
+      toast.className = `px-4 py-3 rounded-lg border text-sm font-medium ${colors}`;
+      toast.textContent = message;
+      container.appendChild(toast);
+      setTimeout(() => toast.remove(), 3200);
+    }
+  </script>
+</body></html>

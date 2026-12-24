@@ -1,0 +1,266 @@
+﻿<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Gaushala — Adopt, support, and shop with India's Gaushalas</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&amp;family=Public+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "primary": "#0E3B3E",
+            "background-light": "#f6f8f8",
+            "background-dark": "#131f1f",
+          },
+          fontFamily: {
+            "display": ["Public Sans"]
+          },
+          borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+        },
+      },
+    }
+  </script>
+<style>
+    .font-headline {
+      font-family: 'Bricolage Grotesque', sans-serif;
+    }
+    .font-body {
+      font-family: 'Public Sans', sans-serif;
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="font-body bg-[#F4F7F5] text-[#122220] antialiased selection:bg-[#0E3B3E] selection:text-[#FFFFFF] overflow-x-hidden">
+<!-- Mobile App Shell (390px target, fluid up to max-w-md centered) -->
+<div class="min-h-screen flex flex-col w-full max-w-[430px] mx-auto bg-[#F4F7F5] relative">
+<!-- 1. Top Bar (56px solid #0E3B3E sticky) -->
+<header class="sticky top-0 w-full h-14 bg-[#0E3B3E] flex justify-between items-center px-4 z-50">
+<a class="flex items-center gap-2.5 min-h-[44px] active:scale-[0.98] transition-all duration-150" href="#">
+<span class="material-symbols-outlined text-[#FFFFFF] text-[24px]" data-icon="temple_hindu">temple_hindu</span>
+<span class="text-xl font-headline font-bold text-[#FFFFFF] tracking-tight">Gaushala</span>
+</a>
+<button aria-label="Open navigation menu" class="min-w-[44px] min-h-[44px] flex items-center justify-center text-[#FFFFFF] hover:bg-[#1E5B46] rounded-lg active:scale-[0.98] transition-all duration-150" id="menu-toggle-btn" type="button">
+<span class="material-symbols-outlined text-[24px]" data-icon="menu">menu</span>
+</button>
+</header>
+<!-- Slide-over NavigationDrawer -->
+<div aria-hidden="true" class="fixed inset-0 bg-[#122220]/40 z-50 hidden transition-opacity duration-200" id="drawer-backdrop"></div>
+<aside aria-label="Main navigation" class="fixed top-0 left-0 h-full w-72 bg-[#FFFFFF] border-r border-[#CED8D3] shadow-md z-50 transform -translate-x-full transition-transform duration-200 flex flex-col" id="nav-drawer">
+<div class="flex items-center justify-between px-4 h-14 border-b border-[#CED8D3]">
+<span class="text-xl font-headline font-bold text-[#0E3B3E]">Gaushala</span>
+<button aria-label="Close navigation menu" class="min-w-[44px] min-h-[44px] flex items-center justify-center text-[#455956] hover:bg-[#EAEFED] rounded-lg active:scale-[0.98] transition-all duration-150" id="drawer-close-btn" type="button">
+<span class="material-symbols-outlined text-[22px]" data-icon="close">close</span>
+</button>
+</div>
+<nav class="flex flex-col w-full p-4 gap-2">
+<a class="flex items-center gap-3 text-[#0E3B3E] font-semibold bg-[#EAEFED] rounded-lg px-3 py-2.5 min-h-[44px] active:scale-[0.98] transition-all duration-150" href="#cow-adoption">
+<span class="material-symbols-outlined text-[20px]" data-icon="volunteer_activism">volunteer_activism</span>
+<span>Sponsor a Cow</span>
+</a>
+<a class="flex items-center gap-3 text-[#455956] hover:bg-[#EAEFED] hover:text-[#122220] px-3 py-2.5 rounded-lg min-h-[44px] active:scale-[0.98] transition-all duration-150" href="#cow-adoption">
+<span class="material-symbols-outlined text-[20px]" data-icon="home_work">home_work</span>
+<span>Browse Gaushalas</span>
+</a>
+<a class="flex items-center gap-3 text-[#455956] hover:bg-[#EAEFED] hover:text-[#122220] px-3 py-2.5 rounded-lg min-h-[44px] active:scale-[0.98] transition-all duration-150" href="#farm-produce">
+<span class="material-symbols-outlined text-[20px]" data-icon="shopping_basket">shopping_basket</span>
+<span>Farm Produce</span>
+</a>
+<a class="flex items-center gap-3 text-[#455956] hover:bg-[#EAEFED] hover:text-[#122220] px-3 py-2.5 rounded-lg min-h-[44px] active:scale-[0.98] transition-all duration-150" href="#cow-adoption">
+<span class="material-symbols-outlined text-[20px]" data-icon="spa">spa</span>
+<span>Seva</span>
+</a>
+</nav>
+</aside>
+<!-- Main Content -->
+<main class="flex-1 flex flex-col">
+<!-- 2. Canvas & Hero -->
+<section class="px-4 pt-4 pb-6 flex flex-col gap-4">
+<div class="w-full aspect-[16/10] rounded-[10px] overflow-hidden bg-[#EAEFED] border border-[#CED8D3]">
+<img class="w-full h-full object-cover" data-alt="A serene morning courtyard of an Indian Gaushala sanctuary bathed in soft golden-hour sunlight. Indigenous Gir cows with distinctive curved horns and warm reddish-brown coats stand peacefully on a clean lime-washed stone courtyard. Deep sanctuary teal wooden pillars and terracotta roof tiles frame the background, creating a calm, dignified, light-mode architectural aesthetic." src="../assets/hero-courtyard.jpg"/>
+</div>
+<div class="flex flex-col gap-2.5">
+<h1 class="font-headline font-bold text-[28px] leading-[1.15] tracking-tight text-[#0E3B3E]">
+            Adopt, support, and shop with India's Gaushalas
+          </h1>
+<p class="text-[15px] leading-[1.5] text-[#455956]">
+            Sponsor indigenous cows directly at verified sanctuaries and order pure farm produce crafted through traditional seva.
+          </p>
+</div>
+<div class="flex flex-col gap-2.5 pt-1">
+<a class="w-full h-12 bg-[#9B5306] hover:bg-[#824404] text-[#FFFFFF] font-semibold text-[15px] rounded-[8px] flex items-center justify-center active:scale-[0.98] transition-all duration-150" href="#cow-adoption">
+            Sponsor a Cow
+          </a>
+<a class="w-full h-12 bg-[#FFFFFF] hover:bg-[#EAEFED] text-[#0E3B3E] border border-[#0E3B3E] font-semibold text-[15px] rounded-[8px] flex items-center justify-center active:scale-[0.98] transition-all duration-150" href="#cow-adoption">
+            Browse Gaushalas
+          </a>
+</div>
+</section>
+<!-- 3. Summary Strip -->
+<section class="border-y border-[#CED8D3] bg-[#FFFFFF] px-4 py-3">
+<p class="text-[13px] font-medium text-[#455956] tabular-nums text-center">
+          9 Gaushalas · 15 Cows · 14 Products · 6 Adoptions
+        </p>
+</section>
+<!-- 4. Cow Adoption Section -->
+<section class="px-4 py-6 flex flex-col gap-4" id="cow-adoption">
+<div class="flex items-center justify-between">
+<h2 class="font-headline font-bold text-[20px] text-[#122220]">Sponsor a Cow</h2>
+</div>
+<!-- Filter Chip Bar -->
+<div aria-label="Filter cows by breed" class="flex items-center gap-2 overflow-x-auto pb-1 no-scrollbar" role="tablist">
+<button class="breed-chip min-h-[44px] px-4 rounded-[8px] text-[14px] font-semibold bg-[#0E3B3E] text-[#FFFFFF] whitespace-nowrap active:scale-[0.98] transition-all duration-150" data-breed="All" type="button">
+            All
+          </button>
+<button class="breed-chip min-h-[44px] px-4 rounded-[8px] text-[14px] font-medium bg-[#FFFFFF] text-[#455956] border border-[#CED8D3] hover:bg-[#EAEFED] whitespace-nowrap active:scale-[0.98] transition-all duration-150" data-breed="Gir" type="button">
+            Gir
+          </button>
+<button class="breed-chip min-h-[44px] px-4 rounded-[8px] text-[14px] font-medium bg-[#FFFFFF] text-[#455956] border border-[#CED8D3] hover:bg-[#EAEFED] whitespace-nowrap active:scale-[0.98] transition-all duration-150" data-breed="Sahiwal" type="button">
+            Sahiwal
+          </button>
+<button class="breed-chip min-h-[44px] px-4 rounded-[8px] text-[14px] font-medium bg-[#FFFFFF] text-[#455956] border border-[#CED8D3] hover:bg-[#EAEFED] whitespace-nowrap active:scale-[0.98] transition-all duration-150" data-breed="Tharparkar" type="button">
+            Tharparkar
+          </button>
+</div>
+<!-- Full-width 1:1 Square Cow Adoption Card -->
+<article class="bg-[#FFFFFF] border border-[#CED8D3] rounded-[10px] overflow-hidden flex flex-col">
+<div class="w-full aspect-square bg-[#EAEFED] overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A close-up portrait of Ganga, a healthy 5-year-old indigenous Gir cow with a gentle expression, long pendulous ears, and a glossy reddish-brown coat. She stands in a bright, clean lime-wash courtyard with soft morning daylight and subtle deep teal architectural accents in the background, matching a calm light-mode sanctuary aesthetic." src="../assets/stitch-cow-ganga-courtyard.jpg"/>
+</div>
+<div class="p-4 flex flex-col gap-3">
+<div class="flex items-start justify-between gap-2">
+<div class="flex flex-col gap-0.5">
+<h3 class="font-headline font-bold text-[18px] text-[#122220]">Ganga</h3>
+<p class="text-[14px] text-[#455956] tabular-nums">Gir · 5 yrs</p>
+</div>
+<span class="inline-flex items-center px-2.5 py-1 rounded-full text-[12px] font-semibold bg-[#E4F3EC] text-[#0F4D39]">
+                Available
+              </span>
+</div>
+<p class="text-[14px] text-[#455956]">Shri Krishna Gaushala, Vrindavan</p>
+<div class="flex items-center justify-between pt-1 border-t border-[#EAEFED]">
+<span class="font-headline font-bold text-[18px] text-[#122220] tabular-nums">₹1,500/mo</span>
+<button class="min-h-[44px] px-5 bg-[#0E3B3E] hover:bg-[#1E5B46] text-[#FFFFFF] font-semibold text-[14px] rounded-[8px] flex items-center justify-center active:scale-[0.98] transition-all duration-150" type="button">
+                Sponsor Ganga
+              </button>
+</div>
+</div>
+</article>
+</section>
+<!-- 5. Products Section -->
+<section class="px-4 pb-8 flex flex-col gap-4" id="farm-produce">
+<div class="flex items-center justify-between">
+<h2 class="font-headline font-bold text-[20px] text-[#122220]">Farm Produce</h2>
+</div>
+<!-- Full-width 1:1 Square Product Card -->
+<article class="bg-[#FFFFFF] border border-[#CED8D3] rounded-[10px] overflow-hidden flex flex-col">
+<div class="w-full aspect-square bg-[#EAEFED] overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A clean glass jar filled with golden, granular desi bilona cow ghee resting on a pale lime-wash stone surface. Soft natural morning light highlights the rich amber texture of the ghee, with a small brass spoon beside it and muted sanctuary teal and sage foliage softly blurred in the background." src="../assets/product-bilona-ghee.jpg"/>
+</div>
+<div class="p-4 flex flex-col gap-3">
+<div class="flex items-start justify-between gap-2">
+<h3 class="font-headline font-bold text-[18px] text-[#122220]">Ghee (desi bilona)</h3>
+<span class="font-headline font-bold text-[16px] text-[#122220] tabular-nums whitespace-nowrap" id="ghee-price">₹850/500g</span>
+</div>
+<!-- Size Pills -->
+<div aria-label="Select ghee pack size" class="flex items-center gap-2" role="group">
+<button class="size-pill min-h-[44px] px-3.5 rounded-[8px] text-[13px] font-medium bg-[#FFFFFF] text-[#455956] border border-[#CED8D3] hover:bg-[#EAEFED] active:scale-[0.98] transition-all duration-150" data-price="₹450/250g" data-size="250g" type="button">
+                250g
+              </button>
+<button class="size-pill min-h-[44px] px-3.5 rounded-[8px] text-[13px] font-semibold bg-[#0E3B3E] text-[#FFFFFF] border border-[#0E3B3E] active:scale-[0.98] transition-all duration-150" data-price="₹850/500g" data-size="500g" type="button">
+                500g
+              </button>
+<button class="size-pill min-h-[44px] px-3.5 rounded-[8px] text-[13px] font-medium bg-[#FFFFFF] text-[#455956] border border-[#CED8D3] hover:bg-[#EAEFED] active:scale-[0.98] transition-all duration-150" data-price="₹1,600/1kg" data-size="1kg" type="button">
+                1kg
+              </button>
+</div>
+<button class="w-full min-h-[44px] bg-[#0E3B3E] hover:bg-[#1E5B46] text-[#FFFFFF] font-semibold text-[14px] rounded-[8px] flex items-center justify-center active:scale-[0.98] transition-all duration-150" type="button">
+              Order
+            </button>
+</div>
+</article>
+</section>
+</main>
+<!-- 6. Footer -->
+<footer class="w-full bg-[#EAEFED] border-t border-[#CED8D3] px-4 py-6 flex flex-col items-start gap-3">
+<span class="text-base font-headline font-bold text-[#122220]">© Gaushala</span>
+<nav aria-label="Footer links" class="flex flex-col items-start w-full">
+<a class="text-[14px] text-[#455956] hover:text-[#0E3B3E] hover:underline min-h-[44px] flex items-center active:scale-[0.98] transition-all duration-150" href="#">
+          Register a Gaushala
+        </a>
+<a class="text-[14px] text-[#455956] hover:text-[#0E3B3E] hover:underline min-h-[44px] flex items-center active:scale-[0.98] transition-all duration-150" href="#">
+          Download Android APK
+        </a>
+<a class="text-[14px] text-[#455956] hover:text-[#0E3B3E] hover:underline min-h-[44px] flex items-center active:scale-[0.98] transition-all duration-150" href="#">
+          Operator Login
+        </a>
+</nav>
+</footer>
+</div>
+<script>
+    // NavigationDrawer toggle
+    const menuBtn = document.getElementById('menu-toggle-btn');
+    const closeBtn = document.getElementById('drawer-close-btn');
+    const drawer = document.getElementById('nav-drawer');
+    const backdrop = document.getElementById('drawer-backdrop');
+
+    function openDrawer() {
+      drawer.classList.remove('-translate-x-full');
+      backdrop.classList.remove('hidden');
+    }
+
+    function closeDrawer() {
+      drawer.classList.add('-translate-x-full');
+      backdrop.classList.add('hidden');
+    }
+
+    menuBtn.addEventListener('click', openDrawer);
+    closeBtn.addEventListener('click', closeDrawer);
+    backdrop.addEventListener('click', closeDrawer);
+
+    // Breed filter chips interaction
+    const breedChips = document.querySelectorAll('.breed-chip');
+    breedChips.forEach((chip) => {
+      chip.addEventListener('click', () => {
+        breedChips.forEach((c) => {
+          c.classList.remove('bg-[#0E3B3E]', 'text-[#FFFFFF]', 'font-semibold');
+          c.classList.add('bg-[#FFFFFF]', 'text-[#455956]', 'border', 'border-[#CED8D3]', 'font-medium');
+        });
+        chip.classList.remove('bg-[#FFFFFF]', 'text-[#455956]', 'border', 'border-[#CED8D3]', 'font-medium');
+        chip.classList.add('bg-[#0E3B3E]', 'text-[#FFFFFF]', 'font-semibold');
+      });
+    });
+
+    // Product size pills interaction
+    const sizePills = document.querySelectorAll('.size-pill');
+    const gheePrice = document.getElementById('ghee-price');
+    sizePills.forEach((pill) => {
+      pill.addEventListener('click', () => {
+        sizePills.forEach((p) => {
+          p.classList.remove('bg-[#0E3B3E]', 'text-[#FFFFFF]', 'border-[#0E3B3E]', 'font-semibold');
+          p.classList.add('bg-[#FFFFFF]', 'text-[#455956]', 'border-[#CED8D3]', 'font-medium');
+        });
+        pill.classList.remove('bg-[#FFFFFF]', 'text-[#455956]', 'border-[#CED8D3]', 'font-medium');
+        pill.classList.add('bg-[#0E3B3E]', 'text-[#FFFFFF]', 'border-[#0E3B3E]', 'font-semibold');
+        gheePrice.textContent = pill.getAttribute('data-price');
+      });
+    });
+  </script>
+</body></html>

@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Overview · Gaushala Desk — Vrindavan Dham</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&amp;family=Public+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "primary": "#0E3B3E",
+            "background-light": "#f6f8f8",
+            "background-dark": "#131f1f",
+          },
+          fontFamily: {
+            "display": ["Public Sans"]
+          },
+          borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+        },
+      },
+    }
+  </script>
+<style>
+    :root {
+      --canvas: #F4F7F5;
+      --card: #FFFFFF;
+      --plaster: #EAEFED;
+      --ink: #122220;
+      --muted: #455956;
+      --teal: #0E3B3E;
+      --ochre: #9B5306;
+      --border: #CED8D3;
+      --ok-fg: #0F4D39;
+      --ok-bg: #E4F3EC;
+      --warn-fg: #7A4700;
+      --warn-bg: #FDF1DC;
+      --info-fg: #1B4965;
+      --info-bg: #E6F0F6;
+    }
+
+    body {
+      font-family: 'Public Sans', sans-serif;
+      background-color: var(--canvas);
+      color: var(--ink);
+      overflow-x: hidden;
+    }
+
+    .font-mono-code {
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .bg-canvas { background-color: var(--canvas); }
+    .bg-card { background-color: var(--card); }
+    .bg-plaster { background-color: var(--plaster); }
+    .text-ink { color: var(--ink); }
+    .text-muted { color: var(--muted); }
+    .border-sanctuary { border-color: var(--border); }
+    .text-ochre { color: var(--ochre); }
+    .bg-ochre-soft { background-color: var(--warn-bg); }
+    .border-ochre { border-color: var(--ochre); }
+    .bg-ok { background-color: var(--ok-bg); }
+    .text-ok { color: var(--ok-fg); }
+    .bg-warn { background-color: var(--warn-bg); }
+    .text-warn { color: var(--warn-fg); }
+    .bg-info { background-color: var(--info-bg); }
+    .text-info { color: var(--info-fg); }
+  </style>
+</head>
+<body class="bg-canvas text-ink antialiased min-h-screen">
+<!-- 768px Tablet Viewport Container -->
+<div class="max-w-[768px] mx-auto min-h-screen bg-canvas relative flex flex-col">
+<!-- Compact Top Bar (56px height, Deep Sanctuary Teal #0E3B3E) -->
+<header class="sticky top-0 z-30 h-14 bg-primary text-white flex items-center justify-between px-2">
+<div class="flex items-center gap-1 min-w-0">
+<button aria-label="Open navigation drawer" class="w-11 h-11 flex items-center justify-center rounded-lg text-white hover:bg-white/10 transition-none shrink-0" id="drawer-open-btn" type="button">
+<span class="material-symbols-outlined text-[24px]">menu</span>
+</button>
+<div class="flex items-baseline gap-2 min-w-0 pr-2">
+<h1 class="font-display text-base font-bold tracking-tight text-white truncate">Overview</h1>
+<span class="text-xs font-medium text-white/75 truncate hidden sm:inline">Vrindavan Dham</span>
+</div>
+</div>
+<div class="flex items-center gap-1.5 shrink-0">
+<span class="px-2.5 py-1 rounded-full bg-white/15 text-white text-[11px] font-medium tracking-tight whitespace-nowrap">
+          Platform Admin · ADMIN · Write · Delete
+        </span>
+<button aria-label="Refresh overview data" class="w-11 h-11 flex items-center justify-center rounded-lg text-white hover:bg-white/10 transition-none shrink-0" id="refresh-btn" type="button">
+<span class="material-symbols-outlined text-[22px]">refresh</span>
+</button>
+</div>
+</header>
+<!-- Main Content Area (#F4F7F5 canvas, 16px padding, zero overflow) -->
+<main class="flex-1 p-4 pb-24 space-y-4">
+<!-- Action Queue Strip -->
+<section aria-label="Action queue" class="bg-ochre-soft border border-sanctuary rounded-lg px-4 py-3 flex items-center justify-between gap-3">
+<div class="flex items-center gap-2.5 min-w-0">
+<span class="material-symbols-outlined text-ochre text-[20px] shrink-0">account_balance_wallet</span>
+<p class="text-sm font-medium text-ink">
+<span class="tabular-nums font-bold">3</span> unbatched CASH donations awaiting evening close
+          </p>
+</div>
+<a class="text-sm font-semibold text-ochre hover:underline whitespace-nowrap shrink-0 flex items-center gap-1 min-h-[44px] px-1" href="#close-cash-batch">
+<span>Close cash batch</span>
+<span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</a>
+</section>
+<!-- Responsive 3-column / 2-column KPI Grid (7 tabular-nums KPI cards) -->
+<section aria-label="Key sanctuary metrics" class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+<!-- 1. Gaushalas -->
+<div class="bg-card border border-sanctuary rounded-lg p-3.5 flex flex-col justify-between">
+<div class="flex items-center justify-between text-muted mb-2">
+<span class="text-xs font-semibold uppercase tracking-wider">Gaushalas</span>
+<span class="material-symbols-outlined text-[18px] text-primary">temple_hindu</span>
+</div>
+<div class="text-2xl font-bold text-ink tabular-nums">9</div>
+</div>
+<!-- 2. Cows -->
+<div class="bg-card border border-sanctuary rounded-lg p-3.5 flex flex-col justify-between">
+<div class="flex items-center justify-between text-muted mb-2">
+<span class="text-xs font-semibold uppercase tracking-wider">Cows</span>
+<span class="material-symbols-outlined text-[18px] text-primary">pets</span>
+</div>
+<div class="text-2xl font-bold text-ink tabular-nums">15</div>
+</div>
+<!-- 3. Products -->
+<div class="bg-card border border-sanctuary rounded-lg p-3.5 flex flex-col justify-between">
+<div class="flex items-center justify-between text-muted mb-2">
+<span class="text-xs font-semibold uppercase tracking-wider">Products</span>
+<span class="material-symbols-outlined text-[18px] text-primary">inventory_2</span>
+</div>
+<div class="text-2xl font-bold text-ink tabular-nums">14</div>
+</div>
+<!-- 4. Adoptions -->
+<div class="bg-card border border-sanctuary rounded-lg p-3.5 flex flex-col justify-between">
+<div class="flex items-center justify-between text-muted mb-2">
+<span class="text-xs font-semibold uppercase tracking-wider">Adoptions</span>
+<span class="material-symbols-outlined text-[18px] text-primary">volunteer_activism</span>
+</div>
+<div class="text-2xl font-bold text-ink tabular-nums">6</div>
+</div>
+<!-- 5. Orders -->
+<div class="bg-card border border-sanctuary rounded-lg p-3.5 flex flex-col justify-between">
+<div class="flex items-center justify-between text-muted mb-2">
+<span class="text-xs font-semibold uppercase tracking-wider">Orders</span>
+<span class="material-symbols-outlined text-[18px] text-primary">shopping_bag</span>
+</div>
+<div class="text-2xl font-bold text-ink tabular-nums">12</div>
+</div>
+<!-- 6. Donations -->
+<div class="bg-card border border-sanctuary rounded-lg p-3.5 flex flex-col justify-between">
+<div class="flex items-center justify-between text-muted mb-2">
+<span class="text-xs font-semibold uppercase tracking-wider">Donations</span>
+<span class="material-symbols-outlined text-[18px] text-primary">payments</span>
+</div>
+<div class="text-2xl font-bold text-ink tabular-nums">8</div>
+</div>
+<!-- 7. Wallet (spans 2 cols on 2-col, 3 cols on 3-col for clean balance) -->
+<div class="col-span-2 sm:col-span-3 bg-card border border-sanctuary rounded-lg p-3.5 flex items-center justify-between">
+<div class="flex items-center gap-2.5">
+<div class="w-9 h-9 rounded-lg bg-plaster flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[20px]">account_balance_wallet</span>
+</div>
+<div>
+<div class="text-xs font-semibold uppercase tracking-wider text-muted">Wallet</div>
+<div class="text-xs text-muted">Available sanctuary balance</div>
+</div>
+</div>
+<div class="text-2xl font-bold text-ink tabular-nums">₹4,850</div>
+</div>
+</section>
+<!-- Donations vs Expenses 30-day Bar/Area Chart Card -->
+<section aria-label="Donations versus expenses 30-day chart" class="bg-card border border-sanctuary rounded-lg p-4">
+<div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+<div>
+<h2 class="text-base font-bold text-ink">Donations vs Expenses</h2>
+<p class="text-xs text-muted">30-day sanctuary cashflow · INR</p>
+</div>
+<div class="flex items-center gap-4 text-xs font-medium">
+<span class="flex items-center gap-1.5 text-ink">
+<span class="w-2.5 h-2.5 rounded-sm bg-primary inline-block"></span>
+              Donations (<span class="tabular-nums font-semibold">₹1,42,500</span>)
+            </span>
+<span class="flex items-center gap-1.5 text-ink">
+<span class="w-2.5 h-2.5 rounded-sm inline-block" style="background-color: #9B5306;"></span>
+              Expenses (<span class="tabular-nums font-semibold">₹98,200</span>)
+            </span>
+</div>
+</div>
+<!-- Clean SVG Chart with INR tabular-nums labels -->
+<div class="w-full">
+<svg aria-label="30-day Donations vs Expenses bar chart" class="w-full h-44 overflow-visible" role="img" viewbox="0 0 680 180">
+<!-- Horizontal grid lines -->
+<line stroke="#CED8D3" stroke-dasharray="3 3" stroke-width="1" x1="56" x2="672" y1="20" y2="20"></line>
+<line stroke="#CED8D3" stroke-dasharray="3 3" stroke-width="1" x1="56" x2="672" y1="60" y2="60"></line>
+<line stroke="#CED8D3" stroke-dasharray="3 3" stroke-width="1" x1="56" x2="672" y1="100" y2="100"></line>
+<line stroke="#CED8D3" stroke-width="1" x1="56" x2="672" y1="140" y2="140"></line>
+<!-- Y-axis INR labels -->
+<text class="fill-[#455956] text-[10px] tabular-nums" font-family="Public Sans, sans-serif" text-anchor="end" x="48" y="24">₹30,000</text>
+<text class="fill-[#455956] text-[10px] tabular-nums" font-family="Public Sans, sans-serif" text-anchor="end" x="48" y="64">₹20,000</text>
+<text class="fill-[#455956] text-[10px] tabular-nums" font-family="Public Sans, sans-serif" text-anchor="end" x="48" y="104">₹10,000</text>
+<text class="fill-[#455956] text-[10px] tabular-nums" font-family="Public Sans, sans-serif" text-anchor="end" x="48" y="144">₹0</text>
+<!-- 6-week/5-day grouped bars across 30 days -->
+<!-- Period 1: Day 1-5 -->
+<rect fill="#0E3B3E" height="84" rx="2" width="22" x="80" y="56"></rect>
+<rect fill="#9B5306" height="56" rx="2" width="22" x="106" y="84"></rect>
+<text class="fill-[#455956] text-[10px] tabular-nums" font-family="Public Sans, sans-serif" text-anchor="middle" x="104" y="160">Day 1–5</text>
+<!-- Period 2: Day 6-10 -->
+<rect fill="#0E3B3E" height="98" rx="2" width="22" x="182" y="42"></rect>
+<rect fill="#9B5306" height="64" rx="2" width="22" x="208" y="76"></rect>
+<text class="fill-[#455956] text-[10px] tabular-nums" font-family="Public Sans, sans-serif" text-anchor="middle" x="206" y="160">Day 6–10</text>
+<!-- Period 3: Day 11-15 -->
+<rect fill="#0E3B3E" height="72" rx="2" width="22" x="284" y="68"></rect>
+<rect fill="#9B5306" height="76" rx="2" width="22" x="310" y="64"></rect>
+<text class="fill-[#455956] text-[10px] tabular-nums" font-family="Public Sans, sans-serif" text-anchor="middle" x="308" y="160">Day 11–15</text>
+<!-- Period 4: Day 16-20 -->
+<rect fill="#0E3B3E" height="108" rx="2" width="22" x="386" y="32"></rect>
+<rect fill="#9B5306" height="52" rx="2" width="22" x="412" y="88"></rect>
+<text class="fill-[#455956] text-[10px] tabular-nums" font-family="Public Sans, sans-serif" text-anchor="middle" x="410" y="160">Day 16–20</text>
+<!-- Period 5: Day 21-25 -->
+<rect fill="#0E3B3E" height="92" rx="2" width="22" x="488" y="48"></rect>
+<rect fill="#9B5306" height="66" rx="2" width="22" x="514" y="74"></rect>
+<text class="fill-[#455956] text-[10px] tabular-nums" font-family="Public Sans, sans-serif" text-anchor="middle" x="512" y="160">Day 21–25</text>
+<!-- Period 6: Day 26-30 -->
+<rect fill="#0E3B3E" height="112" rx="2" width="22" x="590" y="28"></rect>
+<rect fill="#9B5306" height="60" rx="2" width="22" x="616" y="80"></rect>
+<text class="fill-[#455956] text-[10px] tabular-nums" font-family="Public Sans, sans-serif" text-anchor="middle" x="614" y="160">Day 26–30</text>
+</svg>
+</div>
+</section>
+<!-- Recent Cow Care Updates Card -->
+<section aria-label="Recent cow care updates" class="bg-card border border-sanctuary rounded-lg overflow-hidden">
+<div class="px-4 py-3 border-b border-sanctuary flex items-center justify-between bg-plaster">
+<h2 class="text-sm font-bold text-ink">Recent Cow Care Updates</h2>
+<span class="text-xs font-medium text-muted tabular-nums">3 updates today</span>
+</div>
+<div class="divide-y divide-[#CED8D3]">
+<!-- Row 1: COW-104 -->
+<div class="px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+<div class="flex items-start sm:items-center gap-3 min-w-0">
+<span class="font-mono-code text-xs font-semibold px-2 py-1 rounded bg-plaster text-ink shrink-0">COW-104</span>
+<div class="min-w-0">
+<p class="text-sm font-medium text-ink truncate">Morning mineral supplement &amp; hoof dressing completed</p>
+<p class="text-xs text-muted tabular-nums mt-0.5">Today, 07:45 AM · Dr. R. Sharma</p>
+</div>
+</div>
+<span class="self-start sm:self-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-ok text-ok shrink-0">
+              Completed
+            </span>
+</div>
+<!-- Row 2: COW-089 -->
+<div class="px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+<div class="flex items-start sm:items-center gap-3 min-w-0">
+<span class="font-mono-code text-xs font-semibold px-2 py-1 rounded bg-plaster text-ink shrink-0">COW-089</span>
+<div class="min-w-0">
+<p class="text-sm font-medium text-ink truncate">Follow-up temperature check scheduled for evening round</p>
+<p class="text-xs text-muted tabular-nums mt-0.5">Today, 11:20 AM · Caretaker M. Das</p>
+</div>
+</div>
+<span class="self-start sm:self-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-warn text-warn shrink-0">
+              Monitoring
+            </span>
+</div>
+<!-- Row 3: COW-112 -->
+<div class="px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+<div class="flex items-start sm:items-center gap-3 min-w-0">
+<span class="font-mono-code text-xs font-semibold px-2 py-1 rounded bg-plaster text-ink shrink-0">COW-112</span>
+<div class="min-w-0">
+<p class="text-sm font-medium text-ink truncate">Transferred to Nandgaon Shed B after routine vaccination</p>
+<p class="text-xs text-muted tabular-nums mt-0.5">Today, 02:10 PM · Vet Unit 2</p>
+</div>
+</div>
+<span class="self-start sm:self-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-info text-info shrink-0">
+              Vaccinated
+            </span>
+</div>
+</div>
+</section>
+</main>
+<!-- Fixed Bottom-Right Toast Overlay Card -->
+<div aria-live="polite" class="fixed bottom-20 right-4 z-40 bg-card border border-sanctuary rounded-lg px-3.5 py-2.5 shadow-sm flex items-center gap-2" id="sync-toast" role="status">
+<span class="material-symbols-outlined text-ok text-[18px]">check_circle</span>
+<span class="text-xs font-semibold text-ink tabular-nums">Synced · Just now</span>
+</div>
+<!-- BottomNavBar (4-item mobile/tablet quick-bar) -->
+<nav aria-label="Quick navigation" class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[768px] z-30 bg-card border-t border-sanctuary flex items-center justify-around px-2 py-1.5">
+<a class="flex flex-col items-center justify-center bg-ochre-soft text-ochre rounded-lg px-3 py-1.5 min-w-[64px] min-h-[44px]" href="#overview">
+<span class="material-symbols-outlined text-[20px]">dashboard</span>
+<span class="text-xs font-medium mt-0.5">Overview</span>
+</a>
+<a class="flex flex-col items-center justify-center text-muted hover:bg-plaster rounded-lg px-3 py-1.5 min-w-[64px] min-h-[44px]" href="#cows">
+<span class="material-symbols-outlined text-[20px]">pets</span>
+<span class="text-xs font-medium mt-0.5">Cows</span>
+</a>
+<a class="flex flex-col items-center justify-center text-muted hover:bg-plaster rounded-lg px-3 py-1.5 min-w-[64px] min-h-[44px]" href="#donations">
+<span class="material-symbols-outlined text-[20px]">payments</span>
+<span class="text-xs font-medium mt-0.5">Donations</span>
+</a>
+<button class="flex flex-col items-center justify-center text-muted hover:bg-plaster rounded-lg px-3 py-1.5 min-w-[64px] min-h-[44px]" id="bottom-more-btn" type="button">
+<span class="material-symbols-outlined text-[20px]">menu</span>
+<span class="text-xs font-medium mt-0.5">More</span>
+</button>
+</nav>
+</div>
+<!-- Off-canvas 18rem Navigation Drawer (hidden by default) -->
+<div class="fixed inset-0 bg-black/40 z-50 hidden" id="drawer-backdrop">
+<aside class="w-72 h-full bg-primary text-white flex flex-col justify-between p-4 overflow-y-auto">
+<div>
+<div class="flex items-center justify-between pb-4 border-b border-white/15">
+<div>
+<div class="font-display text-lg font-bold text-white">Gaushala Desk</div>
+<div class="text-xs text-white/75">Vrindavan Dham</div>
+</div>
+<button aria-label="Close navigation drawer" class="w-11 h-11 flex items-center justify-center rounded-lg text-white hover:bg-white/10" id="drawer-close-btn" type="button">
+<span class="material-symbols-outlined text-[22px]">close</span>
+</button>
+</div>
+<nav class="mt-3 space-y-1 text-sm font-medium">
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-none border-l-4 border-ochre text-white font-semibold bg-white/10" href="#overview">
+<span class="material-symbols-outlined text-[20px]">dashboard</span>
+<span>Overview</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-white/80 hover:bg-white/10 hover:text-white" href="#gaushalas">
+<span class="material-symbols-outlined text-[20px]">temple_hindu</span>
+<span>Gaushalas</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-white/80 hover:bg-white/10 hover:text-white" href="#cows">
+<span class="material-symbols-outlined text-[20px]">pets</span>
+<span>Cows</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-white/80 hover:bg-white/10 hover:text-white" href="#products">
+<span class="material-symbols-outlined text-[20px]">inventory_2</span>
+<span>Products</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-white/80 hover:bg-white/10 hover:text-white" href="#adoptions">
+<span class="material-symbols-outlined text-[20px]">volunteer_activism</span>
+<span>Adoptions</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-white/80 hover:bg-white/10 hover:text-white" href="#orders">
+<span class="material-symbols-outlined text-[20px]">shopping_bag</span>
+<span>Orders</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-white/80 hover:bg-white/10 hover:text-white" href="#donations">
+<span class="material-symbols-outlined text-[20px]">payments</span>
+<span>Donations</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-white/80 hover:bg-white/10 hover:text-white" href="#cash-batches">
+<span class="material-symbols-outlined text-[20px]">account_balance_wallet</span>
+<span>Cash batches</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-white/80 hover:bg-white/10 hover:text-white" href="#reports">
+<span class="material-symbols-outlined text-[20px]">assessment</span>
+<span>Reports</span>
+</a>
+</nav>
+</div>
+<div class="pt-4 border-t border-white/15 space-y-2 text-xs">
+<div class="px-3 py-2 rounded bg-white/10 text-white font-medium">
+          Platform Console
+        </div>
+<div class="px-3 py-1 text-white/75">SUPER_ADMIN · admin@gaushala.in</div>
+</div>
+</aside>
+</div>
+<script>
+    (function () {
+      const backdrop = document.getElementById('drawer-backdrop');
+      const openBtn = document.getElementById('drawer-open-btn');
+      const moreBtn = document.getElementById('bottom-more-btn');
+      const closeBtn = document.getElementById('drawer-close-btn');
+      const refreshBtn = document.getElementById('refresh-btn');
+      const toast = document.getElementById('sync-toast');
+
+      function openDrawer() {
+        backdrop.classList.remove('hidden');
+      }
+
+      function closeDrawer() {
+        backdrop.classList.add('hidden');
+      }
+
+      openBtn.addEventListener('click', openDrawer);
+      moreBtn.addEventListener('click', openDrawer);
+      closeBtn.addEventListener('click', closeDrawer);
+      backdrop.addEventListener('click', function (e) {
+        if (e.target === backdrop) closeDrawer();
+      });
+
+      refreshBtn.addEventListener('click', function () {
+        toast.querySelector('span:last-child').textContent = 'Synced · Just now';
+      });
+    })();
+  </script>
+</body></html>

@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Ganga — Cow Adoption Profile | Gaushala</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&amp;family=JetBrains+Mono:wght@400;500&amp;family=Public+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "primary": "#0E3B3E",
+            "background-light": "#f6f8f8",
+            "background-dark": "#131f1f",
+          },
+          fontFamily: {
+            "display": ["Public Sans"]
+          },
+          borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+        },
+      },
+    }
+  </script>
+<style>
+    :root {
+      --canvas: #F4F7F5;
+      --surface: #FFFFFF;
+      --plaster: #EAEFED;
+      --ink: #122220;
+      --muted: #455956;
+      --on-primary: #FFFFFF;
+      --on-primary-muted: #CBE0DC;
+      --saffron: #9B5306;
+      --saffron-hover: #824505;
+      --forest: #1E5B46;
+      --border-hairline: #CED8D3;
+      --status-ok-text: #0F4D39;
+      --status-ok-bg: #E4F3EC;
+    }
+
+    body {
+      background-color: var(--canvas);
+      color: var(--ink);
+      font-family: "Public Sans", sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .font-headline {
+      font-family: "Bricolage Grotesque", sans-serif;
+    }
+
+    .font-body {
+      font-family: "Public Sans", sans-serif;
+    }
+
+    .font-mono-id {
+      font-family: "JetBrains Mono", monospace;
+    }
+
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .bg-surface {
+      background-color: var(--surface);
+    }
+
+    .bg-plaster {
+      background-color: var(--plaster);
+    }
+
+    .text-ink {
+      color: var(--ink);
+    }
+
+    .text-muted {
+      color: var(--muted);
+    }
+
+    .text-on-primary {
+      color: var(--on-primary);
+    }
+
+    .text-on-primary-muted {
+      color: var(--on-primary-muted);
+    }
+
+    .border-outline {
+      border-color: var(--border-hairline);
+    }
+
+    .bg-saffron {
+      background-color: var(--saffron);
+    }
+
+    .bg-saffron:hover {
+      background-color: var(--saffron-hover);
+    }
+
+    .text-status-ok {
+      color: var(--status-ok-text);
+    }
+
+    .bg-status-ok {
+      background-color: var(--status-ok-bg);
+    }
+
+    .dot-status-ok {
+      background-color: var(--status-ok-text);
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+<!-- TopNavBar -->
+<header class="sticky top-0 w-full h-16 z-50 bg-primary">
+<div class="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
+<div class="flex items-center gap-10">
+<a class="text-xl font-headline font-bold text-on-primary tracking-tight" href="#">Gaushala</a>
+<nav aria-label="Main navigation" class="hidden md:flex items-center gap-8">
+<a class="font-body text-sm hover:text-on-primary transition-colors duration-150 text-[#CBE0DC]" href="#">Gaushalas</a>
+<a aria-current="page" class="font-body text-sm text-on-primary font-bold hover:text-on-primary transition-colors duration-150 underline underline-offset-4" href="#">Cows</a>
+<a class="font-body text-sm hover:text-on-primary transition-colors duration-150 text-[#CBE0DC]" href="#">Shop</a>
+</nav>
+</div>
+<div class="flex items-center">
+<a class="font-body text-sm font-medium hover:text-on-primary border rounded-lg px-4 py-2 min-h-[44px] inline-flex items-center transition-colors duration-150 text-on-primary border-[#CBE0DC]" href="#">Operator Login</a>
+</div>
+</div>
+</header>
+<!-- Main Content -->
+<main class="flex-1 w-full">
+<!-- Breadcrumb -->
+<div class="max-w-6xl mx-auto px-6 pt-6 pb-5">
+<a class="inline-flex items-center gap-2 text-sm font-medium text-muted hover:text-ink transition-colors duration-150 min-h-[44px]" href="#">
+<span>← Back to Cows for adoption</span>
+</a>
+</div>
+<!-- Two-Column Asymmetric Layout -->
+<div class="max-w-6xl mx-auto px-6 pb-16">
+<div class="flex flex-col lg:flex-row items-start gap-10">
+<!-- Left Column (60% width) -->
+<div class="w-full lg:w-[60%] space-y-6">
+<!-- 1:1 Portrait Photograph -->
+<div class="w-full aspect-square rounded-lg overflow-hidden border border-outline bg-surface">
+<img alt="Crisp natural documentary portrait photograph of Ganga, a healthy indigenous Indian Gir cow in a sunlit lime-wash courtyard in Vrindavan" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDcLfrZats8u9zP-Y7h8SXrGwJ3Cja1UtxgL0d8hmb7KlOq_rMjLiXGkiWYtG9BBymxfaJEzgEmYjAvINPppIb2zuLvOBFUf-U9PPrJZkTspjQQvxjNJKK_qTlAWX0Wv33Uxv_AxpVrpxNgYLchIdCsBlAwlRk_V60TSHfdhkR7cOVDKdv3iIw4nM57ehhudw5CZJCqb6K4sHZBa6jR-GANIDc0Vx1c_eso39tui9oiwNnfhaZP6oLEGgbyjn-lvg"/>
+</div>
+<!-- Profile Title & Concise Facts Bar -->
+<div class="space-y-3 pt-1">
+<div class="flex flex-wrap items-baseline justify-between gap-3">
+<h1 class="font-headline text-3xl md:text-4xl font-bold text-ink tracking-tight">Ganga</h1>
+<span class="font-mono-id text-xs text-muted">ID: GSH-VRN-042</span>
+</div>
+<div class="flex flex-wrap items-center gap-x-2.5 gap-y-2 text-sm md:text-base text-muted font-body">
+<span class="font-medium text-ink">Gir</span>
+<span aria-hidden="true">·</span>
+<span class="tabular-nums">5 yrs</span>
+<span aria-hidden="true">·</span>
+<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-medium bg-status-ok text-status-ok">
+<span aria-hidden="true" class="w-1.5 h-1.5 rounded-full dot-status-ok"></span>
+                Available
+              </span>
+<span aria-hidden="true">·</span>
+<span>Shri Krishna Gaushala, Vrindavan</span>
+</div>
+</div>
+<!-- Health & Feeding Summary Prose -->
+<section aria-labelledby="care-summary-heading" class="pt-2 border-t border-outline">
+<h2 class="font-headline text-xl font-bold text-ink mb-3" id="care-summary-heading">Health &amp; Daily Care</h2>
+<p class="font-body text-base leading-relaxed text-muted">
+              Ganga is a calm, healthy five-year-old Gir cow who has lived at Shri Krishna Gaushala since 2023. Her day begins at dawn with morning courtyard grazing on fresh seasonal greens, followed by a balanced ration of dry fodder, mineral supplements, and clean well water. She is comfortable around caretakers, receives routine hoof trimming and coat brushing, and rests in the shaded lime-wash verandah during midday hours.
+            </p>
+</section>
+<!-- Dated Care Updates Timeline -->
+<section aria-labelledby="care-updates-heading" class="pt-4 border-t border-outline">
+<h2 class="font-headline text-xl font-bold text-ink mb-4" id="care-updates-heading">Care Updates</h2>
+<ul class="space-y-4">
+<li class="flex items-start gap-3">
+<span aria-hidden="true" class="mt-2 w-2 h-2 rounded-full dot-status-ok shrink-0"></span>
+<p class="font-body text-sm md:text-base text-ink leading-snug">
+<span class="font-medium tabular-nums">18 Dec 2026</span>
+<span class="text-muted"> · Vet Check — Healthy, teeth &amp; hooves cleared</span>
+</p>
+</li>
+<li class="flex items-start gap-3">
+<span aria-hidden="true" class="mt-2 w-2 h-2 rounded-full dot-status-ok shrink-0"></span>
+<p class="font-body text-sm md:text-base text-ink leading-snug">
+<span class="font-medium tabular-nums">12 Dec 2026</span>
+<span class="text-muted"> · Feeding — Green fodder + mineral mix twice daily</span>
+</p>
+</li>
+<li class="flex items-start gap-3">
+<span aria-hidden="true" class="mt-2 w-2 h-2 rounded-full dot-status-ok shrink-0"></span>
+<p class="font-body text-sm md:text-base text-ink leading-snug">
+<span class="font-medium tabular-nums">01 Dec 2026</span>
+<span class="text-muted"> · Vaccination — FMD booster completed</span>
+</p>
+</li>
+</ul>
+</section>
+</div>
+<!-- Right Column (40% width) - Sticky White Hairline Sponsorship Panel -->
+<aside class="w-full lg:w-[40%] lg:sticky lg:top-24">
+<div class="bg-surface border border-outline rounded-lg p-6 space-y-5">
+<div>
+<h2 class="font-headline text-xl font-bold text-ink">Sponsor Ganga</h2>
+</div>
+<!-- 1. Segmented Toggle: Monthly | One-time -->
+<div aria-label="Sponsorship frequency" class="grid grid-cols-2 p-1 rounded-lg bg-plaster border border-outline" role="tablist">
+<button aria-selected="true" class="min-h-[44px] rounded-md text-sm font-semibold bg-surface text-ink border border-outline transition-colors duration-150" id="toggle-monthly" role="tab" type="button">
+                Monthly
+              </button>
+<button aria-selected="false" class="min-h-[44px] rounded-md text-sm font-medium text-muted hover:text-ink border border-transparent transition-colors duration-150" id="toggle-onetime" role="tab" type="button">
+                One-time
+              </button>
+</div>
+<!-- 2. 4 Preset Pills + Custom ₹ Input -->
+<div class="space-y-3">
+<div aria-label="Sponsorship amount presets" class="grid grid-cols-2 gap-2.5" role="group">
+<button class="preset-btn min-h-[44px] rounded-lg border border-outline bg-surface text-ink text-base font-medium tabular-nums hover:border-primary transition-colors duration-150" data-amount="500" type="button">
+                  ₹500
+                </button>
+<button aria-pressed="true" class="preset-btn min-h-[44px] rounded-lg border-2 border-primary bg-plaster text-ink text-base font-semibold tabular-nums transition-colors duration-150" data-amount="1500" type="button">
+                  ₹1,500
+                </button>
+<button class="preset-btn min-h-[44px] rounded-lg border border-outline bg-surface text-ink text-base font-medium tabular-nums hover:border-primary transition-colors duration-150" data-amount="3000" type="button">
+                  ₹3,000
+                </button>
+<button class="preset-btn min-h-[44px] rounded-lg border border-outline bg-surface text-ink text-base font-medium tabular-nums hover:border-primary transition-colors duration-150" data-amount="5000" type="button">
+                  ₹5,000
+                </button>
+</div>
+<div>
+<label class="sr-only" for="custom-amount">Custom amount in INR</label>
+<div class="relative">
+<span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-base font-medium text-muted tabular-nums">₹</span>
+<input class="w-full h-[44px] pl-8 pr-4 rounded-lg border border-outline bg-surface text-base text-ink placeholder:text-muted tabular-nums focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary" id="custom-amount" min="100" placeholder="Custom ₹" step="50" type="number"/>
+</div>
+</div>
+</div>
+<!-- 3. Clear Care Framing & 4. Explicit Recurring Billing Notice -->
+<div class="space-y-1.5 pt-1 border-t border-outline">
+<p class="text-sm font-medium text-ink tabular-nums" id="care-framing">
+                ₹1,500/mo covers dry + green fodder share for 1 cow
+              </p>
+<p class="text-xs text-muted" id="billing-notice">
+                Billed monthly; cancel or pause anytime via sanctuary desk
+              </p>
+</div>
+<!-- 5. Form Inputs (Full Name, Phone, Email) -->
+<form class="space-y-3.5" id="sponsorship-form">
+<div>
+<label class="block text-sm font-medium text-ink mb-1" for="full-name">Full Name</label>
+<input autocomplete="name" class="w-full h-[44px] px-3.5 rounded-lg border border-outline bg-surface text-base text-ink placeholder:text-muted focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary" id="full-name" name="fullName" placeholder="Enter your full name" required="" type="text"/>
+</div>
+<div>
+<label class="block text-sm font-medium text-ink mb-1" for="phone">Phone</label>
+<input autocomplete="tel" class="w-full h-[44px] px-3.5 rounded-lg border border-outline bg-surface text-base text-ink placeholder:text-muted tabular-nums focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary" id="phone" name="phone" placeholder="+91 98765 43210" required="" type="tel"/>
+</div>
+<div>
+<label class="block text-sm font-medium text-ink mb-1" for="email">Email</label>
+<input autocomplete="email" class="w-full h-[44px] px-3.5 rounded-lg border border-outline bg-surface text-base text-ink placeholder:text-muted focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary" id="email" name="email" placeholder="you@example.com" required="" type="email"/>
+</div>
+<!-- 6. Saffron (#9B5306) 48px height 'Sponsor Ganga' button -->
+<button class="w-full h-12 rounded-lg bg-saffron text-on-primary font-body text-base font-semibold transition-colors duration-150 cursor-pointer" type="submit">
+                Sponsor Ganga
+              </button>
+<p class="hidden text-sm font-medium text-status-ok bg-status-ok rounded-lg px-3.5 py-2.5" id="form-feedback" role="status"></p>
+</form>
+</div>
+</aside>
+</div>
+</div>
+</main>
+<!-- Utility Footer -->
+<footer class="w-full bg-surface border-t border-outline">
+<div class="max-w-7xl mx-auto px-6 py-8 flex flex-col md:flex-row items-center justify-between gap-4 font-body text-sm">
+<p class="text-muted">© 2025 Gaushala. All rights reserved.</p>
+<nav aria-label="Footer navigation" class="flex flex-wrap items-center justify-center gap-6">
+<a class="text-muted hover:text-primary transition-colors duration-150" href="#">Browse Gaushalas</a>
+<a class="text-ink font-medium hover:text-primary transition-colors duration-150" href="#">Sponsor a Cow</a>
+<a class="text-muted hover:text-primary transition-colors duration-150" href="#">Register Gaushala</a>
+<a class="text-muted hover:text-primary transition-colors duration-150" href="#">Download APK</a>
+<a class="text-muted hover:text-primary transition-colors duration-150" href="#">Operator Login</a>
+</nav>
+</div>
+</footer>
+<script>
+    (function () {
+      let frequency = "monthly";
+      let selectedAmount = 1500;
+
+      const toggleMonthly = document.getElementById("toggle-monthly");
+      const toggleOnetime = document.getElementById("toggle-onetime");
+      const presetButtons = document.querySelectorAll(".preset-btn");
+      const customInput = document.getElementById("custom-amount");
+      const careFraming = document.getElementById("care-framing");
+      const billingNotice = document.getElementById("billing-notice");
+      const form = document.getElementById("sponsorship-form");
+      const formFeedback = document.getElementById("form-feedback");
+
+      function formatINR(num) {
+        return "₹" + Number(num).toLocaleString("en-IN");
+      }
+
+      function updateFraming() {
+        const amtText = formatINR(selectedAmount);
+        if (frequency === "monthly") {
+          careFraming.textContent = amtText + "/mo covers dry + green fodder share for 1 cow";
+          billingNotice.textContent = "Billed monthly; cancel or pause anytime via sanctuary desk";
+        } else {
+          careFraming.textContent = amtText + " one-time contribution supports dry + green fodder for Ganga";
+          billingNotice.textContent = "Single contribution; no recurring charges";
+        }
+      }
+
+      function setFrequency(nextFreq) {
+        frequency = nextFreq;
+        const isMonthly = frequency === "monthly";
+
+        toggleMonthly.setAttribute("aria-selected", String(isMonthly));
+        toggleOnetime.setAttribute("aria-selected", String(!isMonthly));
+
+        if (isMonthly) {
+          toggleMonthly.className = "min-h-[44px] rounded-md text-sm font-semibold bg-surface text-ink border border-outline transition-colors duration-150";
+          toggleOnetime.className = "min-h-[44px] rounded-md text-sm font-medium text-muted hover:text-ink border border-transparent transition-colors duration-150";
+        } else {
+          toggleOnetime.className = "min-h-[44px] rounded-md text-sm font-semibold bg-surface text-ink border border-outline transition-colors duration-150";
+          toggleMonthly.className = "min-h-[44px] rounded-md text-sm font-medium text-muted hover:text-ink border border-transparent transition-colors duration-150";
+        }
+        updateFraming();
+      }
+
+      function clearPresetSelection() {
+        presetButtons.forEach((btn) => {
+          btn.setAttribute("aria-pressed", "false");
+          btn.className = "preset-btn min-h-[44px] rounded-lg border border-outline bg-surface text-ink text-base font-medium tabular-nums hover:border-primary transition-colors duration-150";
+        });
+      }
+
+      toggleMonthly.addEventListener("click", () => setFrequency("monthly"));
+      toggleOnetime.addEventListener("click", () => setFrequency("onetime"));
+
+      presetButtons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          clearPresetSelection();
+          btn.setAttribute("aria-pressed", "true");
+          btn.className = "preset-btn min-h-[44px] rounded-lg border-2 border-primary bg-plaster text-ink text-base font-semibold tabular-nums transition-colors duration-150";
+          selectedAmount = Number(btn.dataset.amount);
+          customInput.value = "";
+          updateFraming();
+        });
+      });
+
+      customInput.addEventListener("input", () => {
+        const val = Number(customInput.value);
+        if (val > 0) {
+          clearPresetSelection();
+          selectedAmount = val;
+          updateFraming();
+        }
+      });
+
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const name = document.getElementById("full-name").value.trim();
+        formFeedback.textContent = "Thank you, " + name + ". Your " + formatINR(selectedAmount) + (frequency === "monthly" ? "/mo" : "") + " sponsorship request for Ganga has been recorded.";
+        formFeedback.classList.remove("hidden");
+      });
+    })();
+  </script>
+</body></html>

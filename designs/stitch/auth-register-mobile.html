@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Register — Gaushala Operate</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&amp;family=Public+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "primary": "#0E3B3E",
+            "background-light": "#f6f8f8",
+            "background-dark": "#131f1f",
+          },
+          fontFamily: {
+            "display": ["Public Sans"]
+          },
+          borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+        },
+      },
+    }
+  </script>
+<style>
+    :root {
+      --canvas: #F4F7F5;
+      --surface: #FFFFFF;
+      --ink: #122220;
+      --muted: #455956;
+      --border-hairline: #CED8D3;
+      --saffron: #9B5306;
+      --saffron-hover: #7E4305;
+      --status-ok-bg: #E4F3EC;
+      --status-ok-ink: #0F4D39;
+    }
+    body {
+      background-color: var(--canvas);
+      color: var(--ink);
+      font-family: 'Public Sans', sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    .font-mono-code {
+      font-family: 'JetBrains Mono', monospace;
+    }
+    .registry-card {
+      background-color: var(--surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: 8px;
+    }
+    .registry-label {
+      color: var(--muted);
+    }
+    .registry-input {
+      background-color: var(--surface);
+      border: 1px solid var(--border-hairline);
+      color: var(--ink);
+      border-radius: 6px;
+    }
+    .registry-input::placeholder {
+      color: #6B7D7A;
+    }
+    .registry-input:focus {
+      outline: 2px solid #0E3B3E;
+      outline-offset: 0px;
+      border-color: #0E3B3E;
+      box-shadow: none;
+    }
+    .btn-saffron {
+      background-color: var(--saffron);
+      color: #FFFFFF;
+      border-radius: 6px;
+    }
+    .btn-saffron:hover {
+      background-color: var(--saffron-hover);
+    }
+    .btn-saffron:focus-visible {
+      outline: 2px solid #0E3B3E;
+      outline-offset: 2px;
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="font-display min-h-screen flex flex-col">
+<!-- TopAppBar -->
+<header class="bg-primary text-white sticky top-0 z-30 w-full h-14 flex items-center justify-between px-4">
+<div class="flex items-center gap-2">
+<a aria-label="Back" class="min-h-[44px] min-w-[44px] -ml-2 flex items-center justify-center rounded-lg text-white hover:bg-white/10 transition-colors" href="#operator-login">
+<span class="material-symbols-outlined" data-icon="arrow_back">arrow_back</span>
+</a>
+<h1 class="text-lg font-bold tracking-tight text-white">Register</h1>
+</div>
+<div aria-hidden="true" class="w-11"></div>
+</header>
+<!-- Main Content -->
+<main class="flex-1 w-full max-w-[390px] mx-auto px-4 pt-5 pb-8">
+<form class="registry-card p-5 space-y-4" id="registration-form" novalidate="">
+<div class="pb-1">
+<h2 class="text-base font-bold text-[#122220] tracking-tight">Sanctuary Management Request</h2>
+<p class="text-sm registry-label mt-0.5">Submit your gaushala details for onboarding.</p>
+</div>
+<!-- 1. Full Name -->
+<div class="space-y-1.5">
+<label class="block text-sm font-medium registry-label" for="full-name">Full Name</label>
+<input autocomplete="name" class="registry-input w-full h-12 px-3.5 text-base" id="full-name" name="fullName" placeholder="e.g. Rajeshwari Sharma" required="" type="text"/>
+</div>
+<!-- 2. Organization name -->
+<div class="space-y-1.5">
+<label class="block text-sm font-medium registry-label" for="org-name">Organization name</label>
+<input autocomplete="organization" class="registry-input w-full h-12 px-3.5 text-base" id="org-name" name="organizationName" placeholder="e.g. Shree Kamdhenu Seva Trust" required="" type="text"/>
+</div>
+<!-- 3. Phone -->
+<div class="space-y-1.5">
+<label class="block text-sm font-medium registry-label" for="phone">Phone</label>
+<input autocomplete="tel" class="registry-input w-full h-12 px-3.5 text-base tabular-nums" id="phone" name="phone" placeholder="+91 98765 43210" required="" type="tel"/>
+</div>
+<!-- 4. Email -->
+<div class="space-y-1.5">
+<label class="block text-sm font-medium registry-label" for="email">Email</label>
+<input autocomplete="email" class="registry-input w-full h-12 px-3.5 text-base" id="email" name="email" placeholder="admin@kamdhenuseva.org" required="" type="email"/>
+</div>
+<!-- 5. Gaushala name -->
+<div class="space-y-1.5">
+<label class="block text-sm font-medium registry-label" for="gaushala-name">Gaushala name</label>
+<input class="registry-input w-full h-12 px-3.5 text-base" id="gaushala-name" name="gaushalaName" placeholder="e.g. Nandini Gau Sanctuary" required="" type="text"/>
+</div>
+<!-- 6. Slug -->
+<div class="space-y-1.5">
+<label class="block text-sm font-medium registry-label" for="slug">Slug</label>
+<input autocapitalize="none" autocomplete="off" class="registry-input font-mono-code w-full h-12 px-3.5 text-base" id="slug" name="slug" placeholder="your-slug" required="" spellcheck="false" type="text"/>
+<p class="font-mono-code text-xs registry-label pt-0.5 break-all" id="slug-preview">your-slug.gauteerath.org</p>
+</div>
+<!-- 7. City -->
+<div class="space-y-1.5">
+<label class="block text-sm font-medium registry-label" for="city">City</label>
+<input autocomplete="address-level2" class="registry-input w-full h-12 px-3.5 text-base" id="city" name="city" placeholder="e.g. Jaipur" required="" type="text"/>
+</div>
+<!-- 8. State -->
+<div class="space-y-1.5">
+<label class="block text-sm font-medium registry-label" for="state">State</label>
+<input autocomplete="address-level1" class="registry-input w-full h-12 px-3.5 text-base" id="state" name="state" placeholder="e.g. Rajasthan" required="" type="text"/>
+</div>
+<!-- Helper & CTA -->
+<div class="pt-2 space-y-3">
+<p class="text-sm registry-label leading-snug">Super admin activates the subscription and issues admin credentials.</p>
+<button class="btn-saffron w-full h-12 px-4 text-base font-semibold flex items-center justify-center transition-colors" type="submit">
+          Submit request
+        </button>
+</div>
+</form>
+</main>
+<!-- Footer -->
+<footer class="w-full px-4 py-6 flex flex-col items-center justify-center gap-2 border-t border-[#CED8D3] bg-[#FFFFFF]">
+<div class="flex items-center justify-center gap-6">
+<a class="min-h-[44px] inline-flex items-center text-sm font-semibold text-primary underline underline-offset-4 hover:opacity-80" href="#operator-login">Operator login</a>
+<a class="min-h-[44px] inline-flex items-center text-sm font-medium registry-label hover:text-primary underline underline-offset-4" href="#public-web">Public web</a>
+</div>
+<p class="text-sm font-semibold text-[#122220]">Gaushala Operate</p>
+</footer>
+<!-- Fixed bottom-right overlay toast -->
+<div aria-live="polite" class="hidden fixed bottom-4 right-4 z-50 max-w-[340px] rounded-lg border border-[#0F4D39]/20 bg-[#E4F3EC] text-[#0F4D39] px-4 py-3 text-sm font-medium shadow-sm" id="toast" role="status">
+    Registration request submitted.
+  </div>
+<script>
+    (function () {
+      const slugInput = document.getElementById('slug');
+      const slugPreview = document.getElementById('slug-preview');
+      const form = document.getElementById('registration-form');
+      const toast = document.getElementById('toast');
+      let toastTimer = null;
+
+      if (slugInput && slugPreview) {
+        slugInput.addEventListener('input', function () {
+          const cleaned = slugInput.value
+            .toLowerCase()
+            .replace(/[^a-z0-9-]/g, '-')
+            .replace(/-+/g, '-')
+            .replace(/^-|-$/g, '');
+          slugPreview.textContent = (cleaned || 'your-slug') + '.gauteerath.org';
+        });
+      }
+
+      if (form && toast) {
+        form.addEventListener('submit', function (e) {
+          e.preventDefault();
+          toast.classList.remove('hidden');
+          clearTimeout(toastTimer);
+          toastTimer = setTimeout(function () {
+            toast.classList.add('hidden');
+          }, 3500);
+        });
+      }
+    })();
+  </script>
+</body></html>

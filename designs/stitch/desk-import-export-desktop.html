@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Import / Export — Gaushala Desk</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&amp;family=Public+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "primary": "#0E3B3E",
+            "background-light": "#f6f8f8",
+            "background-dark": "#131f1f",
+          },
+          fontFamily: {
+            "display": ["Public Sans"]
+          },
+          borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+        },
+      },
+    }
+  </script>
+<style>
+    :root {
+      --canvas: #F4F7F5;
+      --surface: #FFFFFF;
+      --plaster: #EAEFED;
+      --table-header: #1A3333;
+      --ink: #122220;
+      --muted: #455956;
+      --accent: #9B5306;
+      --border: #CED8D3;
+      --ok-text: #0F4D39;
+      --ok-bg: #E4F3EC;
+      --info-text: #1B4965;
+      --info-bg: #E6F0F6;
+      --danger-text: #8B1E1E;
+      --danger-bg: #FCEAEA;
+    }
+
+    body {
+      font-family: 'Public Sans', sans-serif;
+      background-color: var(--canvas);
+      color: var(--ink);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .font-mono-tech {
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20;
+      font-size: 20px;
+      line-height: 1;
+    }
+
+    .bg-canvas { background-color: var(--canvas); }
+    .bg-surface { background-color: var(--surface); }
+    .bg-plaster { background-color: var(--plaster); }
+    .bg-table-header { background-color: var(--table-header); }
+    .text-ink { color: var(--ink); }
+    .text-muted { color: var(--muted); }
+    .border-sanctuary { border-color: var(--border); }
+    .bg-accent { background-color: var(--accent); }
+    .border-accent { border-color: var(--accent); }
+
+    .badge-ok {
+      background-color: var(--ok-bg);
+      color: var(--ok-text);
+    }
+    .badge-info {
+      background-color: var(--info-bg);
+      color: var(--info-text);
+    }
+    .badge-danger {
+      background-color: var(--danger-bg);
+      color: var(--danger-text);
+    }
+
+    .sidebar-rail {
+      width: 248px;
+    }
+
+    @media (min-width: 1024px) {
+      .main-with-rail {
+        margin-left: 248px;
+      }
+    }
+  </style>
+</head>
+<body class="bg-canvas text-ink min-h-screen overflow-x-hidden">
+<!-- Desktop Fixed Left Sidebar (SideNavBar) -->
+<aside class="hidden lg:flex flex-col justify-between fixed left-0 top-0 h-screen sidebar-rail bg-primary text-white border-r border-sanctuary z-40 select-none">
+<div class="flex flex-col min-h-0 flex-1">
+<!-- Brand Header -->
+<div class="px-4 pt-4 pb-3 border-b border-white/10">
+<div class="flex items-center gap-3">
+<div aria-label="Gaushala Desk sanctuary emblem" class="w-9 h-9 rounded-lg bg-white/10 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-white">temple_hindu</span>
+</div>
+<div class="min-w-0">
+<div class="font-display text-lg font-bold text-white leading-tight truncate">Gaushala Desk</div>
+<div class="text-xs text-white/75 truncate">Vrindavan Dham</div>
+</div>
+</div>
+<button class="mt-3 w-full h-9 px-3 rounded-lg bg-accent text-white text-xs font-semibold flex items-center justify-between hover:opacity-95 transition-none" onclick="showToast('Switched to Platform Console view')" type="button">
+<span>Platform Console</span>
+<span class="material-symbols-outlined text-white" style="font-size: 16px;">swap_horiz</span>
+</button>
+</div>
+<!-- Navigation Rail -->
+<nav aria-label="Primary Navigation" class="flex-1 overflow-y-auto py-2 px-2 space-y-0.5">
+<a class="flex items-center gap-3 px-3 py-2 rounded text-sm font-medium text-white/80 hover:bg-white/10 hover:text-white transition-none" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span>Overview</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded text-sm font-medium text-white/80 hover:bg-white/10 hover:text-white transition-none" href="#">
+<span class="material-symbols-outlined">temple_hindu</span>
+<span>Gaushalas</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded text-sm font-medium text-white/80 hover:bg-white/10 hover:text-white transition-none" href="#">
+<span class="material-symbols-outlined">pets</span>
+<span>Cows</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded text-sm font-medium text-white/80 hover:bg-white/10 hover:text-white transition-none" href="#">
+<span class="material-symbols-outlined">inventory_2</span>
+<span>Products</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded text-sm font-medium text-white/80 hover:bg-white/10 hover:text-white transition-none" href="#">
+<span class="material-symbols-outlined">volunteer_activism</span>
+<span>Adoptions</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded text-sm font-medium text-white/80 hover:bg-white/10 hover:text-white transition-none" href="#">
+<span class="material-symbols-outlined">shopping_bag</span>
+<span>Orders</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded text-sm font-medium text-white/80 hover:bg-white/10 hover:text-white transition-none" href="#">
+<span class="material-symbols-outlined">payments</span>
+<span>Donations</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded text-sm font-medium text-white/80 hover:bg-white/10 hover:text-white transition-none" href="#">
+<span class="material-symbols-outlined">account_balance_wallet</span>
+<span>Cash batches</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded text-sm font-medium text-white/80 hover:bg-white/10 hover:text-white transition-none" href="#">
+<span class="material-symbols-outlined">redeem</span>
+<span>Kind donations</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded text-sm font-medium text-white/80 hover:bg-white/10 hover:text-white transition-none" href="#">
+<span class="material-symbols-outlined">receipt_long</span>
+<span>Day expenses</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded text-sm font-medium text-white/80 hover:bg-white/10 hover:text-white transition-none" href="#">
+<span class="material-symbols-outlined">handshake</span>
+<span>Sponsor expenses</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded text-sm font-medium text-white/80 hover:bg-white/10 hover:text-white transition-none" href="#">
+<span class="material-symbols-outlined">assessment</span>
+<span>Reports</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded text-sm font-medium text-white/80 hover:bg-white/10 hover:text-white transition-none" href="#">
+<span class="material-symbols-outlined">engineering</span>
+<span>Labour</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded text-sm font-medium text-white/80 hover:bg-white/10 hover:text-white transition-none" href="#">
+<span class="material-symbols-outlined">sms</span>
+<span>SMS log</span>
+</a>
+<a aria-current="page" class="flex items-center gap-3 px-3 py-2 rounded text-sm font-semibold text-white bg-white/10 border-l-4 border-accent transition-none" href="#">
+<span class="material-symbols-outlined">sync_alt</span>
+<span>Import / Export</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded text-sm font-medium text-white/80 hover:bg-white/10 hover:text-white transition-none" href="#">
+<span class="material-symbols-outlined">history</span>
+<span>Audit log</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded text-sm font-medium text-white/80 hover:bg-white/10 hover:text-white transition-none" href="#">
+<span class="material-symbols-outlined">group</span>
+<span>Users</span>
+</a>
+</nav>
+</div>
+<!-- Footer Utility Links -->
+<div class="px-2 py-3 border-t border-white/10 space-y-0.5 text-xs">
+<div class="flex items-center gap-2.5 px-3 py-1.5 text-white/80">
+<span class="material-symbols-outlined" style="font-size: 18px;">admin_panel_settings</span>
+<span class="truncate">SUPER_ADMIN · admin@gaushala.in</span>
+</div>
+<a class="flex items-center gap-2.5 px-3 py-1.5 rounded text-white/80 hover:bg-white/10 hover:text-white transition-none" href="#">
+<span class="material-symbols-outlined" style="font-size: 18px;">public</span>
+<span>Public web</span>
+</a>
+<a class="flex items-center gap-2.5 px-3 py-1.5 rounded text-white/80 hover:bg-white/10 hover:text-white transition-none" href="#">
+<span class="material-symbols-outlined" style="font-size: 18px;">logout</span>
+<span>Sign out</span>
+</a>
+</div>
+</aside>
+<!-- Mobile TopNavBar -->
+<header class="flex lg:hidden justify-between items-center w-full px-4 h-14 bg-primary text-white sticky top-0 z-30">
+<div class="flex items-center gap-3">
+<button aria-label="Open navigation menu" class="w-11 h-11 -ml-2 flex items-center justify-center rounded hover:bg-white/10 transition-none" onclick="toggleMobileDrawer()" type="button">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<span class="font-display text-base font-bold text-white">Gaushala Desk</span>
+</div>
+<div class="flex items-center gap-2">
+<button aria-label="Refresh" class="w-11 h-11 flex items-center justify-center rounded hover:bg-white/10 transition-none" onclick="showToast('Catalog status refreshed')" type="button">
+<span class="material-symbols-outlined">refresh</span>
+</button>
+</div>
+</header>
+<!-- Main Content Area -->
+<main class="main-with-rail min-h-screen pb-20 lg:pb-10">
+<div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6 lg:py-8 space-y-6">
+<!-- Page Header -->
+<div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+<div>
+<h1 class="font-display text-2xl font-bold text-ink tracking-tight">Import / Export</h1>
+<p class="text-sm text-muted mt-1">Bulk catalog management via Excel (.xlsx / .xls) workbooks.</p>
+</div>
+</div>
+<!-- Top Concise Sheet Schema Chips Row -->
+<section class="bg-surface border border-sanctuary rounded-lg px-4 py-3 flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+<div class="flex flex-wrap items-center gap-2">
+<span class="text-xs font-semibold text-muted uppercase tracking-wider mr-1">Sheets:</span>
+<span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium bg-plaster text-ink border border-sanctuary">Gaushalas</span>
+<span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium bg-plaster text-ink border border-sanctuary">Cows</span>
+<span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium bg-plaster text-ink border border-sanctuary">Categories</span>
+<span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium bg-plaster text-ink border border-sanctuary">Products</span>
+</div>
+<p class="text-xs text-muted">
+          Include <code class="font-mono-tech text-ink bg-plaster px-1.5 py-0.5 rounded border border-sanctuary">id</code> to update, blank to create
+        </p>
+</section>
+<!-- Two Balanced Action Cards Side-by-Side -->
+<section class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<!-- Left Card: Export catalog -->
+<div class="bg-surface border border-sanctuary rounded-lg p-6 flex flex-col justify-between">
+<div>
+<div class="flex items-center gap-2.5">
+<div class="w-9 h-9 rounded-lg bg-plaster flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">download</span>
+</div>
+<h2 class="font-display text-lg font-semibold text-ink">Export catalog</h2>
+</div>
+<p class="text-sm text-muted mt-3">
+              Download the complete multi-sheet workbook containing current Gaushalas, Cows, Categories, and Products records.
+            </p>
+</div>
+<div class="mt-6 space-y-3">
+<div class="flex flex-wrap items-center gap-3">
+<button class="h-11 px-4 rounded-lg bg-accent text-white text-sm font-semibold inline-flex items-center gap-2 hover:opacity-95 transition-none" onclick="showToast('Exporting catalog workbook (.xlsx)...')" type="button">
+<span class="material-symbols-outlined" style="font-size: 18px;">table_view</span>
+<span>Export Excel (.xlsx)</span>
+</button>
+<button class="h-11 px-4 rounded-lg bg-surface text-ink border border-sanctuary text-sm font-medium inline-flex items-center gap-2 hover:bg-plaster transition-none" onclick="showToast('Downloading blank template (.xlsx)...')" type="button">
+<span class="material-symbols-outlined" style="font-size: 18px;">description</span>
+<span>Download blank template</span>
+</button>
+</div>
+<p class="text-xs text-muted flex items-center gap-1.5 pt-1">
+<span class="material-symbols-outlined" style="font-size: 15px;">history</span>
+<span>Exports are recorded in Audit log</span>
+</p>
+</div>
+</div>
+<!-- Right Card: Import catalog -->
+<div class="bg-surface border border-sanctuary rounded-lg p-6 flex flex-col justify-between">
+<div>
+<div class="flex items-center gap-2.5">
+<div class="w-9 h-9 rounded-lg bg-plaster flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">upload_file</span>
+</div>
+<h2 class="font-display text-lg font-semibold text-ink">Import catalog</h2>
+</div>
+<p class="text-sm text-muted mt-3">
+              Upload a validated workbook to bulk create or update sanctuary records.
+            </p>
+</div>
+<div class="mt-5 border-2 border-dashed border-sanctuary rounded-lg bg-canvas px-4 py-6 text-center flex flex-col items-center justify-center gap-3" id="dropzone">
+<span class="material-symbols-outlined text-muted" style="font-size: 28px;">cloud_upload</span>
+<p class="text-sm text-ink font-medium">
+              Drop .xlsx / .xls file here or Browse files
+            </p>
+<input accept=".xlsx,.xls" class="hidden" id="fileInput" onchange="handleFileSelect(this)" type="file"/>
+<button class="h-11 px-5 rounded-lg bg-primary text-white text-sm font-semibold inline-flex items-center justify-center hover:opacity-95 transition-none" onclick="document.getElementById('fileInput').click()" type="button">
+              Browse files
+            </button>
+</div>
+</div>
+</section>
+<!-- Full-Width Structured Row-Level Import Report Card -->
+<section class="bg-surface border border-sanctuary rounded-lg overflow-hidden">
+<!-- Report Header -->
+<div class="px-5 py-4 border-b border-sanctuary flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+<h2 class="font-display text-base font-semibold text-ink">Structured Row-Level Import Report</h2>
+<div class="flex flex-wrap items-center gap-2 tabular-nums">
+<span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold badge-ok">
+              ✓ Created 3
+            </span>
+<span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold badge-info">
+              ↻ Updated 1
+            </span>
+<span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold badge-danger">
+              ✕ 2 errors
+            </span>
+</div>
+</div>
+<!-- Desktop Table (zero horizontal overflow) -->
+<div class="hidden md:block overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead class="bg-table-header text-white sticky top-0">
+<tr>
+<th class="px-5 py-3 text-xs font-semibold uppercase tracking-wider" scope="col">Row #</th>
+<th class="px-5 py-3 text-xs font-semibold uppercase tracking-wider" scope="col">Sheet</th>
+<th class="px-5 py-3 text-xs font-semibold uppercase tracking-wider" scope="col">Column</th>
+<th class="px-5 py-3 text-xs font-semibold uppercase tracking-wider" scope="col">Provided Value</th>
+<th class="px-5 py-3 text-xs font-semibold uppercase tracking-wider" scope="col">Error Reason</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-[#CED8D3] text-sm">
+<tr class="hover:bg-canvas/60">
+<td class="px-5 py-3.5 font-mono-tech tabular-nums text-ink font-medium">Row 4</td>
+<td class="px-5 py-3.5 text-ink">Products</td>
+<td class="px-5 py-3.5 font-mono-tech text-ink">priceInr</td>
+<td class="px-5 py-3.5 font-mono-tech tabular-nums text-ink">-50</td>
+<td class="px-5 py-3.5 text-ink">Must be greater than 0</td>
+</tr>
+<tr class="hover:bg-canvas/60">
+<td class="px-5 py-3.5 font-mono-tech tabular-nums text-ink font-medium">Row 7</td>
+<td class="px-5 py-3.5 text-ink">Cows</td>
+<td class="px-5 py-3.5 font-mono-tech text-ink">gaushalaId</td>
+<td class="px-5 py-3.5 font-mono-tech tabular-nums text-ink">99</td>
+<td class="px-5 py-3.5 text-ink">Unknown Gaushala ID</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Mobile Stacked Labeled Cards -->
+<div class="md:hidden divide-y divide-[#CED8D3]">
+<div class="p-4 space-y-2 text-sm">
+<div class="flex items-center justify-between">
+<span class="font-mono-tech tabular-nums font-semibold text-ink">Row 4</span>
+<span class="text-xs font-medium px-2 py-0.5 rounded bg-plaster text-ink">Products</span>
+</div>
+<div class="grid grid-cols-2 gap-2 text-xs">
+<div>
+<span class="text-muted block">Column</span>
+<span class="font-mono-tech text-ink">priceInr</span>
+</div>
+<div>
+<span class="text-muted block">Provided Value</span>
+<span class="font-mono-tech tabular-nums text-ink">-50</span>
+</div>
+</div>
+<div class="text-xs">
+<span class="text-muted block">Error Reason</span>
+<span class="text-ink font-medium">Must be greater than 0</span>
+</div>
+</div>
+<div class="p-4 space-y-2 text-sm">
+<div class="flex items-center justify-between">
+<span class="font-mono-tech tabular-nums font-semibold text-ink">Row 7</span>
+<span class="text-xs font-medium px-2 py-0.5 rounded bg-plaster text-ink">Cows</span>
+</div>
+<div class="grid grid-cols-2 gap-2 text-xs">
+<div>
+<span class="text-muted block">Column</span>
+<span class="font-mono-tech text-ink">gaushalaId</span>
+</div>
+<div>
+<span class="text-muted block">Provided Value</span>
+<span class="font-mono-tech tabular-nums text-ink">99</span>
+</div>
+</div>
+<div class="text-xs">
+<span class="text-muted block">Error Reason</span>
+<span class="text-ink font-medium">Unknown Gaushala ID</span>
+</div>
+</div>
+</div>
+</section>
+</div>
+</main>
+<!-- Mobile BottomNavBar -->
+<nav aria-label="Mobile Quick Navigation" class="fixed bottom-0 left-0 w-full z-50 flex lg:hidden justify-around items-center px-2 py-1.5 bg-surface border-t border-sanctuary">
+<a class="flex flex-col items-center justify-center text-muted px-3 py-1.5 text-xs font-medium" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="mt-0.5">Overview</span>
+</a>
+<a class="flex flex-col items-center justify-center text-muted px-3 py-1.5 text-xs font-medium" href="#">
+<span class="material-symbols-outlined">pets</span>
+<span class="mt-0.5">Cows</span>
+</a>
+<a class="flex flex-col items-center justify-center text-muted px-3 py-1.5 text-xs font-medium" href="#">
+<span class="material-symbols-outlined">payments</span>
+<span class="mt-0.5">Donations</span>
+</a>
+<button class="flex flex-col items-center justify-center text-primary px-3 py-1.5 text-xs font-medium" onclick="toggleMobileDrawer()" type="button">
+<span class="material-symbols-outlined">menu</span>
+<span class="mt-0.5">More</span>
+</button>
+</nav>
+<!-- Fixed Bottom-Right Overlay Toast -->
+<div class="hidden fixed bottom-20 lg:bottom-6 right-4 lg:right-6 z-50 bg-table-header text-white text-sm font-medium px-4 py-3 rounded-lg border border-white/15 flex items-center gap-2.5 max-w-sm" id="toast">
+<span class="material-symbols-outlined text-white" style="font-size: 18px;">info</span>
+<span id="toastMessage"></span>
+</div>
+<script>
+    let toastTimer = null;
+
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      const toastMsg = document.getElementById('toastMessage');
+      toastMsg.textContent = message;
+      toast.classList.remove('hidden');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+      }, 3200);
+    }
+
+    function handleFileSelect(input) {
+      if (input.files && input.files.length > 0) {
+        const fileName = input.files[0].name;
+        showToast('Selected workbook: ' + fileName);
+      }
+    }
+
+    function toggleMobileDrawer() {
+      showToast('Use desktop view or quick tabs for full navigation');
+    }
+
+    const dropzone = document.getElementById('dropzone');
+    if (dropzone) {
+      dropzone.addEventListener('dragover', (e) => {
+        e.preventDefault();
+        dropzone.classList.add('bg-plaster');
+      });
+      dropzone.addEventListener('dragleave', () => {
+        dropzone.classList.remove('bg-plaster');
+      });
+      dropzone.addEventListener('drop', (e) => {
+        e.preventDefault();
+        dropzone.classList.remove('bg-plaster');
+        if (e.dataTransfer.files && e.dataTransfer.files.length > 0) {
+          showToast('Queued workbook: ' + e.dataTransfer.files[0].name);
+        }
+      });
+    }
+  </script>
+</body></html>

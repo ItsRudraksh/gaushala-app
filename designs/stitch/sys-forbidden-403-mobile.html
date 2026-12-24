@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>403 Access Denied · Gaushala Operate</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "primary": "#0E3B3E",
+            "background-light": "#f6f8f8",
+            "background-dark": "#131f1f",
+          },
+          fontFamily: {
+            "display": ["Public Sans"]
+          },
+          borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+        },
+      },
+    }
+  </script>
+<style>
+    :root {
+      --canvas-bg: #F4F7F5;
+      --surface-card: #FFFFFF;
+      --surface-plaster: #EAEFED;
+      --ink-primary: #122220;
+      --ink-muted: #455956;
+      --border-hairline: #CED8D3;
+      --accent-saffron: #9B5306;
+      --warn-bg: #FDF1DC;
+      --warn-ink: #7A4700;
+    }
+    body {
+      font-family: 'Public Sans', sans-serif;
+      background-color: var(--canvas-bg);
+      color: var(--ink-primary);
+    }
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 500, 'GRAD' 0, 'opsz' 24;
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="min-h-screen w-full overflow-x-hidden flex flex-col font-display antialiased">
+<header class="fixed top-0 left-0 right-0 z-50 flex items-center justify-between h-14 px-4 w-full bg-primary text-white">
+<div class="flex items-center gap-2.5 min-w-0">
+<span aria-hidden="true" class="material-symbols-outlined text-white text-xl shrink-0">temple_hindu</span>
+<span class="font-bold text-base tracking-tight text-white truncate">Gaushala Operate</span>
+</div>
+<span class="text-xs font-medium text-white/80 tracking-tight shrink-0">HTTP 403</span>
+</header>
+<main class="flex-1 flex items-center justify-center w-full px-4 pt-14 pb-8">
+<section class="w-full max-w-[358px] bg-white rounded-xl p-6 flex flex-col items-center text-center" style="border: 1px solid var(--border-hairline);">
+<div class="w-14 h-14 rounded-full flex items-center justify-center mb-5" style="background-color: var(--warn-bg);">
+<span aria-hidden="true" class="material-symbols-outlined text-3xl" style="color: var(--warn-ink);">shield_lock</span>
+</div>
+<h1 class="text-xl font-bold tracking-tight mb-2.5" style="color: var(--ink-primary);">
+        Super Admin access required
+      </h1>
+<p class="text-sm leading-relaxed mb-5" style="color: var(--ink-muted);">
+        The Platform Console is restricted to Super Admin accounts. Your current role can continue in the Operator Desk.
+      </p>
+<div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold mb-6" style="background-color: var(--surface-plaster); color: var(--ink-primary); border: 1px solid var(--border-hairline);">
+<span class="w-2 h-2 rounded-full" style="background-color: var(--warn-ink);"></span>
+<span>Platform Admin · ADMIN</span>
+</div>
+<div class="w-full flex flex-col gap-3">
+<a class="w-full h-12 rounded-lg flex items-center justify-center text-sm font-semibold text-white transition-none" href="/operator-desk" style="background-color: var(--accent-saffron);">
+          Return to Operator Desk
+        </a>
+<button class="w-full h-12 rounded-lg flex items-center justify-center text-sm font-semibold bg-white transition-none" onclick="window.location.href='/logout'" style="color: var(--ink-primary); border: 1px solid var(--border-hairline);" type="button">
+          Sign out
+        </button>
+</div>
+</section>
+</main>
+</body></html>

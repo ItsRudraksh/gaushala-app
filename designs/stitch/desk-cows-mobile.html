@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Cows — Gaushala Desk</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&amp;family=Public+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "primary": "#0E3B3E",
+            "background-light": "#f6f8f8",
+            "background-dark": "#131f1f",
+          },
+          fontFamily: {
+            "display": ["Public Sans"]
+          },
+          borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+        },
+      },
+    }
+  </script>
+<style>
+    body {
+      font-family: 'Public Sans', sans-serif;
+      background-color: #F4F7F5;
+      color: #122220;
+      -webkit-font-smoothing: antialiased;
+    }
+    .font-mono-id {
+      font-family: 'JetBrains Mono', monospace;
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+    .border-sanctuary {
+      border-color: #CED8D3;
+    }
+    .bg-accent-ochre {
+      background-color: #9B5306;
+    }
+    .text-accent-ochre {
+      color: #9B5306;
+    }
+    .bg-accent-ochre-soft {
+      background-color: rgba(155, 83, 6, 0.12);
+    }
+    .status-available {
+      background-color: #E4F3EC;
+      color: #0F4D39;
+    }
+    .status-adopted {
+      background-color: #E6F0F6;
+      color: #1B4965;
+    }
+    .text-muted-ink {
+      color: #455956;
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="min-h-screen flex flex-col overflow-x-hidden pb-24">
+<!-- Top Bar: Fixed 56px #0E3B3E -->
+<header class="sticky top-0 z-40 w-full h-14 bg-primary text-white flex items-center justify-between px-3">
+<button aria-label="Open navigation menu" class="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-lg hover:bg-white/10" id="menu-btn" type="button">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<h1 class="font-display text-lg font-bold tracking-tight">Cows</h1>
+<button aria-label="Toggle filters" class="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-lg hover:bg-white/10" id="filter-toggle-btn" type="button">
+<span class="material-symbols-outlined">filter_list</span>
+</button>
+</header>
+<!-- Off-canvas Mobile Drawer -->
+<div class="fixed inset-0 z-50 hidden" id="mobile-drawer">
+<div class="absolute inset-0 bg-black/40" id="drawer-backdrop"></div>
+<aside class="relative w-72 max-w-[80vw] h-full bg-primary text-white flex flex-col justify-between p-4">
+<div>
+<div class="flex items-center justify-between pb-4 mb-4 border-b border-white/15">
+<div>
+<div class="font-display text-lg font-bold">Gaushala Desk</div>
+<div class="text-xs text-white/75">Vrindavan Dham</div>
+</div>
+<button aria-label="Close menu" class="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-lg hover:bg-white/10" id="close-drawer-btn" type="button">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+<nav class="space-y-1">
+<a class="flex items-center gap-3 px-3 min-h-[44px] rounded-lg text-white/80 hover:bg-white/10 text-sm font-medium" href="#">
+<span class="material-symbols-outlined text-xl">dashboard</span>
+<span>Overview</span>
+</a>
+<a class="flex items-center gap-3 px-3 min-h-[44px] rounded-lg bg-white/10 text-white font-semibold text-sm border-l-4 border-amber-500" href="#">
+<span class="material-symbols-outlined text-xl">pets</span>
+<span>Cows</span>
+</a>
+<a class="flex items-center gap-3 px-3 min-h-[44px] rounded-lg text-white/80 hover:bg-white/10 text-sm font-medium" href="#">
+<span class="material-symbols-outlined text-xl">volunteer_activism</span>
+<span>Adoptions</span>
+</a>
+<a class="flex items-center gap-3 px-3 min-h-[44px] rounded-lg text-white/80 hover:bg-white/10 text-sm font-medium" href="#">
+<span class="material-symbols-outlined text-xl">payments</span>
+<span>Donations</span>
+</a>
+<a class="flex items-center gap-3 px-3 min-h-[44px] rounded-lg text-white/80 hover:bg-white/10 text-sm font-medium" href="#">
+<span class="material-symbols-outlined text-xl">assessment</span>
+<span>Reports</span>
+</a>
+</nav>
+</div>
+<div class="pt-4 border-t border-white/15 space-y-2">
+<button class="w-full min-h-[44px] rounded-lg bg-accent-ochre text-white text-sm font-semibold px-3" type="button">Platform Console</button>
+<div class="text-xs text-white/70 px-1">SUPER_ADMIN · admin@gaushala.in</div>
+</div>
+</aside>
+</div>
+<!-- Main Content -->
+<main class="flex-1 w-full max-w-md mx-auto px-4 pt-4 space-y-4">
+<!-- Search Input (16px+ font size) -->
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-muted-ink pointer-events-none">search</span>
+<input class="w-full min-h-[48px] pl-11 pr-4 py-2.5 bg-white border border-sanctuary rounded-lg text-base text-[#122220] placeholder:text-muted-ink focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary" id="cow-search" placeholder="Search cows by name or ID..." type="search"/>
+</div>
+<!-- Horizontal Filter Pills (44px+ height) -->
+<div class="flex items-center gap-2 overflow-x-auto pb-1" id="filter-pills">
+<button class="filter-pill min-h-[44px] px-4 rounded-full text-sm font-semibold bg-primary text-white whitespace-nowrap" data-filter="all" type="button">
+        All <span class="tabular-nums ml-1 opacity-80">(4)</span>
+</button>
+<button class="filter-pill min-h-[44px] px-4 rounded-full text-sm font-medium bg-white border border-sanctuary text-[#122220] whitespace-nowrap" data-filter="available" type="button">
+        Available <span class="tabular-nums ml-1 text-muted-ink">(3)</span>
+</button>
+<button class="filter-pill min-h-[44px] px-4 rounded-full text-sm font-medium bg-white border border-sanctuary text-[#122220] whitespace-nowrap" data-filter="adopted" type="button">
+        Adopted <span class="tabular-nums ml-1 text-muted-ink">(1)</span>
+</button>
+</div>
+<!-- Full-width '+ Register cow' button (44px+ height) -->
+<button class="w-full min-h-[46px] bg-accent-ochre text-white font-semibold text-base rounded-lg flex items-center justify-center gap-2 active:opacity-95" id="register-cow-btn" type="button">
+<span class="material-symbols-outlined text-xl">add</span>
+<span>Register cow</span>
+</button>
+<!-- Stacked Cow Cards -->
+<section aria-label="Cow registry list" class="space-y-3" id="cow-list">
+<!-- Card 1: Ganga -->
+<article class="cow-card bg-white border border-sanctuary rounded-xl p-3.5 space-y-3" data-id="cow-0142" data-name="ganga" data-status="available">
+<div class="flex items-start gap-3.5">
+<img class="w-20 h-20 rounded-lg object-cover shrink-0 border border-sanctuary bg-background-light" data-alt="A serene Gir cow named Ganga with distinctive curved horns and warm reddish-brown coat standing in a clean, sunlit Indian gaushala sanctuary courtyard. Soft morning daylight illuminates the whitewashed plaster walls and neat stone flooring. Documentary civic photography style with natural muted greens and earthy ochre tones, crisp focus, calm atmosphere." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAHmdkR1hv7MTbRNEU0XYVdhyWpj2Pqh-3cDwQZBM-S-5lCju0xF9R1IPO_t_qdH2MkcpCqS-Wn3zw3yne98eaOc0TjdwK_gLRs8o7m_plbFdJOOtNn8EN_gncvx0_qAcVQaPM27-FsS3TLQo8tEBJ1TpQa0DwGWTUMobHAkdU7iCgpdXby5--L1TQDpZEn_QfztsRUsJB1sBjRGuAn53aat_YusxeArsuiizyZE4ZjU1Yn596DF8wPLmtemuDo7Q"/>
+<div class="flex-1 min-w-0">
+<div class="flex items-start justify-between gap-2">
+<div>
+<h2 class="text-base font-bold text-[#122220] leading-tight">Ganga</h2>
+<p class="font-mono-id text-xs font-medium text-muted-ink mt-0.5 tabular-nums">COW-0142</p>
+</div>
+<span class="status-available inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold whitespace-nowrap">
+                ● Available
+              </span>
+</div>
+<p class="text-sm text-[#122220] font-medium mt-2 tabular-nums">Gir · 5y</p>
+<p class="text-xs text-muted-ink mt-0.5 flex items-center gap-1">
+<span class="material-symbols-outlined text-sm">location_on</span>
+<span class="truncate">Vrindavan Gaushala</span>
+</p>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-2.5 pt-1 border-t border-sanctuary">
+<button class="cow-action-btn min-h-[44px] w-full rounded-lg border border-sanctuary bg-white text-[#122220] text-sm font-semibold flex items-center justify-center gap-1.5 hover:bg-background-light" data-action="Edit" data-cow="Ganga (COW-0142)" type="button">
+<span class="material-symbols-outlined text-lg">edit</span>
+<span>Edit</span>
+</button>
+<button class="cow-action-btn min-h-[44px] w-full rounded-lg bg-primary/10 text-primary text-sm font-semibold flex items-center justify-center gap-1.5 hover:bg-primary/15" data-action="Care update" data-cow="Ganga (COW-0142)" type="button">
+<span class="material-symbols-outlined text-lg">medical_services</span>
+<span>Care update</span>
+</button>
+</div>
+</article>
+<!-- Card 2: Nandini -->
+<article class="cow-card bg-white border border-sanctuary rounded-xl p-3.5 space-y-3" data-id="cow-0138" data-name="nandini" data-status="available">
+<div class="flex items-start gap-3.5">
+<img class="w-20 h-20 rounded-lg object-cover shrink-0 border border-sanctuary bg-background-light" data-alt="A healthy Sahiwal cow named Nandini with a rich chestnut-brown coat and gentle expression resting near a shaded feeding trough in a traditional Indian cow sanctuary. Bright, even natural daylight, clean plastered surroundings, documentary photography style with warm ochre and deep teal accents." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCGDZIoiqRealQUB7zv2jGmJl3yZRTHnXdZ5Ze3jZkTjZiSy2aYpUvh_OrU-aN-JBy3AHSGHNhngYmo4mR6Bc7VPEZZJa3Bp0IHs62RA_FEVzDa9oOwnWWysmHSnecqTLa3pIGHbgOj4w62m9OFWpqYyTUAeddRr5nmXfrU9NCtwg5tDRJxq6TaIf0d8vC1TKUu2tpQPiak-c_5ExbGBJOpULsEhpQhl9K3-1GCuscXRgLiqNtZzTX5QchBSEUYxA"/>
+<div class="flex-1 min-w-0">
+<div class="flex items-start justify-between gap-2">
+<div>
+<h2 class="text-base font-bold text-[#122220] leading-tight">Nandini</h2>
+<p class="font-mono-id text-xs font-medium text-muted-ink mt-0.5 tabular-nums">COW-0138</p>
+</div>
+<span class="status-available inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold whitespace-nowrap">
+                ● Available
+              </span>
+</div>
+<p class="text-sm text-[#122220] font-medium mt-2 tabular-nums">Sahiwal · 7y</p>
+<p class="text-xs text-muted-ink mt-0.5 flex items-center gap-1">
+<span class="material-symbols-outlined text-sm">location_on</span>
+<span class="truncate">Vrindavan Gaushala</span>
+</p>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-2.5 pt-1 border-t border-sanctuary">
+<button class="cow-action-btn min-h-[44px] w-full rounded-lg border border-sanctuary bg-white text-[#122220] text-sm font-semibold flex items-center justify-center gap-1.5 hover:bg-background-light" data-action="Edit" data-cow="Nandini (COW-0138)" type="button">
+<span class="material-symbols-outlined text-lg">edit</span>
+<span>Edit</span>
+</button>
+<button class="cow-action-btn min-h-[44px] w-full rounded-lg bg-primary/10 text-primary text-sm font-semibold flex items-center justify-center gap-1.5 hover:bg-primary/15" data-action="Care update" data-cow="Nandini (COW-0138)" type="button">
+<span class="material-symbols-outlined text-lg">medical_services</span>
+<span>Care update</span>
+</button>
+</div>
+</article>
+<!-- Card 3: Kaveri -->
+<article class="cow-card bg-white border border-sanctuary rounded-xl p-3.5 space-y-3" data-id="cow-0135" data-name="kaveri" data-status="adopted">
+<div class="flex items-start gap-3.5">
+<img class="w-20 h-20 rounded-lg object-cover shrink-0 border border-sanctuary bg-background-light" data-alt="A young Tharparkar cow named Kaveri with a striking white-grey coat standing peacefully in a sunlit pasture at an Indian gaushala. Clean civic sanctuary aesthetic, soft morning light, natural foliage and subtle plaster walls in the background, crisp documentary portrait." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAvbPbM2xcmgc2_uHaelMCV_2lNMVQbvknu8xkD7Cs2JRiHSBYrosmX_i6Hsw5ccGy30uGAcib93y6clsGYggrCu_rYUZK_jRCsppYnLOskGE3sOTVB0qtt8KZnbQoLbAgcR1TMZh57q3XoKmTGIxfpcTSd1xLH1ndj6QGLg_JLlmQxtOOqg3azLO633E40axYlKYlesi1vr-zrrw4QLGy3qBzcA3QdyxkmaT4eHr2pJGThg5f8AqLX2qHcAAkJ1g"/>
+<div class="flex-1 min-w-0">
+<div class="flex items-start justify-between gap-2">
+<div>
+<h2 class="text-base font-bold text-[#122220] leading-tight">Kaveri</h2>
+<p class="font-mono-id text-xs font-medium text-muted-ink mt-0.5 tabular-nums">COW-0135</p>
+</div>
+<span class="status-adopted inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold whitespace-nowrap">
+                ◐ Adopted
+              </span>
+</div>
+<p class="text-sm text-[#122220] font-medium mt-2 tabular-nums">Tharparkar · 3y</p>
+<p class="text-xs text-muted-ink mt-0.5 flex items-center gap-1">
+<span class="material-symbols-outlined text-sm">location_on</span>
+<span class="truncate">Vrindavan Gaushala</span>
+</p>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-2.5 pt-1 border-t border-sanctuary">
+<button class="cow-action-btn min-h-[44px] w-full rounded-lg border border-sanctuary bg-white text-[#122220] text-sm font-semibold flex items-center justify-center gap-1.5 hover:bg-background-light" data-action="Edit" data-cow="Kaveri (COW-0135)" type="button">
+<span class="material-symbols-outlined text-lg">edit</span>
+<span>Edit</span>
+</button>
+<button class="cow-action-btn min-h-[44px] w-full rounded-lg bg-primary/10 text-primary text-sm font-semibold flex items-center justify-center gap-1.5 hover:bg-primary/15" data-action="Care update" data-cow="Kaveri (COW-0135)" type="button">
+<span class="material-symbols-outlined text-lg">medical_services</span>
+<span>Care update</span>
+</button>
+</div>
+</article>
+<!-- Card 4: Yamuna -->
+<article class="cow-card bg-white border border-sanctuary rounded-xl p-3.5 space-y-3" data-id="cow-0129" data-name="yamuna" data-status="available">
+<div class="flex items-start gap-3.5">
+<img class="w-20 h-20 rounded-lg object-cover shrink-0 border border-sanctuary bg-background-light" data-alt="A calm Red Sindhi cow named Yamuna with a deep reddish coat standing in a clean, airy shelter at Vrindavan Gaushala. Soft natural daylight, whitewashed walls, and neat stone paving, rendered in a grounded civic documentary photography style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAJT6t8diY35hdcQUD5oiYf3oMAQuWuSIcpnr3e9W1k_sZTAjeZELxTGecBHr1RVi1MvhpbbQ5FyQytLU6F_h6cz47RRSv23juH5fr7rs9luM9yTe4v-DrLmSXXX7WZXxAA_u6S50E28Kyo-OOZoNawMFzXyRtZJhdNvGQ_u9UY0HtiYiaMlzwmS0kfs9TtNbe94j6U0AOoCIjqI_EtkRlcY_G1kviw3TP00-xIk7GwTt8zl83id4YPdqB_cKZ_Lg"/>
+<div class="flex-1 min-w-0">
+<div class="flex items-start justify-between gap-2">
+<div>
+<h2 class="text-base font-bold text-[#122220] leading-tight">Yamuna</h2>
+<p class="font-mono-id text-xs font-medium text-muted-ink mt-0.5 tabular-nums">COW-0129</p>
+</div>
+<span class="status-available inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold whitespace-nowrap">
+                ● Available
+              </span>
+</div>
+<p class="text-sm text-[#122220] font-medium mt-2 tabular-nums">Red Sindhi · 6y</p>
+<p class="text-xs text-muted-ink mt-0.5 flex items-center gap-1">
+<span class="material-symbols-outlined text-sm">location_on</span>
+<span class="truncate">Vrindavan Gaushala</span>
+</p>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-2.5 pt-1 border-t border-sanctuary">
+<button class="cow-action-btn min-h-[44px] w-full rounded-lg border border-sanctuary bg-white text-[#122220] text-sm font-semibold flex items-center justify-center gap-1.5 hover:bg-background-light" data-action="Edit" data-cow="Yamuna (COW-0129)" type="button">
+<span class="material-symbols-outlined text-lg">edit</span>
+<span>Edit</span>
+</button>
+<button class="cow-action-btn min-h-[44px] w-full rounded-lg bg-primary/10 text-primary text-sm font-semibold flex items-center justify-center gap-1.5 hover:bg-primary/15" data-action="Care update" data-cow="Yamuna (COW-0129)" type="button">
+<span class="material-symbols-outlined text-lg">medical_services</span>
+<span>Care update</span>
+</button>
+</div>
+</article>
+</section>
+<!-- Empty State -->
+<div class="hidden bg-white border border-sanctuary rounded-xl p-6 text-center space-y-2" id="empty-state">
+<span class="material-symbols-outlined text-3xl text-muted-ink">pets</span>
+<p class="text-sm font-semibold text-[#122220]">No cows match your filter</p>
+<p class="text-xs text-muted-ink">Try clearing the search box or switching status tabs.</p>
+</div>
+</main>
+<!-- Fixed Bottom-Right Overlay Toast -->
+<div class="fixed bottom-20 right-4 z-50 hidden max-w-xs bg-primary text-white text-sm font-medium px-4 py-3 rounded-lg border border-white/15" id="toast">
+<span id="toast-message">Action completed</span>
+</div>
+<!-- Fixed 4-item Bottom Quick-Bar -->
+<nav aria-label="Primary mobile navigation" class="fixed bottom-0 left-0 w-full z-40 bg-white border-t border-sanctuary flex justify-around items-center px-2 py-1.5">
+<a class="min-h-[44px] min-w-[64px] flex flex-col items-center justify-center text-muted-ink rounded-lg px-3 py-1" href="#">
+<span class="material-symbols-outlined text-xl">dashboard</span>
+<span class="text-xs font-medium mt-0.5">Dashboard</span>
+</a>
+<a aria-current="page" class="min-h-[44px] min-w-[64px] flex flex-col items-center justify-center bg-accent-ochre-soft text-accent-ochre rounded-lg px-3 py-1" href="#">
+<span class="material-symbols-outlined text-xl" style="font-variation-settings: 'FILL' 1;">pets</span>
+<span class="text-xs font-semibold mt-0.5">Cows</span>
+</a>
+<a class="min-h-[44px] min-w-[64px] flex flex-col items-center justify-center text-muted-ink rounded-lg px-3 py-1" href="#">
+<span class="material-symbols-outlined text-xl">payments</span>
+<span class="text-xs font-medium mt-0.5">Finance</span>
+</a>
+<button class="min-h-[44px] min-w-[64px] flex flex-col items-center justify-center text-muted-ink rounded-lg px-3 py-1" id="more-nav-btn" type="button">
+<span class="material-symbols-outlined text-xl">menu</span>
+<span class="text-xs font-medium mt-0.5">More</span>
+</button>
+</nav>
+<script>
+    (function () {
+      const searchInput = document.getElementById('cow-search');
+      const filterPills = document.querySelectorAll('.filter-pill');
+      const cowCards = document.querySelectorAll('.cow-card');
+      const emptyState = document.getElementById('empty-state');
+      const drawer = document.getElementById('mobile-drawer');
+      const menuBtn = document.getElementById('menu-btn');
+      const moreNavBtn = document.getElementById('more-nav-btn');
+      const closeDrawerBtn = document.getElementById('close-drawer-btn');
+      const drawerBackdrop = document.getElementById('drawer-backdrop');
+      const toast = document.getElementById('toast');
+      const toastMessage = document.getElementById('toast-message');
+      const registerBtn = document.getElementById('register-cow-btn');
+
+      let activeFilter = 'all';
+      let toastTimer = null;
+
+      function showToast(msg) {
+        toastMessage.textContent = msg;
+        toast.classList.remove('hidden');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toast.classList.add('hidden');
+        }, 2400);
+      }
+
+      function applyFilters() {
+        const query = searchInput.value.trim().toLowerCase();
+        let visibleCount = 0;
+
+        cowCards.forEach((card) => {
+          const name = card.dataset.name || '';
+          const id = card.dataset.id || '';
+          const status = card.dataset.status || '';
+          const matchesQuery = !query || name.includes(query) || id.includes(query);
+          const matchesStatus = activeFilter === 'all' || status === activeFilter;
+
+          if (matchesQuery && matchesStatus) {
+            card.classList.remove('hidden');
+            visibleCount++;
+          } else {
+            card.classList.add('hidden');
+          }
+        });
+
+        emptyState.classList.toggle('hidden', visibleCount > 0);
+      }
+
+      filterPills.forEach((pill) => {
+        pill.addEventListener('click', () => {
+          activeFilter = pill.dataset.filter;
+          filterPills.forEach((p) => {
+            p.classList.remove('bg-primary', 'text-white', 'font-semibold');
+            p.classList.add('bg-white', 'border', 'border-sanctuary', 'text-[#122220]', 'font-medium');
+          });
+          pill.classList.remove('bg-white', 'border', 'border-sanctuary', 'text-[#122220]', 'font-medium');
+          pill.classList.add('bg-primary', 'text-white', 'font-semibold');
+          applyFilters();
+        });
+      });
+
+      searchInput.addEventListener('input', applyFilters);
+
+      function openDrawer() {
+        drawer.classList.remove('hidden');
+      }
+
+      function closeDrawer() {
+        drawer.classList.add('hidden');
+      }
+
+      menuBtn.addEventListener('click', openDrawer);
+      moreNavBtn.addEventListener('click', openDrawer);
+      closeDrawerBtn.addEventListener('click', closeDrawer);
+      drawerBackdrop.addEventListener('click', closeDrawer);
+
+      registerBtn.addEventListener('click', () => {
+        showToast('Opening cow registration form...');
+      });
+
+      document.querySelectorAll('.cow-action-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const action = btn.dataset.action;
+          const cow = btn.dataset.cow;
+          showToast(`${action}: ${cow}`);
+        });
+      });
+    })();
+  </script>
+</body></html>
