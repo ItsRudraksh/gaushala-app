@@ -1,6 +1,12 @@
 # Gaushala — Design-to-Engineering Handoff Specification
 
 **Deliverable Scope:** Design-only complete end-to-end redesign (zero production code written). Single Light mode, English only.
+
+> [!IMPORTANT]
+> **Treat all screens and contracts in this folder as design references — not 1:1 literal specs.**
+> - `designs/stitch/*.png` and `*.html` are **mockups populated with synthetic sample data**; recreate them cleanly in code inside the target repo's own architecture, components, and live data bindings (never copy raw Stitch HTML or hardcoded mock content).
+> - `designs/API_CONTRACT.md` is a **derived point-in-time snapshot** from staging frontend JS; always verify every endpoint, payload, validation limit, CSRF requirement, and RBAC rule against the actual backend source before coding. Where real backend behavior differs from a mockup, adapt the UI honestly.
+
 **Stitch Project:** `Gaushala — End-to-End Redesign` (`projects/1996772270591856295`)
 - `Persuade` Design System: `assets/9901086713659265121` (`Bricolage Grotesque` + `Public Sans`)
 - `Operate` Design System: `assets/2520291779306477531` (`Public Sans` + `JetBrains Mono`)

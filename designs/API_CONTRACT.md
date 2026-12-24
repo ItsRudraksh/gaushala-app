@@ -1,14 +1,15 @@
 # Gaushala — Exact API, Payload, RBAC & Validation Contract
 
-> Extracted **verbatim** from the live staging frontend sources (`web/app.js`, `login.html`, `register.html`, `admin/app.js`, `super/app.js`). Zero guessed endpoints or field names.
-> Every redesigned feature carries one explicit tag:
-> - **`[EXISTS]`** — live endpoint verified in staging JS
-> - **`[CLIENT-DERIVED]`** — computable on the frontend from existing `[EXISTS]` responses (no backend change required)
-> - **`[NEEDS BACKEND]`** — proposed redesign enhancement requiring backend work before wiring
+> [!IMPORTANT]
+> **DO NOT TAKE THIS CONTRACT 1:1 FOR GRANTED.**
+> This document is a **point-in-time reverse-engineered snapshot** derived from reading the deployed staging frontend JS (`web/app.js`, `login.html`, `register.html`, `admin/app.js`, `super/app.js`) — **not** the authoritative backend source code or OpenAPI schema.
+> Before wiring any call, the implementing agent **must verify every endpoint, HTTP method, query param, JSON field name, nullability, validation limit, status code, and RBAC rule against the actual backend repository / OpenAPI spec / live API responses.** Treat every `[EXISTS]`, `[CLIENT-DERIVED]`, and `[NEEDS BACKEND]` tag here as a starting hypothesis to confirm, never as ground truth.
 
-**Auth transport:** Same-origin session cookie (`credentials: 'same-origin'`).
+**Auth transport:** Same-origin session cookie (`credentials: 'same-origin'`). *(Verify against backend security config — e.g., CSRF tokens, CORS, cookie `SameSite`.)*
 **Unauthenticated response:** HTTP `401` redirects browser to `/login.html`.
 **Forbidden response:** HTTP `403` on `/super/` returns Spring Security `403`; on `/api/admin/*` returns JSON `{ "error": "..." }`.
+
+Tag legend: **`[EXISTS]`** = observed in staging JS (still verify in backend source) · **`[CLIENT-DERIVED]`** = frontend computation over observed payloads · **`[NEEDS BACKEND]`** = proposed redesign feature with no observed endpoint yet.
 
 ---
 

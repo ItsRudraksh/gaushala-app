@@ -1,24 +1,35 @@
 # Gaushala — AI Agent Frontend Implementation Spec
 
-> Hand an AI coding agent this file + [API_CONTRACT.md](API_CONTRACT.md) + [../DESIGN.md](../DESIGN.md) + [../PRODUCT.md](../PRODUCT.md) + `designs/tokens/` + `designs/stitch/` to rebuild the entire Gaushala frontend **without guessing or regressing any Pass 1–3 finding**.
+> [!IMPORTANT]
+> **SOURCE-OF-TRUTH GUARDRAIL (READ FIRST):**
+> 1. **Screens & HTML (`designs/stitch/*.png`, `*.html`) are design mockups with synthetic sample data — NOT 1:1 production code.** Recreate them cleanly in the target repo's real framework, component system, routing, and live state. Never copy raw Stitch HTML, hardcoded names/numbers/emails/dates, placeholder photos, or layout bugs verbatim; adapt composition where real data, responsive grids, or backend capabilities differ.
+> 2. **Derived API contract (`designs/API_CONTRACT.md`) is a point-in-time snapshot from staging frontend JS — NOT the authoritative backend contract.** Inspect the actual backend repository, controllers/DTOs, database schema, security rules, and live responses before implementing or relying on any endpoint, field name, max length, or RBAC flag. Where the real backend differs from `API_CONTRACT.md` or the Stitch screens, **the real backend and `PRODUCT.md` win** — adapt the UI honestly rather than faking features or blindly mirroring a mockup.
 
 ## 1. Copy-Paste Starter Prompt for the Implementing Agent
 
 ```text
-Redesign and implement the Gaushala frontend (single Light mode, English only)
-against the existing Spring Boot backend API using:
-  1. PRODUCT.md                 (product truth, roles, constraints)
-  2. DESIGN.md                  (tokens, typography, layout, motion, WCAG AA rules)
-  3. designs/API_CONTRACT.md    (EXACT live endpoints, payloads, RBAC, EXISTS vs NEEDS BACKEND)
-  4. designs/tokens/            (tokens.css / tailwind-v4.css / tokens.dtcg.json)
-  5. designs/stitch/*.png       (visual layout reference — NOT copy-paste raw HTML!)
-  6. designs/AGENT_IMPLEMENTATION_SPEC.md (this file: errata, helpers, acceptance gate)
+Redesign and implement the Gaushala frontend in code (single Light mode, English only)
+using these DESIGN & DISCOVERY REFERENCES — NOT as 1:1 copy-paste code:
+  1. PRODUCT.md                         (product truth, roles, constraints)
+  2. DESIGN.md + designs/tokens/        (visual system, tokens, type, motion, WCAG AA rules)
+  3. designs/stitch/*.png               (VISUAL DESIGN REFERENCES filled with mock data)
+  4. designs/API_CONTRACT.md            (DERIVED staging JS snapshot — verify in backend source!)
+  5. designs/AGENT_IMPLEMENTATION_SPEC.md (errata, safe helpers, Pass 3 acceptance gate)
 
-CRITICAL RULES:
-- Never copy expired lh3.googleusercontent.com URLs or hardcoded 2025 dates from Stitch HTML.
-- Never invent API endpoints, 80G tax badges, testimonials, or Delete buttons missing from API_CONTRACT.md.
-- Escape every user/API string in HTML templates (fix all 5 Pass 3 htmlCells=true XSS sites).
-- Meet 100% of the Pass 3 Acceptance Gate in Section 5 before claiming done.
+CRITICAL RULES — DO NOT BLINDLY MIRROR MOCKUPS OR DERIVED DOCS:
+- Inspect the ACTUAL backend/frontend codebase first (controllers, DTOs, schema limits,
+  CSRF/auth, security rules, existing routes/components). Trust the real repo over
+  API_CONTRACT.md wherever they differ, and verify every endpoint, payload, and RBAC rule.
+- Treat ALL Stitch screens (PNG + HTML) strictly as visual/UX design targets populated
+  with synthetic mock data. Recreate every screen cleanly from scratch in this repo's
+  architecture and real components — never paste Stitch HTML verbatim, never hardcode mock
+  names/counts/dates/photos/emails, and never copy expired lh3.googleusercontent.com URLs.
+- Adapt honestly: do NOT invent fake buttons, fake endpoints, 80G tax badges, testimonials,
+  or Delete/PDF/CSV/payment actions that the real backend does not actually support.
+- Fix all Pass 3 bugs: escape every dynamic string (zero XSS), real formatters/plurals,
+  dynamic chip luminance contrast, CLS < 0.01, zero horizontal overflow, >=16px inputs,
+  >=44px touch targets, inline 2-step delete confirm, real POST /logout on /super/, and
+  pass the full 8-point Acceptance Gate in Section 5 before finishing.
 ```
 
 ## 2. Explicit Stitch Reference Errata (What NOT to Copy Literally)

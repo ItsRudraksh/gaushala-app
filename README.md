@@ -7,8 +7,10 @@ UI/UX audit suite, design system, tokens, and complete end-to-end redesign deliv
 - **Interactive Before / After Gallery:** Open [designs/gallery/index.html](designs/gallery/index.html) to browse all **47 redesigned Stitch screens** side-by-side against the **970 Pass 1–3 baseline captures**, copy verified WCAG AA hex tokens, and view bespoke editorial imagery.
 - **Design System:** [DESIGN.md](DESIGN.md) (`@google/design.md lint`: `0 errors, 0 warnings`)
 - **Product Truth:** [PRODUCT.md](PRODUCT.md)
-- **Exact API, Payload & RBAC Contract:** [designs/API_CONTRACT.md](designs/API_CONTRACT.md) *(verbatim live endpoints + `[EXISTS]` / `[CLIENT-DERIVED]` / `[NEEDS BACKEND]` tags)*
-- **AI Agent Build Spec & Errata:** [designs/AGENT_IMPLEMENTATION_SPEC.md](designs/AGENT_IMPLEMENTATION_SPEC.md) *(starter prompt, core helpers, Pass 3 automated acceptance gate)*
+- **Exact API, Payload & RBAC Contract:** [designs/API_CONTRACT.md](designs/API_CONTRACT.md) *(derived staging JS snapshot — verify against actual backend source before coding!)*
+- **AI Agent Build Spec & Errata:** [designs/AGENT_IMPLEMENTATION_SPEC.md](designs/AGENT_IMPLEMENTATION_SPEC.md) *(starter prompt with non-1:1 mock/contract guardrails, core helpers, Pass 3 acceptance gate)*
+
+> **Note for implementing agents:** All `designs/stitch/*` screens are **design references with synthetic mock data** to be recreated cleanly in code — never copy them 1:1 or hardcode sample data. Always verify `designs/API_CONTRACT.md` against the real backend source/OpenAPI schema before wiring endpoints.
 - **Expiring External URL Audit:** [designs/EXPIRED_LH3_AUDIT.md](designs/EXPIRED_LH3_AUDIT.md)
 - **Engineering Handoff Spec:** [designs/HANDOFF.md](designs/HANDOFF.md) (full Pass 3 defect → fix matrix + backend checklist + recommended production stack)
 
