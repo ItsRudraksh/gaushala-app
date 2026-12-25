@@ -11,6 +11,7 @@ UI/UX audit suite, design system, tokens, and complete end-to-end redesign deliv
 - **AI Agent Build Spec & Errata:** [designs/AGENT_IMPLEMENTATION_SPEC.md](designs/AGENT_IMPLEMENTATION_SPEC.md) *(starter prompt with non-1:1 mock/contract guardrails, core helpers, Pass 3 acceptance gate)*
 
 > **Note for implementing agents:** All `designs/stitch/*` screens are **design references with synthetic mock data** to be recreated cleanly in code — never copy them 1:1 or hardcode sample data. Always verify `designs/API_CONTRACT.md` against the real backend source/OpenAPI schema before wiring endpoints.
+- **Post-Redesign Audit & Remaining Fix Prompt:** [designs/POST_REDESIGN_FIX_PROMPT.md](designs/POST_REDESIGN_FIX_PROMPT.md) *(live staging re-audit scorecard + copy-paste AI agent prompt for the remaining P0/P1/P2 fixes)*
 - **Expiring External URL Audit:** [designs/EXPIRED_LH3_AUDIT.md](designs/EXPIRED_LH3_AUDIT.md)
 - **Engineering Handoff Spec:** [designs/HANDOFF.md](designs/HANDOFF.md) (full Pass 3 defect → fix matrix + backend checklist + recommended production stack)
 
@@ -28,6 +29,7 @@ UI/UX audit suite, design system, tokens, and complete end-to-end redesign deliv
 - `designs/gallery/` — Zero-dependency interactive Before/After review gallery (`0` axe-core WCAG violations, `0` Impeccable detector warnings).
 - `docs/research/` — Live `ui-research` reports (Public Portal + Operate Desk).
 - `screenshots/` — **970** headless Pass 1–3 baseline PNG captures (`desktop/` 220, `tablet/` 307, `mobile/` 412, `edge/` 31).
+- `screenshots-after/` — **258** headless post-redesign audit PNG captures (`desktop/` 97, `tablet/` 55, `mobile/` 87, `edge/` 19).
 - `.agent/skills/impeccable/` & `.agents/hooks.json` — [Impeccable](https://github.com/pbakaus/impeccable) (`4.13.20`).
 - `.agents/skills/` & `skills-lock.json` — [emilkowalski/skills](https://github.com/emilkowalski/skills) (23) + 7 [google-labs-code/stitch-skills](https://github.com/google-labs-code/stitch-skills).
 
